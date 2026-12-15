@@ -1,0 +1,99 @@
+{
+  "medicine": "Acemiz",
+  "brandName": "Acemiz PLUS (Lupin Ltd.) \u00b7 Plain Acemiz = Aceclofenac 100 mg",
+  "genericName": "Aceclofenac IP 100 mg + Paracetamol IP 325 mg (dataset strips)",
+  "category": "NSAID + Analgesic / Antipyretic (Schedule H)",
+  "folder": "Acemiz",
+  "tabletAppearance": "Warm orange-yellow oblong film-coated tablet (Sunset Yellow FCF & Titanium Dioxide IP).",
+  "formulationScience": {
+    "dosageForm": "Immediate-Release Film-Coated Tablet",
+    "disintegrationBehavior": "Thin aqueous film coat hydrates and ruptures in gastric fluid; core disintegrants swell so solid particles disperse and dissolve before small-intestinal transit.",
+    "differenceFoodVsDrug": "Unlike food proteins or fats, Aceclofenac and Paracetamol are not digested into nutrients. The tablet simply disintegrates physically into small particles and dissolves into solution before intact drug molecules cross the intestinal wall."
+  },
+  "digestionStages": [
+    {
+      "stage": 1,
+      "id": "mouth_oesophagus",
+      "title": "Consumption & Oesophagus",
+      "organ": "Oral Cavity & Oesophagus",
+      "summary": "Swallowed intact with water; polymer film coat masks bitter taste and eases oesophageal transit into the stomach within seconds.",
+      "narration": "Scene one: Medicine consumption. Swallowed intact with water, the smooth orange film-coated Acemiz tablet moves down the oesophagus toward the stomach."
+    },
+    {
+      "stage": 2,
+      "id": "stomach",
+      "title": "Stomach Disintegration & Dissolution",
+      "organ": "Stomach (Gastric Lumen)",
+      "summary": "Film coat dissolves cleanly in gastric juice while tablet disintegrates into fine granules. Weakly acidic Aceclofenac has low solubility in very low gastric pH; Paracetamol begins dissolving rapidly.",
+      "narration": "Scene two: The stomach. Here the film coating hydrates and the core physically disintegrates into fine particles\u2014not digested like food, but dispersed to release Paracetamol and Aceclofenac."
+    },
+    {
+      "stage": 3,
+      "id": "small_intestine",
+      "title": "Small Intestine Absorption",
+      "organ": "Duodenum & Jejunum (Villi)",
+      "summary": "Higher intestinal pH dissolves Aceclofenac completely. Both Aceclofenac (~100% oral bioavailability; Tmax 1.25\u20133 h) and Paracetamol (70\u201390% bioavailability) cross enterocytes cleanly.",
+      "narration": "Scene three: The small intestine. In a more alkaline intestinal fluid, dissolved Aceclofenac and Paracetamol molecules cross the intestinal villi into portal circulation."
+    },
+    {
+      "stage": 4,
+      "id": "bloodstream_liver",
+      "title": "Bloodstream Transport & Hepatic Pass",
+      "organ": "Systemic Circulation & Liver",
+      "summary": "In plasma, Aceclofenac is >99% albumin-bound (Vd ~25 L, penetrates synovial joint fluid ~57% of plasma); Paracetamol shows low protein binding (10\u201325%). Hepatic pass routes through CYP2C9, UGT, and SULT.",
+      "narration": "Scene four: Bloodstream and liver. Aceclofenac travels bound tightly to plasma albumin toward inflamed joints, while Paracetamol distributes evenly across tissues after passing through the liver."
+    }
+  ],
+  "mechanismOfAction": {
+    "title": "Dual Analgesic & Anti-Inflammatory Mechanism",
+    "targets": [
+      "Cyclooxygenase-2 (COX-2, preferential over COX-1) via Aceclofenac & active metabolite Diclofenac",
+      "Central prostaglandin / serotonergic & descending pain pathways (Paracetamol)"
+    ],
+    "biologicalEffect": "Suppresses inflammatory prostaglandin (PGE2) synthesis at painful joints and elevates the central pain & hypothalamic thermoregulatory threshold.",
+    "activeVsEffect": "The active molecules remain chemical COX/prostaglandin modulators; their clinical effect\u2014reduced swelling, fever, and pain\u2014arises from downstream enzyme inhibition rather than structural tissue repair.",
+    "steps": [
+      "Aceclofenac reaches synovial fluid and inflamed macrophages/monocytes.",
+      "Blocks COX-2 active sites, reducing conversion of arachidonic acid into PGE2 inflammatory mediators.",
+      "Paracetamol complements centrally by attenuating prostaglandin signaling in the spinal cord and brain."
+    ]
+  },
+  "metabolismElimination": {
+    "liverPathways": [
+      "Aceclofenac: Hepatic CYP2C9 + esterases -> 4'-hydroxyaceclofenac (major metabolite) & active secondary metabolite Diclofenac, then glucuronidation.",
+      "Paracetamol: Phase II Glucuronidation (~55%, UGT1A6/UGT1A9) & Sulfation (~30\u201335%, SULT1A1); minor 5\u201310% CYP2E1 -> reactive NAPQI detoxified by Glutathione (GSH)."
+    ],
+    "elimination": {
+      "renalPct": "~70\u201380% Aceclofenac conjugates & ~90\u201395% Paracetamol metabolites via Urine",
+      "fecalPct": "~20\u201330% Aceclofenac fraction via Bile / Feces; 2\u20135% unchanged Paracetamol in Urine",
+      "halfLife": "Aceclofenac t1/2 ~4\u20134.5 hours; Paracetamol t1/2 ~1.9\u20132.5 hours (healthy adults)"
+    }
+  },
+  "safetySummary": "Avoid with alcohol (liver & GI bleeding risk), active peptic ulcers, severe heart/liver/kidney impairment, or 3rd trimester pregnancy. Never exceed 4000 mg/day total Paracetamol.",
+  "narrations": {
+    "overview": "Acemiz PLUS combines Aceclofenac 100 milligrams and Paracetamol 325 milligrams in an orange film-coated oblong tablet for musculoskeletal pain, inflammation, and fever.",
+    "composition": "Inside Acemiz: Aceclofenac and Paracetamol act as the two verified active ingredients, while Sunset Yellow FCF, Titanium Dioxide, and tablet core excipients provide moisture shielding and tablet cohesion.",
+    "formula": "Exploring chemical formulas. Aceclofenac is C 16 H 13 Cl 2 N O 4 with molecular weight 354.2 grams per mole. Paracetamol is C 8 H 9 N O 2 at 151.16 grams per mole.",
+    "molecule": "Now entering the 3D molecular structures from PubChem. Cyan marks Aceclofenac, and purple highlights Paracetamol, while each sphere obeys standard CPK element colors.",
+    "atom": "Zooming toward an individual Chlorine atom, atomic number 17. Notice our conceptual atomic view uses a central nucleon cluster and an electron probability cloud rather than fixed planetary orbits.",
+    "cross_section": "Displaying an illustrative cutaway of the orange film-coated Acemiz tablet. This conceptual section separates the outer film-coat shell from the compressed internal core matrix.",
+    "how_it_works": "Mechanism of action: Aceclofenac selectively inhibits cyclooxygenase-2 in inflamed synovial tissues to lower PGE2 prostaglandins, while Paracetamol provides complementary central pain relief and fever reduction.",
+    "digestion": "The tablet is swallowed into the stomach, where it physically disintegrates. Dissolved Aceclofenac and Paracetamol cross the small intestine, bind plasma transport proteins, and travel through the liver into circulation.",
+    "metabolism": "Metabolism and elimination: Hepatic CYP2C9 converts Aceclofenac into 4-prime-hydroxyaceclofenac and diclofenac, while UGT and SULT enzymes conjugate Paracetamol for urinary kidney clearance within roughly 2 to 4.5 hours half-life.",
+    "safety": "Medical safety guidance: Avoid combining Acemiz with alcohol or duplicate Paracetamol products, and consult a physician if you have ulcer history, hypertension, pregnancy, or liver/kidney conditions."
+  },
+  "sources": [
+    {
+      "label": "EMC UK / NIH PubMed \u2014 Aceclofenac SmPC Pharmacokinetics",
+      "url": "https://www.medicines.org.uk/emc"
+    },
+    {
+      "label": "NIH MedlinePlus \u2014 Acetaminophen Safety & Metabolism",
+      "url": "https://medlineplus.gov/druginfo/meds/a681004.html"
+    },
+    {
+      "label": "PubChem \u2014 Aceclofenac (CID 71771) & Paracetamol (CID 1983)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/71771"
+    }
+  ]
+}

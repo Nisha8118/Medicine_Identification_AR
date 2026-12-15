@@ -1,0 +1,15 @@
+# Python & virtual environment
+ML_Backend/venv/
+**/__pycache__/
+*.pyc
+*.pyo
+ML_Backend/uploads/
+
+# Large training dataset & local backup files
+ML_Backend/dataset/
+Animations/*/Backups/
+Blender_Models/backups/
+**/*.blend1
+.cache/
+.licenses/
+*.log

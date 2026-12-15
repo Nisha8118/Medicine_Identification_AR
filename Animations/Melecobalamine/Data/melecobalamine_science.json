@@ -1,0 +1,99 @@
+{
+  "medicine": "Melecobalamine",
+  "brandName": "Methycobal\u00ae / Melecobalamine 500 mcg (Wockhardt / Eisai)",
+  "genericName": "Mecobalamin (Methylcobalamin) Tablets IP 500 mcg",
+  "category": "Active Coenzyme Vitamin B12 Supplement (Cobalt-Corrinoid)",
+  "folder": "Melecobalamine",
+  "tabletAppearance": "Deep-red / dark maroon glossy sugar-coated soft-oval tablet (15 tablets/strip; Titanium Dioxide IP + photoprotective sugar coat).",
+  "formulationScience": {
+    "dosageForm": "Photoprotective Sugar-Coated Tablet",
+    "disintegrationBehavior": "The dense sugar coat protects light-sensitive methylcobalamin inside the blister and dissolves sequentially in gastric fluid before the core releases cobalamin.",
+    "differenceFoodVsDrug": "Remarkably, oral Vitamin B12 absorption does NOT occur by simple random diffusion alone: it uses a dedicated two-step protein chaperone relay \u2014 Haptocorrin (R-binder) in the stomach, switched to gastric Intrinsic Factor (IF) in the duodenum \u2014 for active receptor uptake in the terminal ileum!"
+  },
+  "digestionStages": [
+    {
+      "stage": 1,
+      "id": "mouth_oesophagus",
+      "title": "Consumption & Sugar Coat Transit",
+      "organ": "Oral Cavity & Oesophagus",
+      "summary": "Swallowed whole; smooth deep-red sugar coating protects fragile Co\u2013CH3 bond from premature light exposure and eases swallowing.",
+      "narration": "Scene one: Swallowing the glossy deep-red sugar-coated Melecobalamine tablet. Its protective shell preserves light-sensitive methylcobalamin all the way into the stomach."
+    },
+    {
+      "stage": 2,
+      "id": "stomach",
+      "title": "Stomach Sugar Dissolution & Haptocorrin / IF Release",
+      "organ": "Stomach (Parietal Cells & Lumen)",
+      "summary": "Sugar coat dissolves releasing 500 mcg Mecobalamin, which binds Haptocorrin while stomach parietal cells secrete crucial Intrinsic Factor (IF) glycoprotein.",
+      "narration": "Scene two: Stomach dissolution. As the sugar coating melts away, Mecobalamin binds haptocorrin, while specialized gastric parietal cells release intrinsic factor glycoprotein."
+    },
+    {
+      "stage": 3,
+      "id": "small_intestine",
+      "title": "Duodenal Transfer & Terminal Ileum Cubilin Uptake",
+      "organ": "Duodenum -> Terminal Ileum",
+      "summary": "Pancreatic enzymes cleave Haptocorrin in the duodenum, transferring Mecobalamin to Intrinsic Factor. This IF\u2013B12 complex binds Cubilin receptors in the terminal ileum for active endocytosis (high doses also have minor passive diffusion).",
+      "narration": "Scene three: Specific ileal absorption. In the duodenum, Mecobalamin transfers onto Intrinsic Factor and travels to the terminal ileum, where Cubilin receptors actively transport the vitamin complex across intestinal cells."
+    },
+    {
+      "stage": 4,
+      "id": "bloodstream_liver",
+      "title": "Transcobalamin II Plasma Carrier & Liver Storage",
+      "organ": "Bloodstream -> Nerve & Liver",
+      "summary": "Released basolaterally into blood bound to Transcobalamin II (forming Holotranscobalamin), delivering active B12 to peripheral nerves, bone marrow, and liver B12 stores.",
+      "narration": "Scene four: Transcobalamin transport. Exiting the gut, Mecobalamin binds plasma Transcobalamin 2 to reach peripheral neurons, bone marrow, and hepatic Vitamin B12 reserves."
+    }
+  ],
+  "mechanismOfAction": {
+    "title": "Methionine Synthase Cofactor for Myelin Repair & Homocysteine Remethylation",
+    "targets": [
+      "Cytosolic enzyme Methionine Synthase (5-methyltetrahydrofolate-homocysteine methyltransferase)",
+      "Schwann cell myelin lipid/protein methylation & megaloblastic erythropoiesis"
+    ],
+    "biologicalEffect": "Donates a methyl group via its Cobalt-Carbon bond to remethylate Homocysteine into Methionine (forming S-adenosylmethionine for myelin synthesis) while regenerating active tetrahydrofolate for DNA synthesis.",
+    "activeVsEffect": "Mecobalamin is already the biochemically active methylated coenzyme form (unlike synthetic Cyanocobalamin), supplying one-carbon methyl groups directly inside cells.",
+    "steps": [
+      "Holotranscobalamin enters neurons and marrow cells via receptor endocytosis.",
+      "Central Cobalt(III) corrin transfers its axial methyl (-CH3) group to homocysteine on Methionine Synthase.",
+      "Generated SAM supports nerve myelin sheath synthesis and nucleic acid/RBC maturation."
+    ]
+  },
+  "metabolismElimination": {
+    "liverPathways": [
+      "The liver serves as the body's primary Vitamin B12 reservoir rather than destroying Mecobalamin through CYP450 oxidation.",
+      "Intracellular processing converts/recycles Co-methyl and adenosyl cobalamin coenzyme states."
+    ],
+    "elimination": {
+      "renalPct": "Minimal urinary loss at physiological stores; excess saturating doses clear via Urine",
+      "fecalPct": "Primary physiological route: Biliary excretion into gut (mostly reabsorbed via enterohepatic cycle; unabsorbed excess excreted in Feces)",
+      "halfLife": "Prolonged tissue/hepatic retention (Vitamin B12 stores turn over over weeks to months)"
+    }
+  },
+  "safetySummary": "Avoid with Cobalt/cobalamin hypersensitivity. Long-term Metformin or proton pump inhibitors (acid reducers) can lower Vitamin B12 absorption; caution in Leber's optic neuropathy.",
+  "narrations": {
+    "overview": "Melecobalamine provides 500 micrograms of Mecobalamin, the biologically active coenzyme form of Vitamin B12, formulated in a light-shielded deep-red sugar-coated soft oval tablet.",
+    "composition": "Composition: Mecobalamin IP 500 micrograms is the active cobalt-corrinoid coenzyme, enclosed in a Titanium Dioxide and sugar-coat shell to prevent photodegradation.",
+    "formula": "Chemical formula explorer: Co-Methylcobalamin is a massive organometallic coordination complex with formula C 63 H 92 Co N 13 O 14 P and molecular weight 1345.39 grams per mole.",
+    "molecule": "Exploring verified 3D crystallographic coordinates of Co-Methylcobalamin from the RCSB Protein Data Bank, entry C O B. Notice the central Cobalt ion framed inside the macrocyclic corrin ring.",
+    "atom": "Zooming directly into the central Cobalt metal atom, atomic number 27. This transition-metal center carries the functional methyl group in our conceptual electron probability orbital view.",
+    "cross_section": "Illustrative cutaway highlighting the glossy red sugar-coating layer shielding a pale core containing micro-dosed Vitamin B12.",
+    "how_it_works": "Mechanism of action: Mecobalamin acts directly as the cofactor for Methionine Synthase, donating a methyl group to turn homocysteine into methionine, supporting myelin nerve repair and red blood cell production.",
+    "digestion": "Stomach parietal cells secrete Intrinsic Factor, which shepherds Mecobalamin cleanly to Cubilin receptors in the terminal ileum before Transcobalamin 2 delivers it through the bloodstream.",
+    "metabolism": "Instead of destructive liver CYP breakdown, excess Vitamin B12 is stored in hepatic reserves and excreted slowly via bile, with enterohepatic reabsorption or fecal and minor renal clearance.",
+    "safety": "Medical safety guidance: Inform your doctor if you have Leber's optic neuropathy, folate deficiency, or take Metformin or stomach acid suppressors long-term."
+  },
+  "sources": [
+    {
+      "label": "RCSB PDB Chemical Component Dictionary \u2014 Co-Methylcobalamin (COB)",
+      "url": "https://www.rcsb.org/ligand/COB"
+    },
+    {
+      "label": "NIH MedlinePlus & StatPearls \u2014 Vitamin B12 Intrinsic Factor & Transcobalamin Pathway",
+      "url": "https://medlineplus.gov/druginfo/meds/a605007.html"
+    },
+    {
+      "label": "PubChem \u2014 Methylcobalamin Reference (CID 10898559)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10898559"
+    }
+  ]
+}

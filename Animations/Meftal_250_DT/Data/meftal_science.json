@@ -1,0 +1,99 @@
+{
+  "medicine": "Meftal 250 DT",
+  "brandName": "Meftal\u00ae-250 DT (Blue Cross Laboratories Pvt. Ltd.)",
+  "genericName": "Mefenamic Acid Dispersible Tablets IP 250 mg",
+  "category": "NSAID \u2014 Anthranilic Acid Derivative (Schedule H)",
+  "folder": "Meftal_250_DT",
+  "tabletAppearance": "Pale-yellow uncoated sweetened & flavoured oblong dispersible tablet (Colour: Tartrazine; 4-2-4 strip).",
+  "formulationScience": {
+    "dosageForm": "Uncoated Dispersible Tablet (Disperse in Water Prior to Intake)",
+    "disintegrationBehavior": "Specially engineered to disintegrate rapidly BEFORE swallowing when stirred in water ('should be dispersed in water immediately before use'). It arrives in the stomach already as a fine oral suspension!",
+    "differenceFoodVsDrug": "Meftal 250 DT does not wait to be broken down by stomach acid like an intact coated tablet; dispersion in water maximizes surface area upfront for rapid gastric transit and intestinal dissolution."
+  },
+  "digestionStages": [
+    {
+      "stage": 1,
+      "id": "mouth_oesophagus",
+      "title": "Water Dispersion & Consumption",
+      "organ": "Water Suspension -> Mouth & Oesophagus",
+      "summary": "Per Blue Cross strip instructions, tablet is dispersed in water into fine sweetened suspension, then swallowed smoothly down the oesophagus.",
+      "narration": "Scene one: Meftal 250 DT consumption. Unlike intact tablets, this dispersible formulation breaks apart rapidly in water first, entering the oesophagus as a fine liquid suspension."
+    },
+    {
+      "stage": 2,
+      "id": "stomach",
+      "title": "Stomach Rapid Dispersion & Acid Contact",
+      "organ": "Stomach (Gastric Lumen)",
+      "summary": "Fine Mefenamic Acid suspension passes smoothly through gastric fluid; weakly acidic particles remain largely undissolved in acidic pH until reaching the small intestine.",
+      "narration": "Scene two: The stomach. Already pre-dispersed into tiny suspended grains, Mefenamic Acid moves through gastric fluid with minimal mechanical delay toward the duodenum."
+    },
+    {
+      "stage": 3,
+      "id": "small_intestine",
+      "title": "Small Intestine Dissolution & Uptake",
+      "organ": "Duodenum & Jejunum",
+      "summary": "Well-absorbed across the small intestinal mucosa; peak plasma concentration (Tmax) occurs 2 to 4 hours after oral dosing.",
+      "narration": "Scene three: Small intestine. Neutralized intestinal fluid dissolves the suspended Mefenamic Acid particles so molecules are rapidly absorbed into the bloodstream, peaking within 2 to 4 hours."
+    },
+    {
+      "stage": 4,
+      "id": "bloodstream_liver",
+      "title": "Plasma Binding & Hepatic Delivery",
+      "organ": "Bloodstream & Liver",
+      "summary": "Extensive (>90%) plasma albumin binding delivers Mefenamic Acid systemically to painful/inflamed tissues before hepatic CYP2C9 processing.",
+      "narration": "Scene four: Bloodstream and liver. Over 90 percent of absorbed Mefenamic Acid travels bound to plasma albumin before hepatic CYP2C9 initiates metabolism."
+    }
+  ],
+  "mechanismOfAction": {
+    "title": "Dual Peripheral COX Inhibition + Prostaglandin Receptor Antagonism",
+    "targets": [
+      "Cyclooxygenase-1 and Cyclooxygenase-2 (COX-1 / COX-2) enzymes",
+      "Prostaglandin synthesis & tissue prostaglandin responsiveness (notably uterine & peripheral tissues)"
+    ],
+    "biologicalEffect": "Reduces prostaglandin E2 and F2-alpha levels, easing menstrual cramping (dysmenorrhea), smooth muscle spasms, inflammation, and fever.",
+    "activeVsEffect": "Mefenamic Acid acts directly at COX enzymes and peripheral prostaglandin signaling rather than altering hormones or masking nerve conduction permanently.",
+    "steps": [
+      "Mefenamic Acid enters inflamed peripheral and uterine microvascular tissues.",
+      "Competitively inhibits COX-1 and COX-2, blocking arachidonic acid conversion into prostaglandins.",
+      "Suppresses pain sensitization and uterine contraction signaling."
+    ]
+  },
+  "metabolismElimination": {
+    "liverPathways": [
+      "Hepatic CYP2C9 oxidizes Mefenamic Acid -> 3-hydroxymethyl mefenamic acid (Metabolite I) -> 3-carboxymefenamic acid (Metabolite II).",
+      "Parent drug and oxidized metabolites undergo hepatic glucuronidation."
+    ],
+    "elimination": {
+      "renalPct": "~50% eliminated via Urine (mostly glucuronide & oxidized metabolites)",
+      "fecalPct": "~20% eliminated via Feces / Bile",
+      "halfLife": "Short plasma elimination half-life t1/2 ~2 hours (minimizing multi-dose accumulation)"
+    }
+  },
+  "safetySummary": "Stop immediately if unexplained severe diarrhea occurs. Contraindicated in active peptic ulcer, inflammatory bowel disease, CABG surgery pain, 3rd trimester pregnancy, or Tartrazine/NSAID allergy.",
+  "narrations": {
+    "overview": "Meftal 250 DT is an uncoated, pale-yellow dispersible tablet containing 250 milligrams of Mefenamic Acid, commonly used for short-term pain, dysmenorrhea, and fever.",
+    "composition": "Composition: Mefenamic Acid IP 250 milligrams is the sole active NSAID, paired with Tartrazine yellow dye and sweetened, flavoured dispersible excipients.",
+    "formula": "Chemical formula explorer: Mefenamic Acid has formula C 15 H 15 N O 2 and a molecular weight of 241.28 grams per mole.",
+    "molecule": "Viewing Mefenamic Acid in verified PubChem 3D conformer geometry. Warm Amber identifies the molecule, showing its characteristic diphenylamine carboxylic acid ring.",
+    "atom": "Inspecting Nitrogen, atomic number 7, forming the secondary amine bridge in Mefenamic Acid, shown with its conceptual electron probability cloud.",
+    "cross_section": "An illustrative cross-section of the uncoated pale-yellow dispersible tablet showing the porous granular matrix engineered for rapid water dispersion.",
+    "how_it_works": "How Meftal 250 DT works: Mefenamic Acid inhibits COX-1 and COX-2 enzymes to curb prostaglandin E2 and F2-alpha production, soothing painful cramps and inflammatory signaling.",
+    "digestion": "Unlike intact coated pills, Meftal 250 DT is dispersed in water first, enters the stomach as a fine suspension, dissolves cleanly in the small intestine, and reaches peak blood levels in 2 to 4 hours.",
+    "metabolism": "Hepatic CYP2C9 converts Mefenamic Acid into 3-hydroxymethyl and 3-carboxy metabolites followed by glucuronidation, with a short ~2-hour half-life cleared via urine (~50%) and feces (~20%).",
+    "safety": "Key precautions: Discontinue immediately if severe diarrhea develops, avoid in active ulcers or late pregnancy, and take with food under physician guidance."
+  },
+  "sources": [
+    {
+      "label": "Blue Cross Laboratories \u2014 Meftal-250 DT Product Specification",
+      "url": "https://www.meftal.com/product/meftal-product-11-1763567045"
+    },
+    {
+      "label": "FDA DailyMed \u2014 Mefenamic Acid Pharmacokinetics & CYP2C9 Clearance",
+      "url": "https://dailymed.nlm.nih.gov/"
+    },
+    {
+      "label": "PubChem \u2014 Mefenamic Acid (CID 4044)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4044"
+    }
+  ]
+}

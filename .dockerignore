@@ -1,0 +1,26 @@
+# Local virtualenvs, caches & IDE files
+ML_Backend/venv/
+**/__pycache__/
+*.pyc
+*.pyo
+.git/
+.vscode/
+.cache/
+
+# Training dataset & reports (not needed for production inference)
+ML_Backend/dataset/
+ML_Backend/uploads/
+ML_Backend/train_model.py
+ML_Backend/test_api.py
+ML_Backend/test_features.py
+Report/
+
+# Raw source Blender project folder & backup copies (gallery serves Animations/)
+Blender_Models/
+Animations/*/Backups/
+**/*.blend1
+
+# Local launcher scripts
+START_SERVER.bat
+START_SERVER.ps1
+*.log

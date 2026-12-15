@@ -1,0 +1,99 @@
+{
+  "medicine": "Zincovit",
+  "brandName": "Zincovit\u00ae Tablets (Apex Laboratories Pvt. Ltd.)",
+  "genericName": "12 Vitamins + 7 Trace Minerals + Grape Seed Extract 50 mg (Nutraceutical)",
+  "category": "Multivitamin, Multimineral & Antioxidant Supplement (FSSAI Nutraceutical)",
+  "folder": "Zincovit",
+  "tabletAppearance": "Dark-green glossy glazed round domed tablet in Alu-Alu foil (sugar + methacrylic/CAP polymers; 15 tablets/strip).",
+  "formulationScience": {
+    "dosageForm": "Glazed Multinutrient Coated Tablet (Polymers, Waxes & Carnauba/Beeswax Glaze)",
+    "disintegrationBehavior": "Outer sugar and polymeric glaze protects hygroscopic trace minerals and oxidation-prone vitamins before dispersing through the upper GI tract.",
+    "differenceFoodVsDrug": "Nutrients follow physiological transporter-mediated saturation kinetics rather than linear pharmaceutical kinetics: Vitamin C uses SVCT1/2 transporters, Vitamin B2 uses RFVT1\u20133 transporters, and Zinc ions use Zip4/ZnT1 transporters, with tight homeostatic kidney/gut regulation!"
+  },
+  "digestionStages": [
+    {
+      "stage": 1,
+      "id": "mouth_oesophagus",
+      "title": "Consumption & Glazed Swallow",
+      "organ": "Oral Cavity & Oesophagus",
+      "summary": "Recommended once daily after food; glossy dark-green sugar/polymer glaze masks metallic mineral taste and eases swallowing.",
+      "narration": "Scene one: Swallowing the glossy dark-green Zincovit tablet once daily, usually after a meal to maximize comfort and fat-soluble vitamin uptake."
+    },
+    {
+      "stage": 2,
+      "id": "stomach",
+      "title": "Gastric Release & Ionic Dissolution",
+      "organ": "Stomach (Acid Lumen)",
+      "summary": "Glaze hydrates and brownish core disperses, freeing water-soluble vitamins (C, B3, B2), ionized Zinc2+/Mg2+, and Grape Seed polyphenol oligomers.",
+      "narration": "Scene two: The stomach. Its glazed shell opens to release water-soluble vitamins, trace mineral ions like Zinc, and antioxidant polyphenols from Grape Seed Extract."
+    },
+    {
+      "stage": 3,
+      "id": "small_intestine",
+      "title": "Dedicated Saturable Nutrient Transporters",
+      "organ": "Duodenum & Proximal Jejunum",
+      "summary": "Saturable physiological transporters selectively mediate uptake: SVCT1/2 for Vitamin C (70\u201390% at standard doses), RFVT1\u20133 for Riboflavin, Na+-dependent carrier for Niacinamide, and Zip4 (SLC39A4) for Zinc.",
+      "narration": "Scene three: Small-intestinal nutrient uptake. Specialized physiological transporters \u2014 SVCT1 for Vitamin C, RFVT for Riboflavin, and Zip4 for Zinc \u2014 carefully regulate micronutrient entry."
+    },
+    {
+      "stage": 4,
+      "id": "bloodstream_liver",
+      "title": "Micronutrient Cellular Distribution",
+      "organ": "Portal Bloodstream & Tissues",
+      "summary": "Water-soluble vitamins enter portal circulation to become NAD+, FAD, and collagen-cofactor pools; Zinc leaves enterocytes via ZnT1 bound to plasma albumin/alpha-2-macroglobulin.",
+      "narration": "Scene four: Bloodstream transport. Absorbed vitamins and Zinc enter systemic circulation to replenish cellular enzymatic cofactors and antioxidant defenses."
+    }
+  ],
+  "mechanismOfAction": {
+    "title": "Multi-Cofactor Enzymatic Support & Polyphenol Free-Radical Defense",
+    "targets": [
+      "Cellular NAD+/NADP+ (from Niacinamide) and FMN/FAD (from Riboflavin) redox enzymes",
+      "Prolyl/lysyl hydroxylases & ROS scavenging (Vitamin C & Grape Seed proanthocyanidins) + >300 Zinc-dependent enzymes"
+    ],
+    "biologicalEffect": "Supports cellular ATP energy metabolism, collagen synthesis, immune cell maturation, and free-radical neutralization during dietary gaps.",
+    "activeVsEffect": "Vitamins and minerals do not force supraphysiologic receptor blockade like prescription drugs; they supply essential enzyme cofactors and redox substrates needed for normal cellular chemistry.",
+    "steps": [
+      "Riboflavin (B2) and Niacinamide (B3) convert inside cells into FAD/FMN and NAD+/NADP+ respiratory cofactors.",
+      "Ascorbic Acid (Vit C) and Grape Seed polyphenols donate electrons to neutralize reactive oxygen species.",
+      "Ionic Zinc binds structural and catalytic sites across immune and antioxidant metalloenzymes."
+    ]
+  },
+  "metabolismElimination": {
+    "liverPathways": [
+      "Hepatic and cellular phosphorylation converts B2 -> FMN/FAD and B3 -> NAD+/NADP+ (excess B3 methylated to N-methylnicotinamide).",
+      "Zincovit contains multiple classes rather than a single xenobiotic drug \u2014 Grape Seed polyphenols undergo colonic/hepatic conjugation while fat-soluble A/D/E store in liver/adipose tissues."
+    ],
+    "elimination": {
+      "renalPct": "Excess Vitamin C (above ~60\u201380 umol/L threshold), B2 (imparting harmless bright-yellow flavinuria), and N-methylnicotinamide clear via Urine",
+      "fecalPct": "Zinc homeostasis clears primarily via pancreatic/biliary GI secretions into Feces (~minor urine); unabsorbed polyphenols clear via Feces",
+      "halfLife": "Nutraceutical cofactors follow homeostatic saturable turnover rather than a single terminal drug t1/2"
+    }
+  },
+  "safetySummary": "Nutraceutical supplement \u2014 do not exceed 1 tablet/day (avoid Vitamin A/D accumulation). Space apart from Tetracycline/Fluoroquinolone antibiotics or Levothyroxine because Zinc/Mg chelate absorption. Riboflavin causes harmless bright-yellow urine.",
+  "narrations": {
+    "overview": "Zincovit is a comprehensive dark-green coated nutraceutical tablet containing 12 vitamins, 7 essential trace minerals including Zinc 17 milligrams, and 50 milligrams of Grape Seed Extract.",
+    "composition": "Scientifically verified formulation: three flagship water-soluble vitamins \u2014 C, B3, and B2 \u2014 alongside Zinc mineral salts, polymeric glazes, and Grape Seed Extract polyphenols.",
+    "formula": "Chemical formulas for verified discrete vitamins: Ascorbic Acid is C 6 H 8 O 6, Niacinamide is C 6 H 6 N 2 O, and Riboflavin is C 17 H 20 N 4 O 6.",
+    "molecule": "Exploring the three discrete 3D vitamin conformers side by side, while accurately categorizing Grape Seed Extract as a botanical polyphenol mixture without a single synthetic coordinate set.",
+    "atom": "Zooming into Oxygen, atomic number 8, inside Vitamin C, highlighting its enediol antioxidant hydroxyl center with a conceptual probability orbital cloud.",
+    "cross_section": "Illustrative cutaway showing the glazed dark-green outer shell surrounding a dense brownish multinutrient matrix.",
+    "how_it_works": "How Zincovit works: Niacinamide and Riboflavin build essential NAD and FAD energy coenzymes, Zinc powers catalytic immune enzymes, and Vitamin C plus Grape Seed polyphenols neutralize oxidative stress.",
+    "digestion": "Intestinal absorption uses dedicated saturable nutrient transporters \u2014 SVCT1 for Vitamin C, RFVT for Riboflavin, and Zip4 for Zinc \u2014 automatically regulating uptake based on body demand.",
+    "metabolism": "Excess water-soluble vitamins clear via the kidneys, with Riboflavin producing harmless bright-yellow urine, while trace Zinc homeostasis balances chiefly through gastrointestinal secretions.",
+    "safety": "Supplement safety: Stick to one tablet daily, watch for antibiotic chelation spacing with Tetracyclines or Levothyroxine, and check total Vitamin A intake during pregnancy."
+  },
+  "sources": [
+    {
+      "label": "Apex Laboratories \u2014 Zincovit Formulation & Label Disclosures",
+      "url": "https://www.apexlab.com/product-category/nutraceuticals-and-food-supplements/"
+    },
+    {
+      "label": "NIH Office of Dietary Supplements (ODS) \u2014 Vitamin C, B2, B3 & Zinc Fact Sheets",
+      "url": "https://ods.od.nih.gov/"
+    },
+    {
+      "label": "PubChem \u2014 Ascorbic Acid (54670067), Niacinamide (936), Riboflavin (493570)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/54670067"
+    }
+  ]
+}

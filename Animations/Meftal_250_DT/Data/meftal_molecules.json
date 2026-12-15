@@ -1,0 +1,1015 @@
+{
+  "medicine": "Meftal 250 DT",
+  "verifiedBrandNote": "Verified from Blue Cross Laboratories Meftal\u00ae-250 DT blister strip: Mefenamic Acid IP 250 mg uncoated dispersible tablet (Colour: Tartrazine, Excipients q.s.).",
+  "source": "PubChem PUG-REST API (record_type=3d)",
+  "unverifiedExcipientsNote": "Sweetened & flavoured dispersible base ('Excipients q.s.') and Tartrazine dye are non-API formulation constituents not fabricated as proprietary polymers.",
+  "disclaimer": "Molecular structure shows verified 3D MMFF94 conformer geometry of Mefenamic Acid (PubChem CID 4044), not physical molecular packing in the tablet.",
+  "activeIngredients": [
+    {
+      "id": "mefenamic_acid",
+      "name": "Mefenamic Acid IP",
+      "shortLabel": "Mefenamic Acid",
+      "role": "Active Pharmaceutical Ingredient (NSAID \u00b7 Anthranilic Acid Derivative)",
+      "strength": "250 mg per Meftal-250 DT uncoated dispersible tablet",
+      "purpose": "Inhibits COX-mediated prostaglandin synthesis to relieve mild-to-moderate pain, fever, and dysmenorrhea.",
+      "moleculeColorHex": "#F59E0B",
+      "moleculeColorName": "Warm Amber",
+      "cid": 4044,
+      "formula": "C15H15NO2",
+      "molecularWeight": "241.28 g/mol",
+      "exactMass": "241.110278721 Da",
+      "xlogp": null,
+      "tpsa": 49.3,
+      "iupacName": "2-(2,3-dimethylanilino)benzoic acid",
+      "smiles": "",
+      "inchikey": "",
+      "pubchemUrl": "https://pubchem.ncbi.nlm.nih.gov/compound/4044",
+      "dataSource": "PubChem PUG-REST API (3D Conformer record_type=3d)",
+      "blendFilename": "Mefenamic_Acid_Molecule.blend",
+      "glbUrl": "/animations/Meftal_250_DT/GLB/Mefenamic_Acid_Molecule.glb",
+      "blendDownloadUrl": "/download-blend?medicine=Meftal+250+DT&animation=Mefenamic_Acid_Molecule",
+      "elements": [
+        {
+          "symbol": "C",
+          "name": "Carbon",
+          "atomicNumber": 6,
+          "count": 15,
+          "cpkHex": "0x334155"
+        },
+        {
+          "symbol": "H",
+          "name": "Hydrogen",
+          "atomicNumber": 1,
+          "count": 15,
+          "cpkHex": "0xF8FAFC"
+        },
+        {
+          "symbol": "N",
+          "name": "Nitrogen",
+          "atomicNumber": 7,
+          "count": 1,
+          "cpkHex": "0x2563EB"
+        },
+        {
+          "symbol": "O",
+          "name": "Oxygen",
+          "atomicNumber": 8,
+          "count": 2,
+          "cpkHex": "0xDC2626"
+        }
+      ],
+      "atomCount": 33,
+      "bondCount": 34,
+      "atoms": [
+        {
+          "aid": 1,
+          "atomicNumber": 8,
+          "symbol": "O",
+          "name": "Oxygen",
+          "elementName": "Oxygen",
+          "cpkHex": "0xDC2626",
+          "radius": 0.29,
+          "x": 4.1098,
+          "y": 2.2573,
+          "z": -0.2911,
+          "idx": 0,
+          "rawX": 3.6687,
+          "rawY": 2.279,
+          "rawZ": -0.1329,
+          "bondedTo": [
+            "C#18 (order 1)",
+            "H#33 (order 1)"
+          ]
+        },
+        {
+          "aid": 2,
+          "atomicNumber": 8,
+          "symbol": "O",
+          "name": "Oxygen",
+          "elementName": "Oxygen",
+          "cpkHex": "0xDC2626",
+          "radius": 0.29,
+          "x": 2.0578,
+          "y": 2.2633,
+          "z": -1.2469,
+          "idx": 1,
+          "rawX": 1.6167,
+          "rawY": 2.285,
+          "rawZ": -1.0887,
+          "bondedTo": [
+            "C#18 (order 2)"
+          ]
+        },
+        {
+          "aid": 3,
+          "atomicNumber": 7,
+          "symbol": "N",
+          "name": "Nitrogen",
+          "elementName": "Nitrogen",
+          "cpkHex": "0x2563EB",
+          "radius": 0.29,
+          "x": 0.4729,
+          "y": 0.3306,
+          "z": 0.0074,
+          "idx": 2,
+          "rawX": 0.0318,
+          "rawY": 0.3523,
+          "rawZ": 0.1656,
+          "bondedTo": [
+            "C#5 (order 1)",
+            "C#7 (order 1)",
+            "H#19 (order 1)"
+          ]
+        },
+        {
+          "aid": 4,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": -1.9393,
+          "y": 0.5828,
+          "z": 0.2901,
+          "idx": 3,
+          "rawX": -2.3804,
+          "rawY": 0.6045,
+          "rawZ": 0.4483,
+          "bondedTo": [
+            "C#5 (order 1)",
+            "C#6 (order 2)",
+            "C#10 (order 1)"
+          ]
+        },
+        {
+          "aid": 5,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": -0.8437,
+          "y": -0.0791,
+          "z": -0.2715,
+          "idx": 4,
+          "rawX": -1.2848,
+          "rawY": -0.0574,
+          "rawZ": -0.1133,
+          "bondedTo": [
+            "N#3 (order 1)",
+            "C#4 (order 1)",
+            "C#8 (order 2)"
+          ]
+        },
+        {
+          "aid": 6,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": -3.2372,
+          "y": 0.1597,
+          "z": 0.003,
+          "idx": 5,
+          "rawX": -3.6783,
+          "rawY": 0.1814,
+          "rawZ": 0.1612,
+          "bondedTo": [
+            "C#4 (order 2)",
+            "C#9 (order 1)",
+            "C#13 (order 1)"
+          ]
+        },
+        {
+          "aid": 7,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": 1.6976,
+          "y": -0.3704,
+          "z": 0.0756,
+          "idx": 6,
+          "rawX": 1.2565,
+          "rawY": -0.3487,
+          "rawZ": 0.2338,
+          "bondedTo": [
+            "N#3 (order 1)",
+            "C#12 (order 1)",
+            "C#14 (order 2)"
+          ]
+        },
+        {
+          "aid": 8,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": -1.0566,
+          "y": -1.1675,
+          "z": -1.1222,
+          "idx": 7,
+          "rawX": -1.4977,
+          "rawY": -1.1458,
+          "rawZ": -0.964,
+          "bondedTo": [
+            "C#5 (order 2)",
+            "C#11 (order 1)",
+            "H#20 (order 1)"
+          ]
+        },
+        {
+          "aid": 9,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": -3.4446,
+          "y": -0.927,
+          "z": -0.8467,
+          "idx": 8,
+          "rawX": -3.8857,
+          "rawY": -0.9053,
+          "rawZ": -0.6885,
+          "bondedTo": [
+            "C#6 (order 1)",
+            "C#11 (order 2)",
+            "H#21 (order 1)"
+          ]
+        },
+        {
+          "aid": 10,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": -1.7212,
+          "y": 1.7503,
+          "z": 1.2005,
+          "idx": 9,
+          "rawX": -2.1623,
+          "rawY": 1.772,
+          "rawZ": 1.3587,
+          "bondedTo": [
+            "C#4 (order 1)",
+            "H#22 (order 1)",
+            "H#23 (order 1)",
+            "H#24 (order 1)"
+          ]
+        },
+        {
+          "aid": 11,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": -2.3544,
+          "y": -1.5904,
+          "z": -1.4094,
+          "idx": 10,
+          "rawX": -2.7955,
+          "rawY": -1.5687,
+          "rawZ": -1.2512,
+          "bondedTo": [
+            "C#8 (order 1)",
+            "C#9 (order 2)",
+            "H#25 (order 1)"
+          ]
+        },
+        {
+          "aid": 12,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": 2.9018,
+          "y": 0.2592,
+          "z": -0.2399,
+          "idx": 11,
+          "rawX": 2.4607,
+          "rawY": 0.2809,
+          "rawZ": -0.0817,
+          "bondedTo": [
+            "C#7 (order 1)",
+            "C#15 (order 2)",
+            "C#18 (order 1)"
+          ]
+        },
+        {
+          "aid": 13,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": -4.4222,
+          "y": 0.8535,
+          "z": 0.5906,
+          "idx": 12,
+          "rawX": -4.8633,
+          "rawY": 0.8752,
+          "rawZ": 0.7488,
+          "bondedTo": [
+            "C#6 (order 1)",
+            "H#26 (order 1)",
+            "H#27 (order 1)",
+            "H#28 (order 1)"
+          ]
+        },
+        {
+          "aid": 14,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": 1.6921,
+          "y": -1.7098,
+          "z": 0.4652,
+          "idx": 13,
+          "rawX": 1.251,
+          "rawY": -1.6881,
+          "rawZ": 0.6234,
+          "bondedTo": [
+            "C#7 (order 2)",
+            "C#16 (order 1)",
+            "H#29 (order 1)"
+          ]
+        },
+        {
+          "aid": 15,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": 4.1003,
+          "y": -0.4507,
+          "z": -0.1657,
+          "idx": 14,
+          "rawX": 3.6592,
+          "rawY": -0.429,
+          "rawZ": -0.0075,
+          "bondedTo": [
+            "C#12 (order 2)",
+            "C#17 (order 1)",
+            "H#30 (order 1)"
+          ]
+        },
+        {
+          "aid": 16,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": 2.8907,
+          "y": -2.4196,
+          "z": 0.5394,
+          "idx": 15,
+          "rawX": 2.4496,
+          "rawY": -2.3979,
+          "rawZ": 0.6976,
+          "bondedTo": [
+            "C#14 (order 1)",
+            "C#17 (order 2)",
+            "H#31 (order 1)"
+          ]
+        },
+        {
+          "aid": 17,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": 4.0945,
+          "y": -1.7901,
+          "z": 0.224,
+          "idx": 16,
+          "rawX": 3.6534,
+          "rawY": -1.7684,
+          "rawZ": 0.3822,
+          "bondedTo": [
+            "C#15 (order 1)",
+            "C#16 (order 2)",
+            "H#32 (order 1)"
+          ]
+        },
+        {
+          "aid": 18,
+          "atomicNumber": 6,
+          "symbol": "C",
+          "name": "Carbon",
+          "elementName": "Carbon",
+          "cpkHex": "0x334155",
+          "radius": 0.28,
+          "x": 2.9416,
+          "y": 1.6572,
+          "z": -0.6502,
+          "idx": 17,
+          "rawX": 2.5005,
+          "rawY": 1.6789,
+          "rawZ": -0.492,
+          "bondedTo": [
+            "O#1 (order 1)",
+            "O#2 (order 2)",
+            "C#12 (order 1)"
+          ]
+        },
+        {
+          "aid": 19,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": 0.5684,
+          "y": 1.331,
+          "z": 0.1517,
+          "idx": 18,
+          "rawX": 0.1273,
+          "rawY": 1.3527,
+          "rawZ": 0.3099,
+          "bondedTo": [
+            "N#3 (order 1)"
+          ]
+        },
+        {
+          "aid": 20,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": -0.23,
+          "y": -1.6898,
+          "z": -1.5963,
+          "idx": 19,
+          "rawX": -0.6711,
+          "rawY": -1.6681,
+          "rawZ": -1.4381,
+          "bondedTo": [
+            "C#8 (order 1)"
+          ]
+        },
+        {
+          "aid": 21,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": -4.4489,
+          "y": -1.2696,
+          "z": -1.0814,
+          "idx": 20,
+          "rawX": -4.89,
+          "rawY": -1.2479,
+          "rawZ": -0.9232,
+          "bondedTo": [
+            "C#9 (order 1)"
+          ]
+        },
+        {
+          "aid": 22,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": -0.8344,
+          "y": 1.611,
+          "z": 1.8285,
+          "idx": 21,
+          "rawX": -1.2755,
+          "rawY": 1.6327,
+          "rawZ": 1.9867,
+          "bondedTo": [
+            "C#10 (order 1)"
+          ]
+        },
+        {
+          "aid": 23,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": -1.5971,
+          "y": 2.6652,
+          "z": 0.6122,
+          "idx": 22,
+          "rawX": -2.0382,
+          "rawY": 2.6869,
+          "rawZ": 0.7704,
+          "bondedTo": [
+            "C#10 (order 1)"
+          ]
+        },
+        {
+          "aid": 24,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": -2.5406,
+          "y": 1.9028,
+          "z": 1.9084,
+          "idx": 23,
+          "rawX": -2.9817,
+          "rawY": 1.9245,
+          "rawZ": 2.0666,
+          "bondedTo": [
+            "C#10 (order 1)"
+          ]
+        },
+        {
+          "aid": 25,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": -2.5162,
+          "y": -2.433,
+          "z": -2.0754,
+          "idx": 24,
+          "rawX": -2.9573,
+          "rawY": -2.4113,
+          "rawZ": -1.9172,
+          "bondedTo": [
+            "C#11 (order 1)"
+          ]
+        },
+        {
+          "aid": 26,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": -5.3587,
+          "y": 0.4885,
+          "z": 0.1539,
+          "idx": 25,
+          "rawX": -5.7998,
+          "rawY": 0.5102,
+          "rawZ": 0.3121,
+          "bondedTo": [
+            "C#13 (order 1)"
+          ]
+        },
+        {
+          "aid": 27,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": -4.4771,
+          "y": 0.6755,
+          "z": 1.6695,
+          "idx": 26,
+          "rawX": -4.9182,
+          "rawY": 0.6972,
+          "rawZ": 1.8277,
+          "bondedTo": [
+            "C#13 (order 1)"
+          ]
+        },
+        {
+          "aid": 28,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": -4.3848,
+          "y": 1.9301,
+          "z": 0.3934,
+          "idx": 27,
+          "rawX": -4.8259,
+          "rawY": 1.9518,
+          "rawZ": 0.5516,
+          "bondedTo": [
+            "C#13 (order 1)"
+          ]
+        },
+        {
+          "aid": 29,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": 0.7743,
+          "y": -2.2212,
+          "z": 0.7417,
+          "idx": 28,
+          "rawX": 0.3332,
+          "rawY": -2.1995,
+          "rawZ": 0.8999,
+          "bondedTo": [
+            "C#14 (order 1)"
+          ]
+        },
+        {
+          "aid": 30,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": 5.0541,
+          "y": 0.0052,
+          "z": -0.418,
+          "idx": 29,
+          "rawX": 4.613,
+          "rawY": 0.0269,
+          "rawZ": -0.2598,
+          "bondedTo": [
+            "C#15 (order 1)"
+          ]
+        },
+        {
+          "aid": 31,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": 2.8873,
+          "y": -3.461,
+          "z": 0.8477,
+          "idx": 30,
+          "rawX": 2.4462,
+          "rawY": -3.4393,
+          "rawZ": 1.0059,
+          "bondedTo": [
+            "C#16 (order 1)"
+          ]
+        },
+        {
+          "aid": 32,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": 5.0273,
+          "y": -2.3437,
+          "z": 0.28,
+          "idx": 31,
+          "rawX": 4.5862,
+          "rawY": -2.322,
+          "rawZ": 0.4382,
+          "bondedTo": [
+            "C#17 (order 1)"
+          ]
+        },
+        {
+          "aid": 33,
+          "atomicNumber": 1,
+          "symbol": "H",
+          "name": "Hydrogen",
+          "elementName": "Hydrogen",
+          "cpkHex": "0xF8FAFC",
+          "radius": 0.17,
+          "x": 4.1365,
+          "y": 3.1983,
+          "z": -0.5674,
+          "idx": 32,
+          "rawX": 3.6954,
+          "rawY": 3.22,
+          "rawZ": -0.4092,
+          "bondedTo": [
+            "O#1 (order 1)"
+          ]
+        }
+      ],
+      "bonds": [
+        {
+          "idx": 0,
+          "a": 0,
+          "b": 17,
+          "aid1": 1,
+          "aid2": 18,
+          "order": 1
+        },
+        {
+          "idx": 1,
+          "a": 0,
+          "b": 32,
+          "aid1": 1,
+          "aid2": 33,
+          "order": 1
+        },
+        {
+          "idx": 2,
+          "a": 1,
+          "b": 17,
+          "aid1": 2,
+          "aid2": 18,
+          "order": 2
+        },
+        {
+          "idx": 3,
+          "a": 2,
+          "b": 4,
+          "aid1": 3,
+          "aid2": 5,
+          "order": 1
+        },
+        {
+          "idx": 4,
+          "a": 2,
+          "b": 6,
+          "aid1": 3,
+          "aid2": 7,
+          "order": 1
+        },
+        {
+          "idx": 5,
+          "a": 2,
+          "b": 18,
+          "aid1": 3,
+          "aid2": 19,
+          "order": 1
+        },
+        {
+          "idx": 6,
+          "a": 3,
+          "b": 4,
+          "aid1": 4,
+          "aid2": 5,
+          "order": 1
+        },
+        {
+          "idx": 7,
+          "a": 3,
+          "b": 5,
+          "aid1": 4,
+          "aid2": 6,
+          "order": 2
+        },
+        {
+          "idx": 8,
+          "a": 3,
+          "b": 9,
+          "aid1": 4,
+          "aid2": 10,
+          "order": 1
+        },
+        {
+          "idx": 9,
+          "a": 4,
+          "b": 7,
+          "aid1": 5,
+          "aid2": 8,
+          "order": 2
+        },
+        {
+          "idx": 10,
+          "a": 5,
+          "b": 8,
+          "aid1": 6,
+          "aid2": 9,
+          "order": 1
+        },
+        {
+          "idx": 11,
+          "a": 5,
+          "b": 12,
+          "aid1": 6,
+          "aid2": 13,
+          "order": 1
+        },
+        {
+          "idx": 12,
+          "a": 6,
+          "b": 11,
+          "aid1": 7,
+          "aid2": 12,
+          "order": 1
+        },
+        {
+          "idx": 13,
+          "a": 6,
+          "b": 13,
+          "aid1": 7,
+          "aid2": 14,
+          "order": 2
+        },
+        {
+          "idx": 14,
+          "a": 7,
+          "b": 10,
+          "aid1": 8,
+          "aid2": 11,
+          "order": 1
+        },
+        {
+          "idx": 15,
+          "a": 7,
+          "b": 19,
+          "aid1": 8,
+          "aid2": 20,
+          "order": 1
+        },
+        {
+          "idx": 16,
+          "a": 8,
+          "b": 10,
+          "aid1": 9,
+          "aid2": 11,
+          "order": 2
+        },
+        {
+          "idx": 17,
+          "a": 8,
+          "b": 20,
+          "aid1": 9,
+          "aid2": 21,
+          "order": 1
+        },
+        {
+          "idx": 18,
+          "a": 9,
+          "b": 21,
+          "aid1": 10,
+          "aid2": 22,
+          "order": 1
+        },
+        {
+          "idx": 19,
+          "a": 9,
+          "b": 22,
+          "aid1": 10,
+          "aid2": 23,
+          "order": 1
+        },
+        {
+          "idx": 20,
+          "a": 9,
+          "b": 23,
+          "aid1": 10,
+          "aid2": 24,
+          "order": 1
+        },
+        {
+          "idx": 21,
+          "a": 10,
+          "b": 24,
+          "aid1": 11,
+          "aid2": 25,
+          "order": 1
+        },
+        {
+          "idx": 22,
+          "a": 11,
+          "b": 14,
+          "aid1": 12,
+          "aid2": 15,
+          "order": 2
+        },
+        {
+          "idx": 23,
+          "a": 11,
+          "b": 17,
+          "aid1": 12,
+          "aid2": 18,
+          "order": 1
+        },
+        {
+          "idx": 24,
+          "a": 12,
+          "b": 25,
+          "aid1": 13,
+          "aid2": 26,
+          "order": 1
+        },
+        {
+          "idx": 25,
+          "a": 12,
+          "b": 26,
+          "aid1": 13,
+          "aid2": 27,
+          "order": 1
+        },
+        {
+          "idx": 26,
+          "a": 12,
+          "b": 27,
+          "aid1": 13,
+          "aid2": 28,
+          "order": 1
+        },
+        {
+          "idx": 27,
+          "a": 13,
+          "b": 15,
+          "aid1": 14,
+          "aid2": 16,
+          "order": 1
+        },
+        {
+          "idx": 28,
+          "a": 13,
+          "b": 28,
+          "aid1": 14,
+          "aid2": 29,
+          "order": 1
+        },
+        {
+          "idx": 29,
+          "a": 14,
+          "b": 16,
+          "aid1": 15,
+          "aid2": 17,
+          "order": 1
+        },
+        {
+          "idx": 30,
+          "a": 14,
+          "b": 29,
+          "aid1": 15,
+          "aid2": 30,
+          "order": 1
+        },
+        {
+          "idx": 31,
+          "a": 15,
+          "b": 16,
+          "aid1": 16,
+          "aid2": 17,
+          "order": 2
+        },
+        {
+          "idx": 32,
+          "a": 15,
+          "b": 30,
+          "aid1": 16,
+          "aid2": 31,
+          "order": 1
+        },
+        {
+          "idx": 33,
+          "a": 16,
+          "b": 31,
+          "aid1": 17,
+          "aid2": 32,
+          "order": 1
+        }
+      ]
+    }
+  ],
+  "complexOrPolymerIngredients": [
+    {
+      "name": "Dispersible Excipients q.s. (Sweetened & Flavoured)",
+      "category": "Disintegrant & Dispersible Base",
+      "note": "Formulated to disintegrate rapidly in water; proprietary base polymers are not disclosed individually on packaging."
+    },
+    {
+      "name": "Tartrazine (FD&C Yellow #5)",
+      "category": "Pharmaceutical Colorant",
+      "note": "Pale-yellow synthetic azo dye giving the tablet and foil accent their characteristic yellow appearance."
+    }
+  ]
+}

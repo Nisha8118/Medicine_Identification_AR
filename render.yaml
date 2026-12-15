@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: medicine-identification-ar
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: GUNICORN_THREADS
+        value: "4"
+      - key: FLASK_DEBUG
+        value: "0"

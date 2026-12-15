@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mini Project Report — AI-Based Medicine Identification and Reminder System with AR &amp; 3D Visualization</title>
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 20mm 22mm 24mm;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 12pt;
+    line-height: 1.55;
+    color: #111827;
+    background: #e5e7eb;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-container {
+    max-width: 210mm;
+    margin: 20px auto;
+    background: #ffffff;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .page {
+    padding: 20mm 20mm 22mm 24mm;
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  @media print {
+    body { background: #ffffff; }
+    .doc-container { max-width: none; margin: 0; box-shadow: none; }
+    .page { padding: 0; min-height: auto; }
+    .no-print { display: none !important; }
+  }
+
+  /* Utility */
+  .center { text-align: center; }
+  .justify { text-align: justify; }
+  .bold { font-weight: bold; }
+  .italic { font-style: italic; }
+  .mt-1 { margin-top: 8px; }
+  .mt-2 { margin-top: 16px; }
+  .mt-3 { margin-top: 24px; }
+  .mb-1 { margin-bottom: 8px; }
+  .mb-2 { margin-bottom: 16px; }
+
+  /* Cover / Certificate */
+  .logo-box {
+    width: 118px;
+    height: 118px;
+    margin: 0 auto 8px;
+    border: 2px dashed #c2410c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9.5pt;
+    color: #9a3412;
+    font-weight: bold;
+    text-align: center;
+    padding: 8px;
+    background: #fff7ed;
+  }
+  .motto {
+    font-size: 13pt;
+    font-weight: bold;
+    color: #1e2968;
+    margin-bottom: 12px;
+  }
+  .vtu-title { font-size: 16pt; font-weight: bold; letter-spacing: 0.4px; margin: 4px 0; }
+  .vtu-sub { font-size: 12.5pt; font-weight: bold; margin-bottom: 18px; }
+  .project-title-box {
+    font-size: 15pt;
+    font-weight: bold;
+    color: #0f172a;
+    margin: 14px 0 18px;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 44px;
+    text-align: center;
+    font-size: 11pt;
+  }
+  .sig-line {
+    border-top: 1px solid #111827;
+    padding-top: 6px;
+    margin-top: 38px;
+  }
+  .examiner-row {
+    margin-top: 38px;
+    font-size: 11.5pt;
+    line-height: 2.0;
+  }
+
+  /* Headings */
+  .section-heading {
+    text-align: center;
+    font-size: 15pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+  .chapter-label {
+    text-align: center;
+    font-size: 15pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .chapter-title {
+    text-align: center;
+    font-size: 15pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  h2.sub {
+    font-size: 13pt;
+    font-weight: bold;
+    margin: 18px 0 8px;
+    color: #111827;
+  }
+  h3.sub3 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin: 14px 0 6px;
+  }
+  p { margin: 0 0 10px; text-align: justify; }
+  ul, ol { margin: 6px 0 12px 24px; }
+  li { margin-bottom: 4px; text-align: justify; }
+
+  /* Tables */
+  table.academic {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px;
+    font-size: 11pt;
+  }
+  table.academic th, table.academic td {
+    border: 1px solid #374151;
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.academic th {
+    background: #f3f4f6;
+    font-weight: bold;
+    text-align: center;
+  }
+  table.toc td:first-child, table.toc th:first-child,
+  table.toc td:last-child, table.toc th:last-child {
+    text-align: center;
+    width: 90px;
+  }
+
+  /* Figures & Code */
+  .figure-box {
+    margin: 16px 0 18px;
+    text-align: center;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .figure-caption {
+    font-size: 10.5pt;
+    font-weight: bold;
+    margin-top: 6px;
+    color: #1f2937;
+  }
+  .img-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    align-items: center;
+  }
+  .img-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+  .thumb-card {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #0f172a;
+  }
+  .thumb-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .thumb-label {
+    background: #f8fafc;
+    color: #111827;
+    font-size: 9.5pt;
+    font-weight: bold;
+    padding: 5px 6px;
+    border-top: 1px solid #e5e7eb;
+  }
+  pre.code-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #1e3a8a;
+    border-radius: 4px;
+    padding: 10px 12px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 9.2pt;
+    line-height: 1.4;
+    text-align: left;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    margin: 10px 0;
+  }
+  .placeholder-box {
+    border: 1.5px dashed #64748b;
+    background: #f8fafc;
+    padding: 14px;
+    text-align: center;
+    font-size: 10.5pt;
+    color: #475569;
+    border-radius: 6px;
+    margin: 10px 0;
+  }
+  .roman-footer {
+    text-align: center;
+    font-size: 10.5pt;
+    color: #4b5563;
+    margin-top: 22px;
+  }
+  .print-banner {
+    background: #1e293b;
+    color: #f8fafc;
+    padding: 10px 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+  }
+  .print-banner button {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="print-banner no-print">
+  VTU / BNMIT Project Report Template — Replace bracketed placeholders (e.g., <code>[Student Name]</code>, <code>[USN]</code>) and print/save as PDF.
+  <button onclick="window.print()">Print / Save PDF</button>
+</div>
+
+<div class="doc-container">
+
+  <!-- ==================== 1. TITLE PAGE ==================== -->
+  <section class="page center">
+    <div class="logo-box">[Insert BNMIT Institution Logo]</div>
+    <div class="motto">Vidyāyāmruthamashnuthe</div>
+
+    <div class="vtu-title">VISVESVARAYA TECHNOLOGICAL UNIVERSITY</div>
+    <div class="vtu-sub">JNANASANGAMA, BELAGAVI – 590018</div>
+
+    <p class="center bold" style="font-size:13pt; margin-top:16px;">[Subject Name &amp; Course Code, e.g., Mini Project (24AMLXXX)]</p>
+    <p class="center bold" style="font-size:13.5pt; margin-top:12px;">Mini Project Report</p>
+    <p class="center" style="font-size:12pt; margin:4px 0;">on</p>
+
+    <div class="project-title-box">
+      “AI-BASED MEDICINE IDENTIFICATION AND REMINDER SYSTEM WITH 3D &amp; AR VISUALIZATION”
+    </div>
+
+    <p class="center italic" style="font-size:11.5pt; margin:18px 0 8px;">
+      Submitted in partial fulfillment for the award of degree of<br />
+      <span class="bold" style="font-style:normal;">Bachelor of Engineering</span><br />
+      In<br />
+      <span class="bold" style="font-style:normal;">Artificial Intelligence and Machine Learning</span>
+    </p>
+
+    <p class="center bold" style="margin-top:24px; font-size:12pt;">Submitted by</p>
+    <p class="center bold" style="font-size:12.5pt; line-height:1.7;">
+      [STUDENT NAME 1] ([USN 1])<br />
+      [STUDENT NAME 2] ([USN 2])
+    </p>
+
+    <div style="margin-top:42px; font-size:12.5pt; line-height:1.6;">
+      <div class="bold">B.N.M. Institute of Technology</div>
+      <div>An Autonomous Institution under VTU</div>
+      <div>Department of Artificial Intelligence and Machine Learning</div>
+      <div class="bold" style="margin-top:6px;">2025–2026</div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. CERTIFICATE PAGE ==================== -->
+  <section class="page">
+    <div class="center">
+      <div class="logo-box">[Insert BNMIT Institution Logo]</div>
+      <div class="motto">Vidyāyāmruthamashnuthe</div>
+      <div class="bold" style="font-size:13pt;">B.N.M. Institute of Technology</div>
+      <div style="font-size:11pt;">An Autonomous Institution under VTU &nbsp;|&nbsp; Department of Artificial Intelligence and Machine Learning</div>
+      <div class="section-heading" style="margin-top:20px;">CERTIFICATE</div>
+    </div>
+
+    <p class="justify" style="margin-top:14px; line-height:1.75;">
+      Certified that the Mini Project entitled <strong>“AI-BASED MEDICINE IDENTIFICATION AND REMINDER SYSTEM WITH 3D &amp; AR VISUALIZATION”</strong>
+      carried out by <strong>[Student Name 1] ([USN 1])</strong> and <strong>[Student Name 2] ([USN 2])</strong>,
+      bonafide students of [IV / VI] Semester B.E., B.N.M. Institute of Technology, in partial fulfillment for the award of
+      <strong>Bachelor of Engineering in Artificial Intelligence and Machine Learning</strong> of the
+      Visvesvaraya Technological University, Belagavi during the academic year <strong>2025–2026</strong>.
+      It is certified that all corrections / suggestions indicated for Internal Assessment have been incorporated in the report.
+      The Project report has been approved as it satisfies the academic requirements in respect of
+      [Course Name &amp; Code] prescribed for the said Degree.
+    </p>
+
+    <div class="sig-grid">
+      <div>
+        <div class="sig-line">
+          <strong>[Guide Name]</strong><br />
+          [Designation], Dept. of AIML<br />
+          BNMIT, Bengaluru
+        </div>
+      </div>
+      <div>
+        <div class="sig-line">
+          <strong>Dr. Sheba Selvam</strong><br />
+          Professor and HOD, Dept. of AIML<br />
+          BNMIT, Bengaluru
+        </div>
+      </div>
+    </div>
+
+    <div class="examiner-row">
+      <div><strong>Name &amp; Signature</strong></div>
+      <div>Examiner 1: _____________________________________________</div>
+      <div>Examiner 2: _____________________________________________</div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ACKNOWLEDGEMENT ==================== -->
+  <section class="page">
+    <div class="section-heading">ACKNOWLEDGEMENT</div>
+
+    <p>The satisfaction and euphoria that accompany the successful completion of any task would be incomplete without the mention of the people who made it possible, whose constant guidance and encouragement crowned our effort with success.</p>
+
+    <p>We would like to thank <strong>Shri Narayan Rao R. Maanay</strong>, Secretary, BNMEI, Bengaluru for providing an excellent academic environment in the College.</p>
+
+    <p>We would like to sincerely thank <strong>Prof. T. J. Rama Murthy</strong>, Director, BNMIT, Bengaluru, for having extended his support and encouraging us during the course of the work.</p>
+
+    <p>We would like to sincerely thank <strong>Dr. S. Y. Kulkarni</strong>, Additional Director &amp; Principal, BNMIT, Bengaluru for having extended his support and encouraging us during the course of the work.</p>
+
+    <p>We would like to express our gratitude to <strong>Prof. Eishwar N. Maanay</strong>, Dean, BNMIT, Bengaluru for his relentless support, guidance and assistance.</p>
+
+    <p>We would like to thank <strong>Dr. Krishnamurthy G. N</strong>, Deputy Director, BNMIT, Bengaluru for his constant encouragement.</p>
+
+    <p>We would like to thank <strong>Dr. Sheba Selvam</strong>, Professor and Head of the Department of Artificial Intelligence and Machine Learning, BNMIT, Bengaluru who has shared her opinions and thoughts which helped us in the completion of our project successfully.</p>
+
+    <p>We would also like to thank our Guide <strong>[Guide Name]</strong>, [Designation], Department of Artificial Intelligence and Machine Learning, BNMIT, Bengaluru, and appreciate the time and effort invested in providing direction, constructive feedback, and encouragement.</p>
+
+    <p>Finally, we would like to thank all technical and non-technical faculty members of Department of Artificial Intelligence and Machine Learning, BNMIT, Bengaluru, for their support. We would like to thank our Family and Friends for their unfailing moral support and encouragement.</p>
+
+    <div style="text-align:right; font-weight:bold; margin-top:30px; line-height:1.8;">
+      [STUDENT NAME 1] ([USN 1])<br />
+      [STUDENT NAME 2] ([USN 2])
+    </div>
+    <div class="roman-footer">i</div>
+  </section>
+
+  <!-- ==================== 4. TABLE OF CONTENTS ==================== -->
+  <section class="page">
+    <div class="section-heading">TABLE OF CONTENTS</div>
+    <table class="academic toc">
+      <thead>
+        <tr>
+          <th>Sl. No.</th>
+          <th>Content</th>
+          <th>Page No.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Acknowledgement</td><td>i</td></tr>
+        <tr><td>2</td><td>Table of Contents</td><td>ii</td></tr>
+        <tr><td>3</td><td>List of Figures</td><td>iii</td></tr>
+        <tr><td>4</td><td>Abstract</td><td>iv</td></tr>
+        <tr><td>5</td><td>Chapter 1: Introduction</td><td>1</td></tr>
+        <tr><td>6</td><td>Chapter 2: Problem Statement</td><td>4</td></tr>
+        <tr><td>7</td><td>Chapter 3: System Design</td><td>6</td></tr>
+        <tr><td>8</td><td>Chapter 4: Implementation</td><td>8</td></tr>
+        <tr><td>9</td><td>Chapter 5: Results</td><td>11</td></tr>
+        <tr><td>10</td><td>Chapter 6: Conclusion and Future Enhancements</td><td>14</td></tr>
+        <tr><td>11</td><td>References</td><td>15</td></tr>
+      </tbody>
+    </table>
+    <div class="roman-footer">ii</div>
+  </section>
+
+  <!-- ==================== 5. LIST OF FIGURES ==================== -->
+  <section class="page">
+    <div class="section-heading">LIST OF FIGURES</div>
+    <table class="academic toc">
+      <thead>
+        <tr>
+          <th>Figure Number</th>
+          <th>Description</th>
+          <th>Page No.</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>3.1</td><td>System Architecture of AI-Based Medicine Identification &amp; 3D/AR Platform</td><td>7</td></tr>
+        <tr><td>3.2</td><td>End-to-End Application Workflow Flowchart</td><td>7</td></tr>
+        <tr><td>4.1</td><td>Software and Technology Requirements</td><td>8</td></tr>
+        <tr><td>4.2</td><td>HOG &amp; RGB Histogram Feature Extraction Implementation</td><td>9</td></tr>
+        <tr><td>4.3</td><td>Flask REST API Prediction &amp; Blender File Serving</td><td>9</td></tr>
+        <tr><td>4.4</td><td>3D Animation Gallery &amp; Blender 5.2 Pipeline Overview</td><td>10</td></tr>
+        <tr><td>5.1</td><td>3D Tablet and Strip Previews — Acemiz, Meftal 250 DT &amp; Melecobalamine</td><td>11</td></tr>
+        <tr><td>5.2</td><td>3D Tablet and Alu-Alu Strip Previews — Montair &amp; Zincovit</td><td>12</td></tr>
+        <tr><td>5.3</td><td>Blender 5.2 Cross-Section and Cinematic Product Reveal Renders</td><td>13</td></tr>
+        <tr><td>5.4</td><td>Dataset Distribution and Medicine Packaging Specifications</td><td>13</td></tr>
+      </tbody>
+    </table>
+    <div class="roman-footer">iii</div>
+  </section>
+
+  <!-- ==================== 6. ABSTRACT ==================== -->
+  <section class="page">
+    <div class="section-heading">ABSTRACT</div>
+    <p>
+      Medication errors arising from look-alike tablets, faded blister labels, and complex multi-drug regimens pose a serious risk to patient safety, especially for elderly patients and caregivers managing daily prescriptions. Traditional text lookup or manual verification is time-consuming and prone to misidentification when packaging is damaged or partially used. This project presents an <strong>AI-Based Medicine Identification and Reminder System with 3D and Augmented Reality (AR) Visualization</strong> capable of classifying five widely prescribed medicines—<strong>Acemiz, Meftal 250 DT, Melecobalamine, Montair, and Zincovit</strong>—directly from uploaded photographs and presenting realistic interactive 3D models and animations.
+    </p>
+    <p>
+      For automated visual recognition, the backend extracts an 8,148-dimensional feature representation combining Histogram of Oriented Gradients (HOG) shape descriptors and 16-bin-per-channel RGB colour histograms from resized 128×128 images, normalized with a StandardScaler and classified by a balanced Linear Support Vector Machine (LinearSVC) model served over a Python Flask REST API. Upon identification, the HTML5/Three.js frontend stops its live optical scanning animation, updates medicine metadata and dosage reminder controls, and renders medicine-specific 3D tablets and blister strips exported as GLB assets from Blender 5.2 LTS.
+    </p>
+    <p>
+      To enhance patient comprehension and educational demonstration, the system integrates a WebXR Augmented Reality placement mode, interactive Three.js tablet-to-strip assembly controls, a dedicated <strong>3D Animation Gallery</strong> supporting five keyframed animation categories (Individual Tablet Rotation, Tablet-to-Strip Transformation, Front-to-Back Rotation, Illustrative Tablet Cross-Section, and Cinematic Product Reveal) driven by <code>THREE.AnimationMixer</code>, and direct download/launch integration for native Blender 5.2 (<code>.blend</code>) source files.
+    </p>
+    <div class="roman-footer">iv</div>
+  </section>
+
+  <!-- ==================== CHAPTER 1: INTRODUCTION ==================== -->
+  <section class="page">
+    <div class="chapter-label">CHAPTER 1</div>
+    <div class="chapter-title">INTRODUCTION</div>
+
+    <h2 class="sub">1.1 Background Information</h2>
+    <p>
+      Healthcare delivery increasingly relies on outpatient pharmacotherapy, where patients take multiple oral tablets and capsules at scheduled intervals without direct clinical supervision. Similarities in tablet size, circular or oblong geometry, blister foil colours, and abbreviated typography frequently lead to confusion between distinct medications. Elderly individuals, visually impaired patients, and family caregivers are particularly vulnerable to taking an incorrect tablet or missing scheduled doses.
+    </p>
+    <p>
+      Advances in Computer Vision, Machine Learning, and browser-based 3D WebGL rendering create an opportunity to make medicine verification immediate, visual, and accessible. Classical feature descriptors such as Histogram of Oriented Gradients (HOG) effectively capture edge contours, printed text boundaries, and packaging outlines, while normalized RGB colour histograms capture characteristic tablet coating hues (such as yellowish-orange, pale yellow, deep red, bilayer pink-peach/white, and dark green) and metallic silver or gold foil surfaces. Paired with a Linear Support Vector Machine (SVM), this lightweight pipeline delivers fast CPU inference suitable for local deployment on standard laptops without requiring heavy GPU hardware.
+    </p>
+    <p>
+      Furthermore, pairing automated identification with realistic 3D pharmaceutical models bridges the gap between a text prediction label and confident human recognition. Using Blender 5.2 LTS for precision BMesh geometry modelling, realistic Principled BSDF materials, and keyframed animations—and Three.js plus WebXR on the web frontend—users can inspect individual tablets, examine both front blister domes and reverse foil artwork, visualize tablet-to-strip packaging assembly, and view medicines in real-world space alongside integrated dose reminders.
+    </p>
+
+    <h2 class="sub">1.2 Objectives and Scope of the Project</h2>
+    <p>The primary objective of this project is to design and implement an accurate, interactive, and lightweight AI-driven medicine identification platform combining machine learning, 3D graphics, and medication adherence reminders.</p>
+    <p>The specific objectives are:</p>
+    <ul>
+      <li>To classify images of five common medicines (Acemiz, Meftal 250 DT, Melecobalamine, Montair, and Zincovit) using HOG and RGB Histogram features with a trained LinearSVC pipeline.</li>
+      <li>To expose real-time image classification, Blender file launching, animation manifest serving, and <code>.blend</code> download APIs through a Python Flask backend.</li>
+      <li>To design medicine-specific, realistic 3D individual tablet and blister strip models in Blender 5.2 LTS—accurately preserving shapes, coatings, bilayer geometry, Alu-Alu/PVC domes, tablet counts, and front/back foil artwork—and export optimized GLB models.</li>
+      <li>To build an interactive Three.js web frontend featuring a real-time scanning overlay, individual tablet vs. complete strip views, 360° inspection, WebXR AR surface placement, and animated tablet-to-strip assembly.</li>
+      <li>To provide a dedicated <strong>3D Animation Gallery</strong> displaying five keyframed animation categories per medicine using <code>THREE.AnimationMixer</code> along with direct download of original Blender 5.2 source files.</li>
+      <li>To integrate a browser-based Medicine Reminder module enabling users to schedule daily or weekly dose alerts automatically prefilled from AI identification results.</li>
+    </ul>
+    <p>
+      The scope covers offline-capable dataset preprocessing, SVM model inference, five targeted medicine classes totaling 217 raw training/test images, 25 animated GLB/Blender models across five animation categories, and responsive desktop/mobile browser visualization optimized for Microsoft Edge and integrated Intel graphics.
+    </p>
+
+    <h2 class="sub">1.3 Methodology / Approach</h2>
+    <p>Development followed a modular six-stage engineering methodology:</p>
+    <ol>
+      <li><strong>Requirement Analysis &amp; Specification:</strong> Physical tablet proportions, surface finishes (glossy, film-coated, bilayered, uncoated), strip layouts (5×2, 3×4 <code>4-2-4</code>, and 5×3), and foil packaging designs were documented from reference strips for all five classes.</li>
+      <li><strong>Dataset Preparation &amp; Feature Engineering:</strong> Raw medicine images (<code>217</code> total across five folders) were standardized to 128×128 RGB pixels in <code>features.py</code> to extract 8,100 HOG features and 48 RGB histogram bins (8,148 features per image).</li>
+      <li><strong>SVM Model Training:</strong> In <code>train_model.py</code>, features were split 80/20 with stratification, scaled via <code>StandardScaler</code>, trained using <code>LinearSVC(class_weight="balanced", max_iter=5000)</code>, and persisted with <code>joblib</code> to <code>medicine_svm.pkl</code>.</li>
+      <li><strong>3D Asset &amp; Animation Creation in Blender 5.2:</strong> Procedural BMesh builders (<code>create_tablet_models.py</code>, <code>create_animations.py</code>, <code>create_gallery_animations.py</code>) generated distinct per-medicine meshes, packed UV foil textures, EEVEE studio previews, and keyframed animations exported to compressed GLB clips.</li>
+      <li><strong>Backend &amp; Frontend Integration:</strong> Flask (<code>app.py</code>) connected REST endpoints to the responsive frontend (<code>Frontend/index.html</code>) incorporating Three.js, OrbitControls, GLTFLoader, AnimationMixer, and WebXR AR placement.</li>
+      <li><strong>Verification &amp; Testing:</strong> All 25 <code>.blend</code> timelines and keyframes were validated in Blender 5.2 headless mode, all 25 GLB files were parsed for unified animation clips, frontend JavaScript blocks were syntax-checked, and end-to-end packaging details were inspected visually via EEVEE test renders.</li>
+    </ol>
+  </section>
+
+  <!-- ==================== CHAPTER 2: PROBLEM STATEMENT ==================== -->
+  <section class="page">
+    <div class="chapter-label">CHAPTER 2</div>
+    <div class="chapter-title">PROBLEM STATEMENT</div>
+
+    <h2 class="sub">2.1 Identification of the Problem</h2>
+    <p>
+      In everyday household healthcare, patients frequently store multiple blister strips together or handle partially consumed strips whose brand name has been torn away or obscured. Visually verifying a medicine solely by reading fine print on foil backing is difficult for senior citizens and caregivers, while generic look-alike tablets can easily be mistaken for one another.
+    </p>
+    <p>Key challenges identified include:</p>
+    <ul>
+      <li>Difficulty distinguishing medicines with similar strip dimensions or metallic aluminium packaging without clear visual aids.</li>
+      <li>Inconvenience of manually searching text names when brand ink on blister foil is faded or damaged.</li>
+      <li>Lack of visual context in plain-text lookup tools, which do not show how the actual individual tablet (including bilayer colouring or thickness) looks outside its opaque Alu-Alu cavity.</li>
+      <li>Frequent confusion between tablet dosage forms, strip layouts (such as 10-tablet 4-2-4 strips vs. 15-tablet 3×5 strips), and adherence schedules.</li>
+    </ul>
+
+    <h2 class="sub">2.2 Need for the System</h2>
+    <p>
+      There is a practical need for an accessible software system that combines image-based AI recognition with accurate 3D pharmaceutical visualization and dosage reminders. Specifically, patients and learners benefit from:
+    </p>
+    <ul>
+      <li>Fast camera/image upload identification that requires only a smartphone or webcam photograph.</li>
+      <li>Immediate visual confirmation through realistic 3D models matching the real tablet colour, shape, and front/back foil design.</li>
+      <li>Interactive 360-degree, cross-section, and tablet-to-strip animations that make tablet geometry and packaging structure immediately understandable.</li>
+      <li>Integrated reminder scheduling directly linked to the identified medicine name to prevent missed or incorrect doses.</li>
+    </ul>
+
+    <h2 class="sub">2.3 Proposed Solution</h2>
+    <p>
+      The proposed system integrates an SVM image classifier (Python, Scikit-learn, Scikit-image), a Flask REST backend, Blender 5.2 LTS 3D assets, and a Three.js/WebXR interactive web application. When a user uploads a medicine image and clicks <strong>Identify Medicine</strong>, a blue scanning beam animates across the preview while the real Flask <code>/predict</code> request executes feature extraction and SVM inference.
+    </p>
+    <p>
+      Once classified, the dashboard displays a confirmation checkmark, updates medicine metadata (category, dosage form, real tablet colour, strip foil specification, and manufacturer), auto-populates the reminder input, and loads the corresponding medicine's 3D GLB model. Users can toggle between <strong>Individual Tablet</strong>, <strong>Front View</strong>, <strong>Back View</strong>, <strong>Assemble Strip</strong> animation, <strong>360° View</strong>, <strong>Launch AR</strong>, direct Blender desktop launch, and a dedicated <strong>3D Animation Gallery</strong> featuring five animation modes and downloadable <code>.blend</code> source files.
+    </p>
+  </section>
+
+  <!-- ==================== CHAPTER 3: SYSTEM DESIGN ==================== -->
+  <section class="page">
+    <div class="chapter-label">CHAPTER 3</div>
+    <div class="chapter-title">SYSTEM DESIGN</div>
+
+    <h2 class="sub">3.1 Architectural Overview of the System</h2>
+    <p>The platform follows a four-layer modular architecture separating client presentation, REST application orchestration, SVM machine learning inference, and structured 3D/dataset asset storage:</p>
+    <ul>
+      <li><strong>Presentation Layer (Frontend / Client Side):</strong> Built using HTML5, CSS3, ES6 JavaScript, Three.js (v0.170.0), OrbitControls, GLTFLoader, AnimationMixer, and WebXR. Provides two primary views: the Medicine Identifier dashboard (upload scanner, metadata card, 3D interactive viewer, AR overlay, and dose reminders) and the 3D Animation Gallery.</li>
+      <li><strong>Application Layer (Backend / Flask API):</strong> Implemented in Python using Flask and Flask-CORS (<code>ML_Backend/app.py</code>). Exposes routes <code>/app</code>, <code>/predict</code>, <code>/open-blender</code>, <code>/api/gallery-manifest</code>, <code>/animations/&lt;path&gt;</code>, and <code>/download-blend</code> to validate inputs, invoke the classifier, launch local Blender scenes, and serve verified GLB/PNG/Blend resources.</li>
+      <li><strong>Machine Learning Layer:</strong> Comprises <code>features.py</code> (128×128 resize, HOG edge descriptor, 16-bin RGB histogram) and the serialized <code>StandardScaler + LinearSVC</code> pipeline (<code>models/medicine_svm.pkl</code>) classifying inputs into the five target medicines.</li>
+      <li><strong>Data &amp; 3D Asset Layer:</strong> Stores raw image datasets (<code>ML_Backend/dataset/Pharmassist/raw/</code>), uploaded user images, Blender 5.2 source scenes (<code>Blender_Models/</code> and <code>Animations/&lt;Med&gt;/Blender/</code>), packed foil PNG textures, EEVEE preview thumbnails, and exported GLB models (<code>Frontend/models/</code> and <code>Animations/&lt;Med&gt;/GLB/</code>).</li>
+    </ul>
+
+    <h2 class="sub">3.2 System Architecture Diagram</h2>
+    <div class="figure-box">
+      <svg viewBox="0 0 780 390" width="100%" style="max-width:740px; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc;">
+        <rect x="0" y="0" width="780" height="40" fill="#1a2b4a" rx="6" />
+        <text x="390" y="25" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="middle">AI-BASED MEDICINE IDENTIFICATION &amp; 3D/AR SYSTEM ARCHITECTURE</text>
+
+        <!-- Presentation -->
+        <rect x="20" y="60" width="215" height="215" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+        <text x="127" y="82" fill="#1e3a8a" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">PRESENTATION LAYER</text>
+        <text x="127" y="97" fill="#475569" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">(HTML5, CSS3, Three.js, WebXR)</text>
+        <rect x="35" y="110" width="185" height="28" rx="5" fill="#fff" stroke="#93c5fd" /><text x="127" y="128" font-family="Arial" font-size="10.5" text-anchor="middle">Image Upload &amp; Scan Overlay</text>
+        <rect x="35" y="145" width="185" height="28" rx="5" fill="#fff" stroke="#93c5fd" /><text x="127" y="163" font-family="Arial" font-size="10.5" text-anchor="middle">3D Tablet / Strip / AR Viewer</text>
+        <rect x="35" y="180" width="185" height="28" rx="5" fill="#fff" stroke="#93c5fd" /><text x="127" y="198" font-family="Arial" font-size="10.5" text-anchor="middle">3D Gallery (AnimationMixer)</text>
+        <rect x="35" y="215" width="185" height="28" rx="5" fill="#fff" stroke="#93c5fd" /><text x="127" y="233" font-family="Arial" font-size="10.5" text-anchor="middle">Medicine Info &amp; Reminders</text>
+
+        <!-- Application -->
+        <rect x="282" y="60" width="215" height="215" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2" />
+        <text x="389" y="82" fill="#065f46" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">APPLICATION LAYER</text>
+        <text x="389" y="97" fill="#475569" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">(Python Flask REST API)</text>
+        <rect x="297" y="110" width="185" height="28" rx="5" fill="#fff" stroke="#6ee7b7" /><text x="389" y="128" font-family="Arial" font-size="10.5" text-anchor="middle">POST /predict (SVM Inference)</text>
+        <rect x="297" y="145" width="185" height="28" rx="5" fill="#fff" stroke="#6ee7b7" /><text x="389" y="163" font-family="Arial" font-size="10.5" text-anchor="middle">GET /api/gallery-manifest</text>
+        <rect x="297" y="180" width="185" height="28" rx="5" fill="#fff" stroke="#6ee7b7" /><text x="389" y="198" font-family="Arial" font-size="10.5" text-anchor="middle">GET /download-blend (.blend)</text>
+        <rect x="297" y="215" width="185" height="28" rx="5" fill="#fff" stroke="#6ee7b7" /><text x="389" y="233" font-family="Arial" font-size="10.5" text-anchor="middle">GET /open-blender (Blender 5.2)</text>
+
+        <!-- ML Layer -->
+        <rect x="545" y="60" width="215" height="215" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2" />
+        <text x="652" y="82" fill="#4c1d95" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">MACHINE LEARNING LAYER</text>
+        <text x="652" y="97" fill="#475569" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">(Scikit-learn &amp; Scikit-image)</text>
+        <rect x="560" y="110" width="185" height="34" rx="5" fill="#fff" stroke="#c4b5fd" /><text x="652" y="131" font-family="Arial" font-size="10.5" text-anchor="middle">Resize 128x128 &amp; Grayscale</text>
+        <rect x="560" y="152" width="185" height="34" rx="5" fill="#fff" stroke="#c4b5fd" /><text x="652" y="173" font-family="Arial" font-size="10.5" text-anchor="middle">HOG (8100) + RGB Hist (48)</text>
+        <rect x="560" y="194" width="185" height="34" rx="5" fill="#fff" stroke="#c4b5fd" /><text x="652" y="215" font-family="Arial" font-size="10.5" text-anchor="middle">StandardScaler + LinearSVC</text>
+        <rect x="560" y="235" width="185" height="28" rx="5" fill="#ede9fe" stroke="#8b5cf6" /><text x="652" y="253" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle">5 Medicine Classes Output</text>
+
+        <!-- Data Layer -->
+        <rect x="20" y="298" width="740" height="76" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2" />
+        <text x="390" y="319" fill="#9a3412" font-family="Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">DATA &amp; BLENDER 3D ASSET LAYER</text>
+        <rect x="35" y="330" width="165" height="32" rx="4" fill="#fff" stroke="#fdba74" /><text x="117" y="350" font-family="Arial" font-size="10" text-anchor="middle">Dataset (217 Images)</text>
+        <rect x="215" y="330" width="165" height="32" rx="4" fill="#fff" stroke="#fdba74" /><text x="297" y="350" font-family="Arial" font-size="10" text-anchor="middle">medicine_svm.pkl</text>
+        <rect x="395" y="330" width="170" height="32" rx="4" fill="#fff" stroke="#fdba74" /><text x="480" y="350" font-family="Arial" font-size="10" text-anchor="middle">25 Animated .blend Files</text>
+        <rect x="580" y="330" width="165" height="32" rx="4" fill="#fff" stroke="#fdba74" /><text x="662" y="350" font-family="Arial" font-size="10" text-anchor="middle">GLB Models &amp; Previews</text>
+
+        <!-- Arrows -->
+        <line x1="235" y1="145" x2="282" y2="145" stroke="#334155" stroke-width="2" />
+        <line x1="235" y1="185" x2="282" y2="185" stroke="#334155" stroke-width="2" />
+        <line x1="497" y1="165" x2="545" y2="165" stroke="#334155" stroke-width="2" />
+        <line x1="389" y1="275" x2="389" y2="298" stroke="#334155" stroke-width="2" />
+      </svg>
+      <div class="figure-caption">Fig 3.1: System Architecture of AI-Based Medicine Identification &amp; 3D/AR Platform</div>
+    </div>
+
+    <h2 class="sub">3.3 Application Workflow Flowchart</h2>
+    <div class="figure-box">
+      <svg viewBox="0 0 760 270" width="100%" style="max-width:740px; border:1px solid #cbd5e1; border-radius:8px; background:#ffffff;">
+        <rect x="18" y="18" width="120" height="44" rx="22" fill="#fee2e2" stroke="#ef4444" stroke-width="1.8" />
+        <text x="78" y="44" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle">Start / Upload</text>
+
+        <rect x="165" y="18" width="150" height="44" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.8" />
+        <text x="240" y="37" font-family="Arial" font-size="10.5" font-weight="bold" text-anchor="middle">Scan UI Animation</text>
+        <text x="240" y="51" font-family="Arial" font-size="9.5" text-anchor="middle">POST /predict Request</text>
+
+        <rect x="342" y="18" width="170" height="44" rx="6" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.8" />
+        <text x="427" y="37" font-family="Arial" font-size="10.5" font-weight="bold" text-anchor="middle">Feature Extraction</text>
+        <text x="427" y="51" font-family="Arial" font-size="9.5" text-anchor="middle">HOG (8100) + RGB (48)</text>
+
+        <rect x="540" y="18" width="195" height="44" rx="6" fill="#dcfce7" stroke="#22c55e" stroke-width="1.8" />
+        <text x="637" y="37" font-family="Arial" font-size="10.5" font-weight="bold" text-anchor="middle">LinearSVC Prediction</text>
+        <text x="637" y="51" font-family="Arial" font-size="9.5" text-anchor="middle">Returns Medicine Name</text>
+
+        <line x1="138" y1="40" x2="165" y2="40" stroke="#334155" stroke-width="2" />
+        <line x1="315" y1="40" x2="342" y2="40" stroke="#334155" stroke-width="2" />
+        <line x1="512" y1="40" x2="540" y2="40" stroke="#334155" stroke-width="2" />
+        <line x1="637" y1="62" x2="637" y2="102" stroke="#334155" stroke-width="2" />
+        <line x1="125" y1="102" x2="637" y2="102" stroke="#334155" stroke-width="2" />
+
+        <rect x="30" y="120" width="190" height="52" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8" />
+        <text x="125" y="142" font-family="Arial" font-size="10.5" font-weight="bold" text-anchor="middle">Load Medicine 3D GLB</text>
+        <text x="125" y="157" font-family="Arial" font-size="9.5" text-anchor="middle">Tablet / Front / Back / Assemble</text>
+
+        <rect x="260" y="120" width="215" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" />
+        <text x="367" y="142" font-family="Arial" font-size="10.5" font-weight="bold" text-anchor="middle">3D Animation Gallery</text>
+        <text x="367" y="157" font-family="Arial" font-size="9.5" text-anchor="middle">Cross-Section / Cinematic / Blend</text>
+
+        <rect x="515" y="120" width="215" height="52" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8" />
+        <text x="622" y="142" font-family="Arial" font-size="10.5" font-weight="bold" text-anchor="middle">AR View &amp; Reminders</text>
+        <text x="622" y="157" font-family="Arial" font-size="9.5" text-anchor="middle">WebXR Placement &amp; Alerts</text>
+
+        <line x1="125" y1="102" x2="125" y2="120" stroke="#334155" stroke-width="2" />
+        <line x1="367" y1="102" x2="367" y2="120" stroke="#334155" stroke-width="2" />
+        <line x1="622" y1="102" x2="622" y2="120" stroke="#334155" stroke-width="2" />
+
+        <rect x="290" y="205" width="175" height="42" rx="21" fill="#e2e8f0" stroke="#475569" stroke-width="1.8" />
+        <text x="377" y="230" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle">Interactive Verification Complete</text>
+        <line x1="367" y1="172" x2="367" y2="205" stroke="#334155" stroke-width="2" />
+      </svg>
+      <div class="figure-caption">Fig 3.2: End-to-End Application Workflow Flowchart</div>
+    </div>
+    <p>
+      As illustrated in Fig 3.2, user interaction begins with image upload and an optical scan animation while the Flask server runs validation, preprocessing, and LinearSVC classification. Once predicted, the corresponding medicine GLB loads automatically, enabling immediate 3D/AR inspection, gallery playback, Blender launch, or dose reminder creation.
+    </p>
+  </section>
+
+  <!-- ==================== CHAPTER 4: IMPLEMENTATION ==================== -->
+  <section class="page">
+    <div class="chapter-label">CHAPTER 4</div>
+    <div class="chapter-title">IMPLEMENTATION</div>
+
+    <h2 class="sub">4.1 Development Environment &amp; Software Requirements</h2>
+    <p>
+      The project was implemented locally on Windows using Python for machine learning and API services, Blender 5.2 LTS for procedural 3D modelling and animation, and HTML/CSS/JavaScript with Three.js and WebXR for browser visualization optimized for Microsoft Edge and integrated Intel graphics.
+    </p>
+
+    <div class="figure-box">
+      <table class="academic">
+        <thead>
+          <tr><th>Component</th><th>Technology / Library Used</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Frontend &amp; UI</td><td>HTML5, CSS3, ES6 JavaScript</td></tr>
+          <tr><td>3D &amp; AR Rendering</td><td>Three.js (v0.170.0), OrbitControls, GLTFLoader, AnimationMixer, WebXR</td></tr>
+          <tr><td>Backend Framework</td><td>Python, Flask, Flask-CORS</td></tr>
+          <tr><td>ML Classifier</td><td>Scikit-learn (StandardScaler, LinearSVC, joblib)</td></tr>
+          <tr><td>Image Processing &amp; Features</td><td>Pillow (PIL), NumPy, Scikit-image (HOG, rgb2gray)</td></tr>
+          <tr><td>3D Modelling &amp; Animation</td><td>Blender 5.2 LTS (bpy, bmesh, EEVEE, glTF 2.0 Exporter)</td></tr>
+        </tbody>
+      </table>
+      <div class="figure-caption">Fig 4.1: Software and Technology Requirements</div>
+    </div>
+
+    <h2 class="sub">4.2 Feature Extraction &amp; SVM Classification Implementation</h2>
+    <p>
+      In <code>ML_Backend/features.py</code>, each uploaded medicine image is converted to RGB, resized to <code>128×128</code>, and processed along two complementary paths: grayscale Histogram of Oriented Gradients (9 orientations, 8×8 pixels per cell, 2×2 cells per block) yielding 8,100 gradient shape features, and 16-bin normalized RGB channel histograms yielding 48 colour features. In <code>train_model.py</code>, a stratified 80/20 split trains a StandardScaler and balanced LinearSVC classifier (5,000 max iterations) saved as <code>models/medicine_svm.pkl</code>.
+    </p>
+
+    <div class="figure-box">
+      <pre class="code-box">def extract_features(image_path):
+    image = Image.open(image_path).convert("RGB").resize((128, 128))
+    image = np.array(image)
+    gray = rgb2gray(image)
+    hog_features = hog(gray, orientations=9, pixels_per_cell=(8, 8), cells_per_block=(2, 2))
+    color_features = []
+    for i in range(3):
+        hist = np.histogram(image[:, :, i], bins=16, range=(0, 256), density=True)[0]
+        color_features.extend(hist)
+    return np.concatenate([hog_features, color_features])</pre>
+      <div class="figure-caption">Fig 4.2: HOG &amp; RGB Histogram Feature Extraction Implementation (features.py)</div>
+    </div>
+
+    <h2 class="sub">4.3 Flask Backend &amp; Asset Download API</h2>
+    <p>
+      <code>ML_Backend/app.py</code> exposes <code>POST /predict</code> for real-time classification, <code>GET /open-blender</code> to open individual tablet, strip, or animation <code>.blend</code> files in Blender 5.2, <code>GET /api/gallery-manifest</code> to dynamically list verified gallery animations on disk, <code>GET /animations/&lt;path&gt;</code> for GLB/PNG delivery, and <code>GET /download-blend</code> to stream original <code>.blend</code> source files as downloads.
+    </p>
+
+    <div class="figure-box">
+      <pre class="code-box">@app.route("/predict", methods=["POST"])
+def predict():
+    if "image" not in request.files:
+        return jsonify({"error": "No image uploaded"})
+    file = request.files["image"]
+    os.makedirs("uploads", exist_ok=True)
+    image_path = os.path.join("uploads", file.filename)
+    file.save(image_path)
+    features = extract_features(image_path).reshape(1, -1)
+    prediction = model.predict(features)
+    return jsonify({"predicted_medicine": prediction[0]})</pre>
+      <div class="figure-caption">Fig 4.3: Flask REST API Prediction Implementation (app.py)</div>
+    </div>
+
+    <h2 class="sub">4.4 Frontend Visualization, Scanning &amp; Blender Animation Gallery</h2>
+    <p>
+      The web application (<code>Frontend/index.html</code>) implements two integrated sections accessible from the header navigation bar:
+    </p>
+    <ul>
+      <li><strong>Medicine Identifier View:</strong> Includes drag-and-drop image upload, an animated blue optical scanning beam cycling status text while awaiting <code>/predict</code>, an interactive Three.js viewer supporting <em>Individual Tablet</em>, <em>Assemble Strip</em>, <em>Complete Strip</em>, <em>Front/Back Flip</em>, <em>360° View</em>, and <em>Launch AR</em>, Blender desktop shortcuts, and Dose Reminders.</li>
+      <li><strong>3D Animation Gallery View:</strong> Displays five medicine cards rendered with Blender EEVEE tablet and strip thumbnails, allows selection across five keyframed animations per medicine, runs an isolated <code>THREE.AnimationMixer</code> player with Play, Pause, Restart, Scrubber, 360° Rotation, Zoom In/Out, and Full-Screen controls, and downloads genuine Blender 5.2 <code>.blend</code> files.</li>
+    </ul>
+
+    <div class="figure-box">
+      <pre class="code-box">Animations/
+├── Acemiz/         { Blender/, GLB/, Previews/ }
+├── Meftal_250_DT/  { Blender/, GLB/, Previews/ }
+├── Melecobalamine/ { Blender/, GLB/, Previews/ }
+├── Montair/        { Blender/, GLB/, Previews/ }
+└── Zincovit/       { Blender/, GLB/, Previews/ }
+
+Categories per Medicine (30 FPS, Auto-Clamped Bezier, Timeline Markers):
+  1. TabletRotation  (Frames 1–90)     4. CrossSection (Frames 1–240)
+  2. StripAssembly   (Frames 1–180)    5. Cinematic    (Frames 1–270)
+  3. FrontToBack     (Frames 1–120)</pre>
+      <div class="figure-caption">Fig 4.4: 3D Animation Gallery &amp; Blender 5.2 Pipeline Structure</div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 5: RESULTS ==================== -->
+  <section class="page">
+    <div class="chapter-label">CHAPTER 5</div>
+    <div class="chapter-title">RESULTS</div>
+
+    <h2 class="sub">5.1 Medicine Identification &amp; Interactive Scanning Results</h2>
+    <p>
+      Uploading a medicine photograph triggers the glowing blue scanning overlay and status progression while <code>POST /predict</code> executes SVM inference. Upon completion, the system displays a green checkmark badge with the predicted medicine name, renders its medicine-specific colour swatch and manufacturer details, pre-fills the reminder section, and loads the corresponding 3D GLB tablet or strip in the Three.js canvas.
+    </p>
+    <div class="placeholder-box">
+      [Optional: Insert Live Web Interface Screenshot Showing Predicted Medicine + Scanning Success Badge]
+    </div>
+
+    <h2 class="sub">5.2 Medicine-Specific 3D Tablet &amp; Blister Strip Models</h2>
+    <p>
+      Each of the five medicines possesses independent Blender 5.2 geometry, Principled BSDF coating material, strip grid arrangement, and UV-mapped front and reverse foil artwork:
+    </p>
+
+    <div class="figure-box">
+      <div class="img-grid-3">
+        <div class="thumb-card">
+          <img src="assets/acemiz_strip.png" alt="Acemiz 3D Strip" />
+          <div class="thumb-label">Acemiz (5×2 Oblong)</div>
+        </div>
+        <div class="thumb-card">
+          <img src="assets/meftal_strip.png" alt="Meftal 250 DT 3D Strip" />
+          <div class="thumb-label">Meftal 250 DT (4-2-4 Pattern)</div>
+        </div>
+        <div class="thumb-card">
+          <img src="assets/melecob_strip.png" alt="Melecobalamine 3D Strip" />
+          <div class="thumb-label">Melecobalamine (5×3 Maroon)</div>
+        </div>
+      </div>
+      <div class="figure-caption">Fig 5.1: 3D Tablet and Strip Previews — Acemiz, Meftal 250 DT &amp; Melecobalamine</div>
+    </div>
+
+    <div class="figure-box">
+      <div class="img-grid-2">
+        <div class="thumb-card">
+          <img src="assets/montair_tablet.png" alt="Montair Bilayer Tablet" />
+          <div class="thumb-label">Montair Bilayer Tablet (Pink / Off-White)</div>
+        </div>
+        <div class="thumb-card">
+          <img src="assets/montair_strip.png" alt="Montair Alu-Alu Strip" />
+          <div class="thumb-label">Montair 5×3 Alu-Alu Silver Strip</div>
+        </div>
+        <div class="thumb-card">
+          <img src="assets/zincovit_tablet.png" alt="Zincovit Dark Green Tablet" />
+          <div class="thumb-label">Zincovit Glossy Dark-Green Tablet</div>
+        </div>
+        <div class="thumb-card">
+          <img src="assets/zincovit_strip.png" alt="Zincovit Alu-Alu Strip" />
+          <div class="thumb-label">Zincovit 5×3 Alu-Alu Silver Strip</div>
+        </div>
+      </div>
+      <div class="figure-caption">Fig 5.2: 3D Tablet and Alu-Alu Strip Previews — Montair &amp; Zincovit</div>
+    </div>
+
+    <h2 class="sub">5.3 Advanced Blender 5.2 Animations (Cross-Section &amp; Cinematic Reveal)</h2>
+    <p>
+      Using BMesh plane bisection and face capping, the Cross-Section animation smoothly separates each tablet into left and right halves to expose the outer coating shell and illustrative inner core before seamlessly reassembling. The Cinematic Reveal fades up studio three-point lighting, orbits around the tablet, transitions to the complete strip, and presents extruded 3D typography. All 25 <code>.blend</code> files and 25 unified-clip <code>.glb</code> animations were verified in Blender 5.2.2 LTS.
+    </p>
+
+    <div class="figure-box">
+      <div class="img-grid-2">
+        <div class="thumb-card">
+          <img src="assets/montair_crosssection.png" alt="Montair Cross-Section Frame 145" />
+          <div class="thumb-label">Montair Cross-Section Cutaway (Frame 145)</div>
+        </div>
+        <div class="thumb-card">
+          <img src="assets/meftal_cinematic.png" alt="Meftal Cinematic Reveal Frame 220" />
+          <div class="thumb-label">Meftal 250 DT Cinematic Reveal (Frame 220)</div>
+        </div>
+      </div>
+      <div class="figure-caption">Fig 5.3: Blender 5.2 Cross-Section and Cinematic Product Reveal Renders</div>
+    </div>
+
+    <h2 class="sub">5.4 Dataset &amp; System Evaluation Summary</h2>
+    <div class="figure-box">
+      <table class="academic">
+        <thead>
+          <tr>
+            <th>Medicine Class</th>
+            <th>Raw Dataset Images</th>
+            <th>Tablet Shape &amp; Finish</th>
+            <th>Strip Layout &amp; Type</th>
+            <th>Exported Animations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Acemiz</td><td>26</td><td>Oblong, Film-coated Orange</td><td>10 tabs (5×2) · Transparent PVC</td><td>5 GLB + 5 Blend</td></tr>
+          <tr><td>Meftal 250 DT</td><td>47</td><td>Oblong, Slightly Glossy Pale Yellow</td><td>10 tabs (3×4, 4-2-4) · Silver/Gold</td><td>5 GLB + 5 Blend</td></tr>
+          <tr><td>Melecobalamine</td><td>49</td><td>Soft-Oval, Glossy Deep Maroon</td><td>15 tabs (5×3) · Maroon/Silver</td><td>5 GLB + 5 Blend</td></tr>
+          <tr><td>Montair</td><td>43</td><td>Round Bilayer (Pink-Peach / White)</td><td>15 tabs (5×3) · Alu-Alu Silver</td><td>5 GLB + 5 Blend</td></tr>
+          <tr><td>Zincovit</td><td>52</td><td>Round Glossy Dark Green</td><td>15 tabs (5×3) · Alu-Alu Silver</td><td>5 GLB + 5 Blend</td></tr>
+          <tr><th>Total</th><th>217</th><th colspan="2">Stratified 80/20 Train/Test Split · LinearSVC (8,148 features)</th><th>25 GLB + 25 Blend</th></tr>
+        </tbody>
+      </table>
+      <div class="figure-caption">Fig 5.4: Dataset Distribution and Medicine Packaging Specifications</div>
+    </div>
+    <div class="placeholder-box">
+      [Insert Evaluated Test Accuracy &amp; Classification Report Output from running <code>python ML_Backend/train_model.py</code>]
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 6: CONCLUSION & FUTURE ENHANCEMENTS ==================== -->
+  <section class="page">
+    <div class="chapter-label">CHAPTER 6</div>
+    <div class="chapter-title">CONCLUSION AND FUTURE ENHANCEMENTS</div>
+
+    <h2 class="sub">6.1 Conclusion</h2>
+    <p>
+      The <strong>AI-Based Medicine Identification and Reminder System with 3D &amp; AR Visualization</strong> was successfully designed and implemented using Python, Flask, Scikit-learn, Scikit-image, Blender 5.2 LTS, HTML5/CSS3/JavaScript, Three.js, and WebXR. By combining HOG edge features and RGB colour histograms with a balanced LinearSVC classifier trained across 217 images spanning five target medicines, the application provides fast, deterministic identification without requiring expensive GPU hardware.
+    </p>
+    <p>
+      Integrating custom-modelled, medicine-specific 3D tablets and blister strips alongside WebXR Augmented Reality, an interactive Three.js tablet-to-strip assembly player, and a full <strong>3D Animation Gallery</strong> backed by 25 verified Blender 5.2 <code>.blend</code> files and 25 animated GLB clips transforms plain text identification into a rich visual verification and educational tool. Together with the built-in reminder manager, the platform meets its core goal of improving medication recognition and adherence safety.
+    </p>
+
+    <h2 class="sub">6.2 Future Enhancements</h2>
+    <p>Several extensions can further expand the clinical and technical capability of the system:</p>
+    <ul>
+      <li>Expanding the training dataset and scaling to dozens or hundreds of prescription medicine classes using transfer learning (e.g., MobileNetV3 / EfficientNet) alongside SVM baselines.</li>
+      <li>Adding Optical Character Recognition (OCR) on blister reverse foil to extract batch numbers, expiry dates, and printed MRP automatically.</li>
+      <li>Implementing text-to-speech voice announcements and persistent mobile push notifications for scheduled medication reminders.</li>
+      <li>Integrating a multi-drug interaction checker to warn users when two identified medicines conflict clinically.</li>
+      <li>Packaging the frontend as a Progressive Web App (PWA) for offline edge deployment on low-cost clinical tablets and smartphones.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== REFERENCES ==================== -->
+  <section class="page">
+    <div class="section-heading">REFERENCES</div>
+    <ol style="line-height:1.75;">
+      <li>N. Dalal and B. Triggs, “Histograms of Oriented Gradients for Human Detection,” in <em>Proceedings of the IEEE Computer Society Conference on Computer Vision and Pattern Recognition (CVPR)</em>, pp. 886–893, 2005.</li>
+      <li>C. Cortes and V. Vapnik, “Support-Vector Networks,” <em>Machine Learning</em>, vol. 20, no. 3, pp. 273–297, 1995.</li>
+      <li>F. Pedregosa et al., “Scikit-learn: Machine Learning in Python,” <em>Journal of Machine Learning Research</em>, vol. 12, pp. 2825–2830, 2011. Available: https://scikit-learn.org</li>
+      <li>S. van der Walt et al., “scikit-image: Image processing in Python,” <em>PeerJ</em>, vol. 2, e453, 2014. Available: https://scikit-image.org</li>
+      <li>Pallets Projects, “Flask Web Development Documentation,” 2024. Available: https://flask.palletsprojects.com</li>
+      <li>Mr.doob and Three.js Contributors, “Three.js — JavaScript 3D Library &amp; GLTFLoader / AnimationMixer Documentation,” 2025. Available: https://threejs.org/docs/</li>
+      <li>Blender Foundation, “Blender 5.2 LTS Python API &amp; glTF 2.0 Exporter Documentation,” 2026. Available: https://docs.blender.org</li>
+      <li>W3C Immersive Web Working Group, “WebXR Device API Specification,” 2024. Available: https://www.w3.org/TR/webxr/</li>
+    </ol>
+  </section>
+
+</div>
+</body>
+</html>

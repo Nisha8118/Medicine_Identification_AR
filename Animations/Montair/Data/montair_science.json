@@ -1,0 +1,99 @@
+{
+  "medicine": "Montair",
+  "brandName": "Montair\u00ae-LC (Cipla Ltd.)",
+  "genericName": "Montelukast Sodium (10 mg eq.) + Levocetirizine HCl (5 mg) Bilayer Tablet",
+  "category": "CysLT1 Antagonist + Second-Generation H1 Antihistamine (Schedule H)",
+  "folder": "Montair",
+  "tabletAppearance": "Round bilayered uncoated tablet \u2014 one face light pink/peach (Iron Oxides) and opposite face white/off-white (15 tablets/strip, Alu-Alu).",
+  "formulationScience": {
+    "dosageForm": "Bilayered Uncoated Compressed Tablet in Moisture-Barrier Alu-Alu Foil",
+    "disintegrationBehavior": "No polymeric film-coat barrier: both uncoated bilayer strata rapidly hydrate in gastric fluid to minimize chemical incompatibility prior to ingestion while yielding immediate disintegration.",
+    "differenceFoodVsDrug": "Despite being compressed into a single bilayer tablet, the two drugs diverge dramatically in pharmacokinetics: Levocetirizine dissolves (~100% bioavailable) and leaves 85.4% unchanged in urine, whereas Montelukast (~64% bioavailable) is cleared ~86% via liver bile into feces!"
+  },
+  "digestionStages": [
+    {
+      "stage": 1,
+      "id": "mouth_oesophagus",
+      "title": "Consumption & Bilayer Intake",
+      "organ": "Oral Cavity & Oesophagus",
+      "summary": "Taken once daily (commonly in the evening). Dual-layer pink-peach and white tablet passes into the stomach.",
+      "narration": "Scene one: Swallowing the dual-colored pink and white bilayer Montair-LC tablet, which enters the stomach uncoated."
+    },
+    {
+      "stage": 2,
+      "id": "stomach",
+      "title": "Rapid Uncoated Bilayer Disintegration",
+      "organ": "Stomach (Gastric Lumen)",
+      "summary": "Both uncoated layers rapidly disintegrate in gastric juice, releasing polar Levocetirizine Hydrochloride and lipophilic Montelukast Sodium into solution/suspension.",
+      "narration": "Scene two: Stomach disintegration. Because Montair-LC has no outer film coat, both bilayer faces disintegrate quickly to liberate Levocetirizine and Montelukast."
+    },
+    {
+      "stage": 3,
+      "id": "small_intestine",
+      "title": "Parallel Intestinal Absorption",
+      "organ": "Small Intestine (Villi)",
+      "summary": "Both active molecules cross the small intestinal epithelium: Levocetirizine approaches ~100% oral bioavailability while adult Montelukast achieves ~64% mean oral bioavailability.",
+      "narration": "Scene three: Intestinal absorption. Dissolved Levocetirizine achieves nearly 100 percent absorption alongside Montelukast at roughly 64 percent bioavailability across intestinal villi."
+    },
+    {
+      "stage": 4,
+      "id": "bloodstream_liver",
+      "title": "Systemic Circulation & Divergent Organ Routing",
+      "organ": "Bloodstream, Airway & Hepatic Portal",
+      "summary": "Both circulate to nasal mucosa, skin, and bronchial airways; Montelukast undergoes active CYP2C8/3A4 hepatic processing while Levocetirizine largely bypasses liver metabolism unchanged.",
+      "narration": "Scene four: Bloodstream and liver. Both agents reach allergic airways via systemic blood, yet Montelukast enters hepatic CYP2C8 metabolism while Levocetirizine passes mostly unchanged."
+    }
+  ],
+  "mechanismOfAction": {
+    "title": "Complementary Dual Blockade: Late-Phase Leukotrienes + Immediate-Phase Histamine",
+    "targets": [
+      "Cysteinyl Leukotriene-1 (CysLT1) receptors on bronchial smooth muscle & eosinophils (Montelukast)",
+      "Peripheral Histamine H1 receptors on nasal mucosa, conjunctiva, and mast-cell targets (Levocetirizine)"
+    ],
+    "biologicalEffect": "Montelukast prevents leukotriene-driven airway swelling and bronchoconstriction, while Levocetirizine blocks histamine-mediated sneezing, watery eyes, runny nose, and hives.",
+    "activeVsEffect": "Montair-LC is preventive/maintenance controller therapy \u2014 it does NOT open airways rapidly during a sudden acute asthma attack (always use a rescue inhaler for acute bronchospasm).",
+    "steps": [
+      "Montelukast binds CysLT1 receptors in airway smooth muscle and endothelium, blocking leukotriene D4 inflammatory signaling.",
+      "Levocetirizine selectively blocks peripheral H1 receptors with low brain penetration.",
+      "Together they calm both early histamine sneezing and delayed leukotriene nasal/airway congestion."
+    ]
+  },
+  "metabolismElimination": {
+    "liverPathways": [
+      "Montelukast: Extensive hepatic CYP2C8 (dominant in vivo) plus CYP3A4 and CYP2C9 oxidation into inactive/minimally active metabolites excreted into bile.",
+      "Levocetirizine: Negligible hepatic metabolism (<14% metabolized); does NOT inhibit/induce CYP enzymes."
+    ],
+    "elimination": {
+      "renalPct": "Levocetirizine: ~85.4% excreted unchanged in Urine; Montelukast: <0.2% in Urine",
+      "fecalPct": "Montelukast: ~86% excreted via Biliary/Fecal clearance (12.9% for Levocetirizine)",
+      "halfLife": "Montelukast t1/2 ~2.7\u20135.5 hours; Levocetirizine t1/2 ~8\u20139 hours"
+    }
+  },
+  "safetySummary": "NEVER use to treat sudden asthma attacks. Monitor mood/sleep for Montelukast neuropsychiatric cautions, avoid driving if drowsy, and avoid in severe kidney failure / dialysis (Levocetirizine renal restriction).",
+  "narrations": {
+    "overview": "Montair-LC pairs Montelukast 10 milligrams with Levocetirizine 5 milligrams inside an Alu-Alu protected bilayer tablet for allergic rhinitis and asthma airway inflammation.",
+    "composition": "Composition: Two distinct active ingredients \u2014 Montelukast Sodium and Levocetirizine Hydrochloride \u2014 compressed in pink-peach and white iron-oxide-tinted layers.",
+    "formula": "Chemical formulas: Montelukast is C 35 H 36 Cl N O 3 S at 586.2 grams per mole, while Levocetirizine is C 21 H 25 Cl N 2 O 3 at 388.9 grams per mole.",
+    "molecule": "Viewing both verified PubChem 3D conformers side by side. Bright Teal represents Montelukast and Indigo Violet represents Levocetirizine, each styled with true CPK atom colors.",
+    "atom": "Zooming onto Sulfur, atomic number 16, sitting in Montelukast's thioether linker, alongside our conceptual electron probability cloud visualization.",
+    "cross_section": "Illustrative cutaway clearly highlighting the distinctive bilayer pink-peach and off-white architecture of the Montair-LC tablet.",
+    "how_it_works": "Dual receptor blockade: Levocetirizine blocks peripheral H1 histamine receptors to stop sneezing and itching, while Montelukast blocks CysLT1 leukotriene receptors to reduce airway swelling.",
+    "digestion": "Both uncoated tablet layers disintegrate together in the stomach and cross the small intestine, reaching systemic airways with distinct ~64% versus nearly 100% bioavailabilities.",
+    "metabolism": "Striking contrast in clearance: hepatic CYP2C8 metabolizes Montelukast for ~86% biliary fecal excretion, whereas ~85.4% of Levocetirizine leaves the body unchanged through kidney filtration into urine.",
+    "safety": "Medical safety guidance: Montair-LC is not a rescue inhaler for sudden asthma attacks; seek care for mood changes and adjust dosing in impaired kidney function."
+  },
+  "sources": [
+    {
+      "label": "Ciplamed & DailyMed \u2014 Montelukast + Levocetirizine Pharmacokinetics",
+      "url": "https://www.ciplamed.com/"
+    },
+    {
+      "label": "NIH MedlinePlus \u2014 Montelukast Boxed Neuropsychiatric Warning",
+      "url": "https://medlineplus.gov/druginfo/meds/a600014.html"
+    },
+    {
+      "label": "PubChem \u2014 Montelukast (CID 5281040) & Levocetirizine (CID 1549000)",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5281040"
+    }
+  ]
+}
