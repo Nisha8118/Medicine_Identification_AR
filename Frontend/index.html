@@ -334,50 +334,115 @@
         .viewer-hint { text-align: center; font-size: 0.72rem; color: var(--text-muted); margin-top: 10px; }
         .viewer-hint span { margin: 0 6px; }
 
-        /* ---- AR Overlay UI (shown over camera during AR) ---- */
+        /* ---- AR Overlay UI (shown over camera during WebXR AR) ---- */
         #ar-overlay {
             display: none;
             position: fixed; inset: 0; z-index: 9999;
             pointer-events: none;
+            user-select: none; -webkit-user-select: none;
         }
         #ar-overlay.active { display: block; }
+        #ar-gesture-layer {
+            position: absolute; inset: 0; z-index: 1;
+            pointer-events: auto;
+            touch-action: none;
+        }
 
         #ar-top-bar {
-            position: absolute; top: 0; left: 0; right: 0;
-            background: rgba(0,0,0,0.55);
-            backdrop-filter: blur(8px);
-            padding: 16px 20px;
-            display: flex; align-items: center; justify-content: space-between;
+            position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+            background: rgba(15,23,42,0.72);
+            backdrop-filter: blur(10px);
+            padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
             pointer-events: auto;
+            border-bottom: 1px solid rgba(148,163,184,0.22);
         }
         #ar-medicine-name {
-            color: #fff; font-size: 1rem; font-weight: 700;
-            display: flex; align-items: center; gap: 10px;
+            color: #fff; font-size: 0.9rem; font-weight: 700;
+            display: flex; align-items: center; gap: 8px;
         }
         #ar-medicine-dot {
-            width: 14px; height: 14px; border-radius: 50%;
+            width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0;
             background: #aaa; display: inline-block;
             box-shadow: 0 0 8px currentColor;
         }
+        #ar-med-select {
+            background: rgba(30,41,59,0.92); color: #f8fafc;
+            border: 1px solid rgba(56,189,248,0.45); border-radius: 999px;
+            padding: 5px 10px; font-size: 0.78rem; font-weight: 600;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
         .btn-exit-ar {
-            padding: 8px 20px; border-radius: 50px;
-            background: rgba(239,68,68,0.9); color: #fff;
-            border: none; font-size: 0.84rem; font-weight: 700;
+            padding: 7px 14px; border-radius: 50px;
+            background: rgba(239,68,68,0.92); color: #fff;
+            border: none; font-size: 0.78rem; font-weight: 700;
             cursor: pointer; font-family: 'Poppins', Arial, sans-serif;
             pointer-events: auto;
         }
-        #ar-hint-bar {
-            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
-            background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
-            color: #fff; padding: 10px 24px; border-radius: 50px;
-            font-size: 0.84rem; font-weight: 500; text-align: center;
-            white-space: nowrap; pointer-events: none;
-        }
         #ar-status {
-            position: absolute; top: 90px; left: 50%; transform: translateX(-50%);
-            background: rgba(59,130,246,0.85); color: #fff;
-            padding: 6px 20px; border-radius: 50px; font-size: 0.78rem; font-weight: 600;
-            pointer-events: none; transition: opacity 0.4s;
+            position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 3;
+            background: rgba(37,99,235,0.88); color: #fff;
+            padding: 5px 14px; border-radius: 50px; font-size: 0.74rem; font-weight: 600;
+            pointer-events: none; transition: opacity 0.3s, background 0.3s;
+            max-width: 92vw; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        #ar-info-card {
+            position: absolute; top: 98px; left: 10px; right: 10px; max-width: 360px; margin: 0 auto; z-index: 3;
+            background: rgba(15,23,42,0.80); backdrop-filter: blur(8px);
+            border: 1px solid rgba(56,189,248,0.35); border-radius: 12px;
+            padding: 8px 11px; color: #e2e8f0; font-size: 0.72rem; line-height: 1.4;
+            pointer-events: auto; display: none;
+        }
+        #ar-info-card.visible { display: block; }
+        #ar-hint-bar {
+            position: absolute; bottom: 136px; left: 50%; transform: translateX(-50%); z-index: 3;
+            background: rgba(15,23,42,0.72); backdrop-filter: blur(6px);
+            color: #f8fafc; padding: 6px 16px; border-radius: 50px;
+            font-size: 0.75rem; font-weight: 500; text-align: center;
+            max-width: 92vw; pointer-events: none; transition: opacity 0.3s;
+        }
+        #ar-bottom-dock {
+            position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+            background: rgba(15,23,42,0.82); backdrop-filter: blur(10px);
+            padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+            border-top: 1px solid rgba(148,163,184,0.22);
+            pointer-events: auto; display: flex; flex-direction: column; gap: 6px;
+        }
+        .ar-ctrl-row {
+            display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap;
+        }
+        .ar-btn {
+            padding: 6px 10px; border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.35);
+            background: rgba(30,41,59,0.9); color: #f1f5f9;
+            font-size: 0.72rem; font-weight: 600; cursor: pointer;
+            font-family: 'Poppins', Arial, sans-serif;
+            touch-action: manipulation;
+        }
+        .ar-btn.active {
+            background: linear-gradient(135deg, #2563eb, #0d9488);
+            border-color: #38bdf8; color: #fff;
+        }
+        .ar-btn-sci.active {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border-color: #c4b5fd;
+        }
+        #ar-science-drawer {
+            display: none; padding-top: 4px;
+            border-top: 1px dashed rgba(148,163,184,0.25);
+        }
+        #ar-science-drawer.open { display: flex; }
+        #ar-compat-banner {
+            display: none; margin-bottom: 12px; padding: 10px 12px;
+            border-radius: var(--radius-sm); font-size: 0.78rem; line-height: 1.45;
+            background: #f8fafc; border: 1.5px solid #cbd5e1; color: var(--text);
+        }
+        #ar-compat-banner.visible { display: block; }
+        .ar-quicklook-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 14px; border-radius: 999px; text-decoration: none;
+            background: linear-gradient(135deg, #0f172a, #1d4ed8); color: #fff;
+            font-size: 0.76rem; font-weight: 600; margin-top: 6px; margin-right: 6px;
         }
 
         /* ---- Reminder ---- */
@@ -1035,17 +1100,54 @@
 <!-- Blender toast notification -->
 <div id="blender-toast">🟠 Opening Blender…</div>
 
-<!-- ===== AR OVERLAY (shown during AR session) ===== -->
+<!-- ===== AR OVERLAY (shown during WebXR AR session) ===== -->
 <div id="ar-overlay">
+    <div id="ar-gesture-layer"></div>
     <div id="ar-top-bar">
         <div id="ar-medicine-name">
             <span id="ar-medicine-dot"></span>
-            <span id="ar-medicine-label">No medicine identified yet</span>
+            <span id="ar-medicine-label" style="display:none;">No medicine identified yet</span>
+            <select id="ar-med-select" aria-label="Switch AR medicine" onchange="window.arSwitchMedicine(this.value)">
+                <option value="Acemiz">Acemiz</option>
+                <option value="Meftal 250 DT">Meftal 250 DT</option>
+                <option value="Melecobalamine">Melecobalamine</option>
+                <option value="Montair">Montair</option>
+                <option value="Zincovit">Zincovit</option>
+            </select>
         </div>
-        <button class="btn-exit-ar" onclick="exitAR()">✕ Exit AR</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="ar-btn" id="ar-btn-info" onclick="window.arToggleInfo()">ℹ️ Info</button>
+            <button type="button" class="btn-exit-ar" onclick="exitAR()">✕ Exit AR</button>
+        </div>
     </div>
     <div id="ar-status">🔍 Move phone slowly over a flat surface…</div>
-    <div id="ar-hint-bar">👆 Tap a surface to place the tablet</div>
+    <div id="ar-info-card"></div>
+    <div id="ar-hint-bar">👆 Tap a detected surface to place medicine</div>
+    <div id="ar-bottom-dock">
+        <div class="ar-ctrl-row">
+            <button type="button" class="ar-btn active" id="ar-mode-tablet" onclick="window.arSetDisplayMode('tablet')">💊 Tablet</button>
+            <button type="button" class="ar-btn"        id="ar-mode-strip"  onclick="window.arSetDisplayMode('strip')">📦 Strip</button>
+            <button type="button" class="ar-btn"        id="ar-btn-spin"    onclick="window.arToggleSpin()">🔄 360°</button>
+            <button type="button" class="ar-btn ar-btn-sci" id="ar-btn-sci-toggle" onclick="window.arToggleScienceDrawer()">🧪 Explore</button>
+        </div>
+        <div class="ar-ctrl-row" id="ar-science-drawer">
+            <button type="button" class="ar-btn active" id="ar-sci-normal"      onclick="window.arSetScienceMode('normal')">✨ Product</button>
+            <button type="button" class="ar-btn"        id="ar-sci-cross"       onclick="window.arSetScienceMode('cross')">🔪 Cutaway</button>
+            <button type="button" class="ar-btn"        id="ar-sci-comp"        onclick="window.arSetScienceMode('composition')">🧬 Composition</button>
+            <button type="button" class="ar-btn"        id="ar-sci-mol"         onclick="window.arSetScienceMode('molecule')">⚛️ Molecule</button>
+            <button type="button" class="ar-btn"        id="ar-sci-atom"        onclick="window.arSetScienceMode('atom')">🫧 Atom Cloud</button>
+        </div>
+        <div class="ar-ctrl-row">
+            <button type="button" class="ar-btn" id="ar-btn-dragmode" onclick="window.arToggleDragMode()" title="Switch 1-finger drag between Rotate and Move on surface">🖐 Drag: Rotate</button>
+            <button type="button" class="ar-btn" onclick="window.arPlaceAtReticle()" title="Place or move to current surface reticle">📍 Place</button>
+            <button type="button" class="ar-btn" onclick="window.arAdjustScale(0.84)" title="Scale down">➖</button>
+            <span id="ar-scale-readout" style="color:#94a3b8;font-size:0.7rem;font-weight:700;min-width:34px;text-align:center;">1.0×</span>
+            <button type="button" class="ar-btn" onclick="window.arAdjustScale(1.18)" title="Scale up">➕</button>
+            <button type="button" class="ar-btn" onclick="window.arRotateStep()" title="Rotate 45 degrees">⟲</button>
+            <button type="button" class="ar-btn" onclick="window.arResetPlacement()" title="Reset scale & rotation">↺</button>
+            <button type="button" class="ar-btn" onclick="window.arRemovePlaced()" title="Remove placed model">🗑</button>
+        </div>
+    </div>
 </div>
 
 <!-- ===== MAIN ===== -->
@@ -1113,13 +1215,29 @@
 
         <!-- RIGHT PANEL: 3D Viewer -->
         <div class="card viewer-card">
-            <div class="card-title"><span>🔬</span> 3D Medicine Visualization</div>
+            <div class="card-title" style="justify-content:space-between;flex-wrap:wrap;">
+                <span style="display:flex;align-items:center;gap:8px;"><span>🔬</span> 3D Medicine Visualization</span>
+                <select id="viewer-med-select" aria-label="Choose medicine for 3D and AR" onchange="window.selectViewerMedicine(this.value)"
+                    style="padding:5px 10px;border-radius:999px;border:1.5px solid var(--border);background:#f8fafc;color:var(--navy);font-size:0.78rem;font-weight:600;font-family:'Poppins',Arial,sans-serif;">
+                    <option value="">Select Medicine…</option>
+                    <option value="Acemiz">Acemiz</option>
+                    <option value="Meftal 250 DT">Meftal 250 DT</option>
+                    <option value="Melecobalamine">Melecobalamine</option>
+                    <option value="Montair">Montair</option>
+                    <option value="Zincovit">Zincovit</option>
+                </select>
+            </div>
             <div class="view-toggle-row">
                 <button class="btn-view active" id="btn-tablet" onclick="switchView('tablet')">💊 Tablet View</button>
                 <button class="btn-view"         id="btn-front"  onclick="switchView('strip-front')">🖼️ Front View</button>
                 <button class="btn-view"         id="btn-back"   onclick="switchView('strip-back')">🔄 Back View</button>
-                <button class="btn-ar"           id="btn-ar"     onclick="startAR()">🥽 Launch AR</button>
+                <button class="btn-ar"           id="btn-ar"     onclick="startAR()">🥽 Start AR</button>
             </div>
+            <div id="ar-compat-banner" role="status" aria-live="polite"></div>
+            <!-- Hidden iOS Apple AR Quick Look anchor (must contain <img> per Apple Quick Look spec) -->
+            <a id="ios-ar-quicklook-link" rel="ar" href="/app/models/usdz/acemiz_tablet.usdz" style="position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;overflow:hidden;" aria-hidden="true">
+                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Launch iOS AR Quick Look" />
+            </a>
             <!-- Open in Blender buttons -->
             <div class="view-toggle-row" style="margin-top:-6px;">
                 <button class="btn-blender" onclick="openInBlender('tablet')" title="Opens Blender with the 3D tablet model">
@@ -3261,6 +3379,9 @@ let activeLoadToken = 0;
 
 function getGlbBaseUrl() {
     if (location.protocol === 'file:') return null;
+    if (typeof window.galResolveUrl === 'function' && (location.pathname.startsWith('/app') || ['3000', '5173', '5500', '5501'].includes(location.port))) {
+        return window.galResolveUrl('/app/models/');
+    }
     return location.pathname.startsWith('/app') ? '/app/models/' : './models/';
 }
 
@@ -3497,22 +3618,61 @@ renderer.setAnimationLoop(function (timestamp, frame) {
     // ---- WebXR AR logic ----
     if (xrSession && frame) {
         const refSpace = renderer.xr.getReferenceSpace();
-        if (xrHitTestSource) {
-            const hitTestResults = frame.getHitTestResults(xrHitTestSource);
-            if (hitTestResults.length > 0) {
-                const hit  = hitTestResults[0];
-                const pose = hit.getPose(refSpace);
-                reticle.visible = true;
-                reticle.matrix.fromArray(pose.transform.matrix);
-
-                const statusEl = document.getElementById('ar-status');
-                statusEl.textContent = '✅ Surface detected — tap to place!';
-                statusEl.style.background = 'rgba(34,197,94,0.85)';
-            } else {
+        if (xrHitTestSource && refSpace) {
+            try {
+                const hitTestResults = frame.getHitTestResults(xrHitTestSource);
+                if (hitTestResults.length > 0) {
+                    const hit  = hitTestResults[0];
+                    const pose = hit.getPose(refSpace);
+                    if (pose) {
+                        arLastHitResult = hit;
+                        reticle.visible = true;
+                        reticle.matrix.fromArray(pose.transform.matrix);
+                        const statusEl = document.getElementById('ar-status');
+                        if (statusEl) {
+                            statusEl.textContent = arPlacedGroup
+                                ? '✅ Surface ready · Tap 📍 Place to move here'
+                                : '✅ Surface detected — tap anywhere to place!';
+                            statusEl.style.background = 'rgba(22,163,74,0.88)';
+                        }
+                    }
+                } else {
+                    arLastHitResult = null;
+                    reticle.visible = false;
+                    const statusEl = document.getElementById('ar-status');
+                    if (statusEl) {
+                        statusEl.textContent = arPlacedGroup
+                            ? '📌 Anchored on surface · Drag to inspect, pinch to zoom'
+                            : '🔍 Move phone slowly over a well-lit flat surface…';
+                        statusEl.style.background = arPlacedGroup ? 'rgba(13,148,136,0.88)' : 'rgba(37,99,235,0.88)';
+                    }
+                }
+            } catch (_) {
                 reticle.visible = false;
-                const statusEl = document.getElementById('ar-status');
-                statusEl.textContent = '🔍 Move phone slowly over a flat surface…';
-                statusEl.style.background = 'rgba(59,130,246,0.85)';
+            }
+        }
+        // Keep placed model anchored to WebXR anchor when supported
+        if (arPlacedGroup && arAnchor && arAnchor.anchorSpace && refSpace) {
+            try {
+                const aPose = frame.getPose(arAnchor.anchorSpace, refSpace);
+                if (aPose) {
+                    arPlacedGroup.position.set(
+                        aPose.transform.position.x + arMoveOffset.x,
+                        aPose.transform.position.y,
+                        aPose.transform.position.z + arMoveOffset.z
+                    );
+                }
+            } catch (_) {}
+        }
+        // Subtle 360 spin or dynamic quantum cloud rotation in AR
+        if (arPlacedGroup) {
+            if (arAutoSpin && arContentPivot) {
+                arModelRotY += 0.015;
+                arContentPivot.rotation.y = arModelRotY;
+            }
+            if (arAtomCloudPts) {
+                arAtomCloudPts.rotation.y += 0.018;
+                arAtomCloudPts.rotation.x += 0.006;
             }
         }
     }
@@ -3721,9 +3881,10 @@ renderer.setAnimationLoop(function (timestamp, frame) {
 });
 
 /* ============================================================
-   RESPONSIVE RESIZE
+   RESPONSIVE RESIZE (skip during WebXR presentation!)
    ============================================================ */
 new ResizeObserver(() => {
+    if (xrSession || renderer.xr.isPresenting) return;
     const w = container.clientWidth, h = container.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h);
@@ -3732,12 +3893,104 @@ new ResizeObserver(() => {
 }).observe(container);
 
 /* ============================================================
-   WEBXR — AR SESSION
+   WEBXR + iOS QUICK LOOK — MOBILE AR ENGINE
    ============================================================ */
-let xrSession       = null;
-let xrHitTestSource = null;
-let arPlacedGroup   = null;
-let reticle         = null;
+let xrSession        = null;
+let xrHitTestSource  = null;
+let arLastHitResult  = null;
+let arAnchor         = null;
+let arPlacedGroup    = null;
+let arContentPivot   = null;
+let arAtomCloudPts   = null;
+let reticle          = null;
+let arStarting       = false;
+let arDisplayMode    = 'tablet';   // 'tablet' | 'strip'
+let arScienceMode    = 'normal';   // 'normal' | 'cross' | 'composition' | 'molecule' | 'atom'
+let arAutoSpin       = false;
+let arDragMode       = 'rotate';   // 'rotate' | 'move'
+let arUserScale      = 1.0;
+let arModelRotY      = 0.0;
+let arModelTiltX     = 0.0;
+let arInfoVisible    = false;
+let arMoveOffset     = new THREE.Vector3(0, 0, 0);
+let arAnchorBasePos  = new THREE.Vector3(0, 0, -0.5);
+let arRenderToken    = 0;
+let arSavedShadowOn  = true;
+let arSavedPixelRatio = 1;
+const arSciGlbCache  = new Map();
+const arMolApiCache  = new Map();
+let arShadowTexCache = null;
+
+const AR_MED_ASSETS = {
+    'Acemiz':         { slug: 'acemiz',         usdzPrefix: 'acemiz',         folder: 'Acemiz',         sciPrefix: 'Acemiz' },
+    'Meftal 250 DT':  { slug: 'meftal_250_dt',  usdzPrefix: 'meftal',         folder: 'Meftal_250_DT',  sciPrefix: 'Meftal_250_DT' },
+    'Melecobalamine': { slug: 'melecobalamine', usdzPrefix: 'melecobalamine', folder: 'Melecobalamine', sciPrefix: 'Melecobalamine' },
+    'Montair':        { slug: 'montair',        usdzPrefix: 'montair',        folder: 'Montair',        sciPrefix: 'Montair' },
+    'Zincovit':       { slug: 'zincovit',       usdzPrefix: 'zincovit',       folder: 'Zincovit',       sciPrefix: 'Zincovit' },
+};
+
+window.AR_CAPABILITY = { mode: 'checking', reason: '', isIOS: false, isAndroid: false, isSecure: window.isSecureContext };
+
+function detectDevicePlatform() {
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+    return { isIOS, isAndroid, isSecure: Boolean(window.isSecureContext) };
+}
+
+function getSelectedMedicineName() {
+    if (window._currentMedicineName && window.MEDICINE_DATA[window._currentMedicineName]) {
+        return window._currentMedicineName;
+    }
+    return (currentData && currentData.displayName && window.MEDICINE_DATA[currentData.displayName])
+        ? currentData.displayName
+        : 'Acemiz';
+}
+
+function getUsdzUrl(medName, kind) {
+    const meta = AR_MED_ASSETS[medName] || AR_MED_ASSETS['Acemiz'];
+    const base = `/app/models/usdz/${meta.usdzPrefix}_${kind === 'strip' ? 'strip' : 'tablet'}.usdz`;
+    return typeof window.galResolveUrl === 'function' ? window.galResolveUrl(base) : base;
+}
+
+function createARContactShadowTexture() {
+    if (arShadowTexCache) return arShadowTexCache;
+    const cvs = document.createElement('canvas');
+    cvs.width = 128; cvs.height = 128;
+    const ctx = cvs.getContext('2d');
+    const g = ctx.createRadialGradient(64, 64, 8, 64, 64, 62);
+    g.addColorStop(0.0, 'rgba(0,0,0,0.42)');
+    g.addColorStop(0.55, 'rgba(0,0,0,0.18)');
+    g.addColorStop(1.0, 'rgba(0,0,0,0.0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    arShadowTexCache = new THREE.CanvasTexture(cvs);
+    return arShadowTexCache;
+}
+
+function disposeARObjectSafe(grp) {
+    if (!grp) return;
+    grp.traverse(obj => {
+        if (obj.userData && obj.userData.arOwnGeometry && obj.geometry) {
+            obj.geometry.dispose();
+        }
+        if (obj.userData && obj.userData.arOwnMaterial && obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            mats.forEach(m => {
+                if (m && m.map && m.userData && m.userData.arOwnMap) m.map.dispose();
+                if (m) m.dispose();
+            });
+        }
+    });
+}
+
+function markOwnedForDisposal(root) {
+    root.traverse(obj => {
+        if (obj.geometry) obj.userData.arOwnGeometry = true;
+        if (obj.material) obj.userData.arOwnMaterial = true;
+    });
+    return root;
+}
 
 function buildReticle() {
     const group = new THREE.Group();
@@ -3745,74 +3998,863 @@ function buildReticle() {
     group.visible = false;
 
     const ring = new THREE.Mesh(
-        new THREE.RingGeometry(0.08, 0.12, 36),
-        new THREE.MeshBasicMaterial({ color: 0xffd700, side: THREE.DoubleSide })
+        new THREE.RingGeometry(0.06, 0.09, 36),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide })
     );
     ring.rotation.x = -Math.PI / 2;
     group.add(ring);
 
-    const dot = new THREE.Mesh(
-        new THREE.CircleGeometry(0.025, 24),
+    const inner = new THREE.Mesh(
+        new THREE.RingGeometry(0.015, 0.025, 24),
         new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
     );
-    dot.rotation.x = -Math.PI / 2;
-    group.add(dot);
+    inner.rotation.x = -Math.PI / 2;
+    group.add(inner);
 
     scene.add(group);
     return group;
 }
 reticle = buildReticle();
 
-async function checkARSupport() {
-    const btn = document.getElementById('btn-ar');
-    if (!navigator.xr) {
-        btn.textContent = '🥽 AR Not Supported';
-        btn.disabled = true;
-        btn.title = 'WebXR not available in this browser. Use Chrome on Android.';
+function renderARCompatBanner(cap, openExplicit = false) {
+    const banner = document.getElementById('ar-compat-banner');
+    if (!banner) return;
+    const med = getSelectedMedicineName();
+    const tabUsdz = getUsdzUrl(med, 'tablet');
+    const strUsdz = getUsdzUrl(med, 'strip');
+
+    if (cap.mode === 'webxr') {
+        if (!openExplicit) {
+            banner.classList.remove('visible');
+            banner.innerHTML = '';
+            return;
+        }
+        banner.classList.add('visible');
+        banner.innerHTML = `<strong>✅ WebXR Mobile AR Ready:</strong> Tap <em>Start AR</em>, allow camera permission, point at a flat table, and tap to place <strong>${med}</strong>.`;
         return;
     }
-    const supported = await navigator.xr.isSessionSupported('immersive-ar');
-    if (!supported) {
-        btn.textContent = '🥽 AR Not Supported';
-        btn.disabled = true;
-        btn.title = 'Your device/browser does not support WebXR AR. Use Chrome on Android.';
+
+    if (cap.mode === 'ios-quicklook') {
+        banner.classList.add('visible');
+        banner.innerHTML =
+            `<div><strong>📱 iPhone / iPad AR (Apple Quick Look):</strong> iOS Safari does not support WebXR camera AR, so this page uses Apple Quick Look (<code>.usdz</code>) for real-world surface placement of <strong>${med}</strong>:</div>` +
+            `<div style="margin-top:4px;">` +
+            `<a class="ar-quicklook-btn" rel="ar" href="${tabUsdz}"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="width:1px;height:1px;opacity:0;" />💊 Place Tablet in iPhone AR</a>` +
+            `<a class="ar-quicklook-btn" rel="ar" href="${strUsdz}"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" style="width:1px;height:1px;opacity:0;" />📦 Place Strip in iPhone AR</a>` +
+            `<button type="button" class="ar-quicklook-btn" style="background:#334155;border:none;cursor:pointer;" onclick="window.focusInteractive3DFallback()">🔄 Interactive 3D Viewer (Non-AR)</button>` +
+            `</div>`;
+        return;
+    }
+
+    if (!openExplicit) {
+        banner.classList.remove('visible');
+        return;
+    }
+
+    banner.classList.add('visible');
+    const hdr = cap.mode === 'insecure-http'
+        ? '🔒 WebXR Camera AR Requires HTTPS'
+        : 'ℹ️ WebXR AR Unavailable on This Browser/Device';
+    banner.innerHTML =
+        `<div><strong>${hdr}:</strong> ${cap.reason}</div>` +
+        `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">` +
+        `<button type="button" class="ar-quicklook-btn" style="margin-top:0;border:none;cursor:pointer;" onclick="window.focusInteractive3DFallback()">🔬 Continue in Interactive 3D Viewer (Non-AR Fallback)</button>` +
+        `</div>`;
+}
+
+window.focusInteractive3DFallback = function () {
+    const vc = document.getElementById('viewer-container');
+    if (vc) vc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('🔄 Using Interactive 3D Viewer (Non-AR fallback) — drag to rotate, pinch/scroll to zoom.', 3800);
+};
+
+async function checkARSupport() {
+    const btn = document.getElementById('btn-ar');
+    if (!btn) return;
+    const plat = detectDevicePlatform();
+    btn.disabled = false;
+
+    if (!plat.isSecure) {
+        window.AR_CAPABILITY = {
+            ...plat,
+            mode: 'insecure-http',
+            reason: 'Mobile browsers block camera & WebXR on plain HTTP IP addresses. Open the hosted HTTPS URL (e.g. Render) or http://127.0.0.1 for real AR.'
+        };
+        btn.textContent = '🔒 AR (Needs HTTPS)';
+        btn.title = window.AR_CAPABILITY.reason;
+        renderARCompatBanner(window.AR_CAPABILITY, false);
+        return;
+    }
+
+    if (plat.isIOS) {
+        window.AR_CAPABILITY = {
+            ...plat,
+            mode: 'ios-quicklook',
+            reason: 'Apple iOS browsers use AR Quick Look (USDZ) instead of WebXR.'
+        };
+        btn.textContent = '📱 iPhone AR (Quick Look)';
+        btn.title = 'Open real 3D medicine model in Apple AR Quick Look';
+        renderARCompatBanner(window.AR_CAPABILITY, true);
+        return;
+    }
+
+    if (!navigator.xr) {
+        window.AR_CAPABILITY = {
+            ...plat,
+            mode: '3d-fallback',
+            reason: plat.isAndroid
+                ? 'This Android browser does not expose WebXR. Open in Google Chrome (with Google Play Services for AR installed).'
+                : 'Desktop browsers generally do not support WebXR AR camera passthrough. Open on an ARCore Android phone (Chrome) or iPhone (Safari).'
+        };
+        btn.textContent = '🥽 AR Info / 3D Fallback';
+        btn.title = window.AR_CAPABILITY.reason;
+        renderARCompatBanner(window.AR_CAPABILITY, false);
+        return;
+    }
+
+    try {
+        const supported = await Promise.race([
+            navigator.xr.isSessionSupported('immersive-ar'),
+            new Promise(resolve => setTimeout(() => resolve('timeout'), 3500))
+        ]);
+        if (supported === true) {
+            window.AR_CAPABILITY = { ...plat, mode: 'webxr', reason: '' };
+            btn.textContent = '🥽 Start AR';
+            btn.title = 'Start live camera WebXR AR placement';
+            renderARCompatBanner(window.AR_CAPABILITY, false);
+        } else if (supported === 'timeout') {
+            window.AR_CAPABILITY = {
+                ...plat,
+                mode: plat.isAndroid ? 'webxr' : '3d-fallback',
+                reason: plat.isAndroid
+                    ? 'WebXR capability probe timed out; tap Start AR to attempt camera AR directly or use 3D fallback.'
+                    : 'WebXR AR probe timed out on this browser/device. Use Interactive 3D Viewer below or open on Android Chrome / iPhone Safari.'
+            };
+            btn.textContent = plat.isAndroid ? '🥽 Start AR' : '🥽 AR Info / 3D Fallback';
+            btn.title = window.AR_CAPABILITY.reason;
+            renderARCompatBanner(window.AR_CAPABILITY, false);
+        } else {
+            window.AR_CAPABILITY = {
+                ...plat,
+                mode: '3d-fallback',
+                reason: plat.isAndroid
+                    ? 'WebXR immersive-ar returned false. Check that Google Play Services for AR (ARCore) is installed and camera permission is enabled in Chrome.'
+                    : 'This device hardware/browser does not support WebXR immersive-ar. Open on an ARCore-supported Android phone or iPhone.'
+            };
+            btn.textContent = '🥽 AR Info / 3D Fallback';
+            btn.title = window.AR_CAPABILITY.reason;
+            renderARCompatBanner(window.AR_CAPABILITY, false);
+        }
+    } catch (err) {
+        window.AR_CAPABILITY = {
+            ...plat,
+            mode: '3d-fallback',
+            reason: 'Could not query WebXR support: ' + (err && err.message ? err.message : err)
+        };
+        btn.textContent = '🥽 AR Info / 3D Fallback';
+        renderARCompatBanner(window.AR_CAPABILITY, false);
     }
 }
 checkARSupport();
 
+window.selectViewerMedicine = function (medName) {
+    if (!medName || !window.MEDICINE_DATA[medName]) return;
+    window.updateTabletColor(medName);
+    if (window.renderSafetyGuide) window.renderSafetyGuide(medName);
+    if (window.loadMolecularExplorerForMedicine) window.loadMolecularExplorerForMedicine(medName);
+    if (window.loadScienceProfileForMedicine) window.loadScienceProfileForMedicine(medName);
+    if (window.AR_CAPABILITY && window.AR_CAPABILITY.mode === 'ios-quicklook') {
+        renderARCompatBanner(window.AR_CAPABILITY, true);
+    }
+};
+
+function updateARInfoCard() {
+    const card = document.getElementById('ar-info-card');
+    if (!card) return;
+    const medName = getSelectedMedicineName();
+    const d = window.MEDICINE_DATA[medName] || DEFAULT_COLOR;
+    const sci = (window.MEDICINE_SAFETY_DATA && window.MEDICINE_SAFETY_DATA[medName]) || null;
+    const modeDesc = {
+        normal:      'Realistic 3D Pharmaceutical Model',
+        cross:       'Educational Cutaway Visualization (illustrative layers)',
+        composition: 'Educational Composition View (verified APIs & excipients)',
+        molecule:    'Verified 3D Active Molecule (ball-and-stick)',
+        atom:        'Conceptual Atomic Orbital Cloud (ψ² density, not Bohr orbits)',
+    }[arScienceMode] || '';
+
+    const genericLine = sci ? `${sci.genericName} · ${sci.strengthForm}` : `${d.form} · ${d.colorName}`;
+    card.innerHTML =
+        `<div style="font-weight:700;color:#38bdf8;margin-bottom:2px;">💊 ${medName}</div>` +
+        `<div style="color:#f8fafc;">${genericLine}</div>` +
+        `<div style="color:#94a3b8;margin-top:2px;">${d.foilDesc || d.colorName}</div>` +
+        `<div style="color:#fde68a;margin-top:3px;font-size:0.68rem;">🔬 ${modeDesc}</div>`;
+    card.classList.toggle('visible', arInfoVisible);
+}
+
+function syncAROverlayControls() {
+    const sel = document.getElementById('ar-med-select');
+    const med = getSelectedMedicineName();
+    if (sel && sel.value !== med) sel.value = med;
+
+    const bt = document.getElementById('ar-mode-tablet');
+    const bs = document.getElementById('ar-mode-strip');
+    const bp = document.getElementById('ar-btn-spin');
+    const bd = document.getElementById('ar-btn-dragmode');
+    const bi = document.getElementById('ar-btn-info');
+    const sr = document.getElementById('ar-scale-readout');
+    if (bt) bt.classList.toggle('active', arDisplayMode === 'tablet');
+    if (bs) bs.classList.toggle('active', arDisplayMode === 'strip');
+    if (bp) bp.classList.toggle('active', arAutoSpin);
+    if (bd) {
+        bd.textContent = arDragMode === 'move' ? '🖐 Drag: Move' : '🖐 Drag: Rotate';
+        bd.classList.toggle('active', arDragMode === 'move');
+    }
+    if (bi) bi.classList.toggle('active', arInfoVisible);
+    if (sr) sr.textContent = `${arUserScale.toFixed(1)}×`;
+
+    const sciMap = {
+        normal: 'ar-sci-normal',
+        cross: 'ar-sci-cross',
+        composition: 'ar-sci-comp',
+        molecule: 'ar-sci-mol',
+        atom: 'ar-sci-atom',
+    };
+    Object.entries(sciMap).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', arScienceMode === k);
+    });
+    updateARInfoCard();
+}
+
+async function fetchGlbCloneForAR(baseUrl, filename, data, cacheStore) {
+    if (!baseUrl || !filename) return null;
+    if (cacheStore.has(filename)) {
+        const cl = cacheStore.get(filename).clone(true);
+        cl.userData.isFromGlb = true;
+        return cl;
+    }
+    return new Promise(resolve => {
+        gltfLoader.load(
+            baseUrl + filename,
+            gltf => {
+                const prep = configureLoadedGlb(gltf.scene, data);
+                cacheStore.set(filename, prep);
+                const cl = prep.clone(true);
+                cl.userData.isFromGlb = true;
+                resolve(cl);
+            },
+            undefined,
+            err => {
+                console.warn('AR GLB load warning:', filename, err);
+                resolve(null);
+            }
+        );
+    });
+}
+
+function normalizeModelToTablePivot(rawObj, targetSpanMeters, layFlat = false, liftY = 0.001) {
+    const holder = new THREE.Group();
+    if (layFlat) rawObj.rotation.x = -Math.PI / 2;
+    holder.add(rawObj);
+    holder.updateMatrixWorld(true);
+
+    const box = new THREE.Box3().setFromObject(holder);
+    const sz = new THREE.Vector3();
+    const ctr = new THREE.Vector3();
+    box.getSize(sz);
+    box.getCenter(ctr);
+
+    const maxSpan = Math.max(sz.x, sz.y, sz.z, 0.001);
+    const s = targetSpanMeters / maxSpan;
+    holder.scale.setScalar(s);
+    holder.updateMatrixWorld(true);
+
+    const box2 = new THREE.Box3().setFromObject(holder);
+    box2.getCenter(ctr);
+    holder.position.x -= ctr.x;
+    holder.position.z -= ctr.z;
+    holder.position.y -= box2.min.y;
+    holder.position.y += liftY;
+    return holder;
+}
+
+function buildLightweightARMolecule(mol) {
+    const grp = new THREE.Group();
+    const atoms = mol.atoms || [];
+    const bonds = mol.bonds || [];
+    if (!atoms.length) return grp;
+
+    const coords = atoms.map(a => new THREE.Vector3(a.x, a.y, a.z));
+    const sphereGeo = new THREE.SphereGeometry(1, 14, 10);
+
+    atoms.forEach(a => {
+        const col = parseInt(a.cpkHex, 16) || 0x94a3b8;
+        const m = new THREE.Mesh(
+            sphereGeo.clone(),
+            new THREE.MeshStandardMaterial({ color: col, roughness: 0.25, metalness: 0.15 })
+        );
+        m.scale.setScalar((a.radius || 0.28) * 0.85);
+        m.position.set(a.x, a.y, a.z);
+        grp.add(m);
+    });
+    sphereGeo.dispose();
+
+    const up = new THREE.Vector3(0, 1, 0);
+    bonds.forEach(b => {
+        const p1 = coords[(b.a !== undefined) ? b.a : (b.aid1 - 1)];
+        const p2 = coords[(b.b !== undefined) ? b.b : (b.aid2 - 1)];
+        if (!p1 || !p2) return;
+        const diff = new THREE.Vector3().subVectors(p2, p1);
+        const len = diff.length();
+        if (len < 1e-4) return;
+        const geo = new THREE.CylinderGeometry(0.075, 0.075, len, 8);
+        const mat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.3, metalness: 0.45 });
+        const cyl = new THREE.Mesh(geo, mat);
+        cyl.position.copy(p1).add(p2).multiplyScalar(0.5);
+        cyl.quaternion.setFromUnitVectors(up, diff.clone().normalize());
+        grp.add(cyl);
+    });
+
+    return markOwnedForDisposal(grp);
+}
+
+function buildLightweightARAtomCloud(mol) {
+    const grp = new THREE.Group();
+    const els = (mol && mol.elements) || [];
+    const pick = els.find(e => e.symbol !== 'C' && e.symbol !== 'H') || els[0] || { symbol: 'C', name: 'Carbon', atomicNumber: 6, cpkHex: '0x38BDF8' };
+    const z = pick.atomicNumber || 6;
+    const pCount = Math.min(z, 28);
+    const nCount = Math.min(Math.round(z * 1.15), 32);
+    const totalNuc = Math.max(1, pCount + nCount);
+
+    const nucGrp = new THREE.Group();
+    const nGeo = new THREE.SphereGeometry(0.08, 10, 8);
+    const pMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x9f1239, emissiveIntensity: 0.4, roughness: 0.25 });
+    const nMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.35, metalness: 0.2 });
+
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < totalNuc; i++) {
+        const u = totalNuc === 1 ? 0 : (i / (totalNuc - 1)) * 2 - 1;
+        const r = Math.cbrt((i + 1) / totalNuc) * 0.22;
+        const rad = Math.sqrt(Math.max(0, 1 - u * u)) * r;
+        const th = golden * i;
+        const sph = new THREE.Mesh(nGeo.clone(), (i % 2 === 0 && pCount > 0) ? pMat.clone() : nMat.clone());
+        sph.position.set(Math.cos(th) * rad, u * r, Math.sin(th) * rad);
+        nucGrp.add(sph);
+    }
+    nGeo.dispose(); pMat.dispose(); nMat.dispose();
+    grp.add(nucGrp);
+
+    // 480-point conceptual probability orbital cloud (no Bohr orbits)
+    const count = 480;
+    const pos = new Float32Array(count * 3);
+    const cols = new Float32Array(count * 3);
+    const baseC = new THREE.Color(parseInt(pick.cpkHex, 16) || 0x38bdf8);
+    for (let i = 0; i < count; i++) {
+        const u = Math.random() * 2 - 1;
+        const phi = Math.random() * Math.PI * 2;
+        const sinT = Math.sqrt(1 - u * u);
+        const rad = (0.35 + Math.pow(Math.random(), 0.7) * 0.85) * (0.75 + 0.35 * Math.abs(Math.sin(phi * 2)));
+        pos[i * 3] = rad * sinT * Math.cos(phi);
+        pos[i * 3 + 1] = rad * u * 0.85;
+        pos[i * 3 + 2] = rad * sinT * Math.sin(phi);
+        const fade = 0.5 + 0.5 * (1 - rad / 1.4);
+        cols[i * 3] = THREE.MathUtils.clamp(baseC.r * 0.7 + 0.3 * fade, 0, 1);
+        cols[i * 3 + 1] = THREE.MathUtils.clamp(baseC.g * 0.7 + 0.45 * fade, 0, 1);
+        cols[i * 3 + 2] = 1.0;
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    const pts = new THREE.Points(pGeo, new THREE.PointsMaterial({
+        size: 0.045, vertexColors: true, transparent: true, opacity: 0.86, depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    grp.add(pts);
+    arAtomCloudPts = pts;
+
+    return markOwnedForDisposal(grp);
+}
+
+async function buildARContentForCurrentState() {
+    const token = ++arRenderToken;
+    const medName = getSelectedMedicineName();
+    const data = window.MEDICINE_DATA[medName] || DEFAULT_COLOR;
+    const meta = AR_MED_ASSETS[medName] || AR_MED_ASSETS['Acemiz'];
+    const baseUrl = getGlbBaseUrl();
+    arAtomCloudPts = null;
+
+    let innerObj = null;
+    let layFlat = false;
+    let targetSpan = arDisplayMode === 'strip' ? 0.15 : 0.085;
+    let liftY = 0.001;
+
+    if (arScienceMode === 'normal') {
+        if (arDisplayMode === 'strip') {
+            innerObj = await fetchGlbCloneForAR(baseUrl, data.stripGlb, data, glbCache);
+            if (!innerObj) innerObj = markOwnedForDisposal(createBlisterStrip(data));
+            layFlat = true;
+            targetSpan = 0.15;
+        } else {
+            innerObj = await fetchGlbCloneForAR(baseUrl, data.tabletGlb, data, glbCache);
+            if (!innerObj) innerObj = markOwnedForDisposal(createTablet(data, 1.0));
+            targetSpan = 0.085;
+        }
+    } else if (arScienceMode === 'cross' || arScienceMode === 'composition') {
+        const suffix = arScienceMode === 'cross' ? 'CrossSection' : 'Composition';
+        const sciUrl = typeof window.galResolveUrl === 'function'
+            ? window.galResolveUrl(`/animations/${meta.folder}/GLB/${meta.sciPrefix}_${suffix}.glb`)
+            : `/animations/${meta.folder}/GLB/${meta.sciPrefix}_${suffix}.glb`;
+        innerObj = await fetchGlbCloneForAR('', sciUrl, data, arSciGlbCache);
+        if (!innerObj) {
+            // Clean fallback if optional gallery GLB unavailable
+            const fallback = createTablet(data, 1.0);
+            markOwnedForDisposal(fallback);
+            innerObj = fallback;
+        }
+        targetSpan = 0.125;
+        liftY = 0.015;
+    } else if (arScienceMode === 'molecule' || arScienceMode === 'atom') {
+        let payload = arMolApiCache.get(meta.slug);
+        if (!payload) {
+            try {
+                const url = typeof window.galResolveUrl === 'function'
+                    ? window.galResolveUrl(`/api/molecules/${meta.slug}`)
+                    : `/api/molecules/${meta.slug}`;
+                const res = await fetch(url);
+                if (res.ok) {
+                    payload = await res.json();
+                    arMolApiCache.set(meta.slug, payload);
+                }
+            } catch (_) {}
+        }
+        const mol = (payload && payload.activeIngredients && payload.activeIngredients[0]) || null;
+        if (mol) {
+            innerObj = arScienceMode === 'molecule' ? buildLightweightARMolecule(mol) : buildLightweightARAtomCloud(mol);
+            targetSpan = 0.14;
+            liftY = 0.035;
+        } else {
+            innerObj = markOwnedForDisposal(createTablet(data, 1.0));
+            targetSpan = 0.085;
+        }
+    }
+
+    if (token !== arRenderToken) {
+        if (innerObj) disposeARObjectSafe(innerObj);
+        return null;
+    }
+
+    return normalizeModelToTablePivot(innerObj, targetSpan, layFlat, liftY);
+}
+
+async function rebuildARPlacedModel() {
+    if (!arPlacedGroup) return;
+    const statusEl = document.getElementById('ar-status');
+    if (statusEl) {
+        statusEl.textContent = '⏳ Loading real 3D medicine model…';
+        statusEl.style.background = 'rgba(37,99,235,0.88)';
+    }
+
+    const normalizedPivot = await buildARContentForCurrentState();
+    if (!normalizedPivot || !arPlacedGroup) return;
+
+    while (arPlacedGroup.children.length > 0) {
+        const ch = arPlacedGroup.children[0];
+        arPlacedGroup.remove(ch);
+        disposeARObjectSafe(ch);
+    }
+
+    // Lightweight contact shadow disc grounded at Y = 0.0005
+    const shGeo = new THREE.PlaneGeometry(0.18, 0.18);
+    const shMat = new THREE.MeshBasicMaterial({
+        map: createARContactShadowTexture(),
+        transparent: true, opacity: 0.72, depthWrite: false, side: THREE.DoubleSide
+    });
+    const shadowDisc = new THREE.Mesh(shGeo, shMat);
+    shadowDisc.rotation.x = -Math.PI / 2;
+    shadowDisc.position.y = 0.0005;
+    shadowDisc.userData.arOwnGeometry = true;
+    shadowDisc.userData.arOwnMaterial = true;
+    arPlacedGroup.add(shadowDisc);
+
+    arContentPivot = new THREE.Group();
+    arContentPivot.add(normalizedPivot);
+    arContentPivot.rotation.set(arModelTiltX, arModelRotY, 0);
+    arPlacedGroup.add(arContentPivot);
+    arPlacedGroup.scale.setScalar(arUserScale);
+    syncAROverlayControls();
+
+    if (statusEl) {
+        statusEl.textContent = `📌 ${getSelectedMedicineName()} anchored · Drag to ${arDragMode}, pinch to zoom`;
+        statusEl.style.background = 'rgba(22,163,74,0.88)';
+    }
+}
+
+async function placeMedicineAtPose(posVec, quatObj, hitObj = null) {
+    if (arAnchor && typeof arAnchor.delete === 'function') {
+        try { arAnchor.delete(); } catch (_) {}
+        arAnchor = null;
+    }
+    if (hitObj && typeof hitObj.createAnchor === 'function') {
+        try {
+            arAnchor = await hitObj.createAnchor();
+        } catch (_) {
+            arAnchor = null;
+        }
+    }
+
+    arMoveOffset.set(0, 0, 0);
+    arAnchorBasePos.copy(posVec);
+
+    if (!arPlacedGroup) {
+        arPlacedGroup = new THREE.Group();
+        scene.add(arPlacedGroup);
+    }
+    arPlacedGroup.position.copy(posVec);
+    // Keep vertical axis upright on table surfaces while matching heading when available
+    if (quatObj) {
+        const euler = new THREE.Euler().setFromQuaternion(quatObj, 'YXZ');
+        arPlacedGroup.rotation.set(0, euler.y, 0);
+    } else {
+        arPlacedGroup.rotation.set(0, 0, 0);
+    }
+
+    await rebuildARPlacedModel();
+
+    const hintEl = document.getElementById('ar-hint-bar');
+    if (hintEl) {
+        hintEl.textContent = '👆 Drag to rotate/move · Pinch to zoom · Tap 📍 Place to reposition';
+        hintEl.style.opacity = '1';
+    }
+}
+
+window.arPlaceAtReticle = function () {
+    if (!xrSession) return;
+    if (reticle && reticle.visible) {
+        const m = reticle.matrix.clone();
+        const p = new THREE.Vector3().setFromMatrixPosition(m);
+        const q = new THREE.Quaternion().setFromRotationMatrix(m);
+        placeMedicineAtPose(p, q, arLastHitResult);
+        return;
+    }
+    // Fallback forward placement when hit-test hasn't locked a plane yet
+    const camPos = new THREE.Vector3();
+    const camDir = new THREE.Vector3();
+    camera.getWorldPosition(camPos);
+    camera.getWorldDirection(camDir);
+    camDir.y = 0;
+    if (camDir.lengthSq() < 1e-4) camDir.set(0, 0, -1);
+    camDir.normalize();
+    const fallbackPos = camPos.clone().addScaledVector(camDir, 0.48);
+    fallbackPos.y = camPos.y - 0.16;
+    placeMedicineAtPose(fallbackPos, null, null);
+};
+
+window.arSetDisplayMode = function (mode) {
+    arDisplayMode = mode === 'strip' ? 'strip' : 'tablet';
+    arScienceMode = 'normal';
+    syncAROverlayControls();
+    if (arPlacedGroup) rebuildARPlacedModel();
+};
+
+window.arSetScienceMode = function (sciMode) {
+    arScienceMode = sciMode || 'normal';
+    syncAROverlayControls();
+    if (arPlacedGroup) rebuildARPlacedModel();
+};
+
+window.arToggleScienceDrawer = function () {
+    const dr = document.getElementById('ar-science-drawer');
+    const btn = document.getElementById('ar-btn-sci-toggle');
+    if (!dr) return;
+    const open = !dr.classList.contains('open');
+    dr.classList.toggle('open', open);
+    if (btn) btn.classList.toggle('active', open);
+};
+
+window.arToggleSpin = function () {
+    arAutoSpin = !arAutoSpin;
+    syncAROverlayControls();
+};
+
+window.arToggleDragMode = function () {
+    arDragMode = arDragMode === 'rotate' ? 'move' : 'rotate';
+    syncAROverlayControls();
+};
+
+window.arToggleInfo = function () {
+    arInfoVisible = !arInfoVisible;
+    syncAROverlayControls();
+};
+
+window.arAdjustScale = function (factor) {
+    arUserScale = THREE.MathUtils.clamp(arUserScale * factor, 0.35, 3.2);
+    if (arPlacedGroup) arPlacedGroup.scale.setScalar(arUserScale);
+    syncAROverlayControls();
+};
+
+window.arRotateStep = function () {
+    arModelRotY += Math.PI / 4;
+    if (arContentPivot) arContentPivot.rotation.y = arModelRotY;
+};
+
+window.arResetPlacement = function () {
+    arUserScale = 1.0;
+    arModelRotY = 0.0;
+    arModelTiltX = 0.0;
+    arAutoSpin = false;
+    arMoveOffset.set(0, 0, 0);
+    if (arPlacedGroup) {
+        arPlacedGroup.scale.setScalar(1.0);
+        arPlacedGroup.position.copy(arAnchorBasePos);
+    }
+    if (arContentPivot) arContentPivot.rotation.set(0, 0, 0);
+    syncAROverlayControls();
+};
+
+window.arRemovePlaced = function () {
+    if (arAnchor && typeof arAnchor.delete === 'function') {
+        try { arAnchor.delete(); } catch (_) {}
+        arAnchor = null;
+    }
+    if (arPlacedGroup) {
+        scene.remove(arPlacedGroup);
+        disposeARObjectSafe(arPlacedGroup);
+        arPlacedGroup = null;
+    }
+    arContentPivot = null;
+    arAtomCloudPts = null;
+    const hintEl = document.getElementById('ar-hint-bar');
+    if (hintEl) hintEl.textContent = '👆 Tap a detected surface to place medicine';
+    const statusEl = document.getElementById('ar-status');
+    if (statusEl) {
+        statusEl.textContent = '🔍 Move phone slowly over a flat surface…';
+        statusEl.style.background = 'rgba(37,99,235,0.88)';
+    }
+};
+
+window.arSwitchMedicine = function (medName) {
+    if (!medName || !window.MEDICINE_DATA[medName]) return;
+    window.updateTabletColor(medName);
+    syncAROverlayControls();
+    if (arPlacedGroup) rebuildARPlacedModel();
+};
+
+// Touch gesture handler on #ar-gesture-layer (tap-to-place, 1-finger rotate/move, 2-finger pinch scale)
+(function bindARTouchGestures() {
+    const layer = document.getElementById('ar-gesture-layer');
+    if (!layer) return;
+
+    // Prevent WebXR 'select' firing when tapping interactive overlay UI controls
+    ['ar-top-bar', 'ar-info-card', 'ar-bottom-dock'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('beforexrselect', ev => ev.preventDefault());
+    });
+
+    let touchStartMs = 0;
+    let totalMove = 0;
+    let prevX = 0, prevY = 0;
+    let pinchStartDist = 0;
+    let pinchStartScale = 1.0;
+
+    function dist2(t0, t1) {
+        const dx = t1.clientX - t0.clientX;
+        const dy = t1.clientY - t0.clientY;
+        return Math.hypot(dx, dy);
+    }
+
+    layer.addEventListener('touchstart', ev => {
+        if (!xrSession) return;
+        if (ev.touches.length === 1) {
+            touchStartMs = performance.now();
+            totalMove = 0;
+            prevX = ev.touches[0].clientX;
+            prevY = ev.touches[0].clientY;
+        } else if (ev.touches.length === 2) {
+            pinchStartDist = dist2(ev.touches[0], ev.touches[1]);
+            pinchStartScale = arUserScale;
+        }
+    }, { passive: true });
+
+    layer.addEventListener('touchmove', ev => {
+        if (!xrSession || !arPlacedGroup) return;
+        if (ev.touches.length === 1) {
+            const dx = ev.touches[0].clientX - prevX;
+            const dy = ev.touches[0].clientY - prevY;
+            totalMove += Math.abs(dx) + Math.abs(dy);
+            prevX = ev.touches[0].clientX;
+            prevY = ev.touches[0].clientY;
+
+            if (arDragMode === 'move') {
+                const fwd = new THREE.Vector3();
+                camera.getWorldDirection(fwd);
+                fwd.y = 0;
+                if (fwd.lengthSq() < 1e-4) fwd.set(0, 0, -1);
+                fwd.normalize();
+                const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
+                arMoveOffset.addScaledVector(right, dx * 0.0012);
+                arMoveOffset.addScaledVector(fwd, -dy * 0.0012);
+                if (!arAnchor) {
+                    arPlacedGroup.position.set(
+                        arAnchorBasePos.x + arMoveOffset.x,
+                        arAnchorBasePos.y,
+                        arAnchorBasePos.z + arMoveOffset.z
+                    );
+                }
+            } else if (arContentPivot) {
+                arModelRotY += dx * 0.012;
+                arModelTiltX = THREE.MathUtils.clamp(arModelTiltX + dy * 0.006, -0.65, 0.65);
+                arContentPivot.rotation.set(arModelTiltX, arModelRotY, 0);
+            }
+        } else if (ev.touches.length === 2 && pinchStartDist > 10) {
+            const d = dist2(ev.touches[0], ev.touches[1]);
+            arUserScale = THREE.MathUtils.clamp(pinchStartScale * (d / pinchStartDist), 0.35, 3.2);
+            arPlacedGroup.scale.setScalar(arUserScale);
+            const sr = document.getElementById('ar-scale-readout');
+            if (sr) sr.textContent = `${arUserScale.toFixed(1)}×`;
+        }
+    }, { passive: true });
+
+    layer.addEventListener('touchend', ev => {
+        if (!xrSession) return;
+        if (ev.touches.length === 0 && totalMove < 12 && (performance.now() - touchStartMs) < 260) {
+            if (reticle && reticle.visible) window.arPlaceAtReticle();
+        }
+    }, { passive: true });
+})();
+
 window.startAR = async function () {
-    if (!navigator.xr) return;
+    const cap = window.AR_CAPABILITY || {};
+
+    if (cap.mode === 'ios-quicklook') {
+        const med = getSelectedMedicineName();
+        const kind = (currentView === 'strip-front' || currentView === 'strip-back') ? 'strip' : 'tablet';
+        const link = document.getElementById('ios-ar-quicklook-link');
+        if (link) {
+            link.href = getUsdzUrl(med, kind);
+            link.click();
+        }
+        renderARCompatBanner(cap, true);
+        return;
+    }
+
+    if (cap.mode !== 'webxr') {
+        renderARCompatBanner(cap, true);
+        const banner = document.getElementById('ar-compat-banner');
+        if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+    }
+
+    if (xrSession || arStarting) return;
+    arStarting = true;
+
+    const btn = document.getElementById('btn-ar');
+    if (btn) btn.textContent = '⏳ Starting AR…';
 
     try {
-        xrSession = await navigator.xr.requestSession('immersive-ar', {
-            requiredFeatures: ['hit-test'],
-            optionalFeatures: ['dom-overlay', 'light-estimation'],
-            domOverlay: { root: document.getElementById('ar-overlay') }
-        });
+        const glPre = renderer.getContext();
+        if (glPre && typeof glPre.makeXRCompatible === 'function') {
+            await glPre.makeXRCompatible();
+        }
+        const overlayEl = document.getElementById('ar-overlay');
+        const configs = [
+            { requiredFeatures: ['local'], optionalFeatures: ['hit-test', 'dom-overlay', 'anchors', 'light-estimation'], domOverlay: { root: overlayEl } },
+            { requiredFeatures: ['local'], optionalFeatures: ['hit-test', 'dom-overlay'], domOverlay: { root: overlayEl } },
+            { optionalFeatures: ['local', 'hit-test'] }
+        ];
+
+        let lastErr = null;
+        for (const cfg of configs) {
+            try {
+                xrSession = await navigator.xr.requestSession('immersive-ar', cfg);
+                break;
+            } catch (err) {
+                lastErr = err;
+                if (err && (err.name === 'NotAllowedError' || err.name === 'SecurityError')) throw err;
+            }
+        }
+        if (!xrSession) throw lastErr || new Error('Could not acquire immersive-ar WebXR session.');
+
+        const gl = renderer.getContext();
+        if (gl && typeof gl.makeXRCompatible === 'function') {
+            await gl.makeXRCompatible();
+        }
+
+        // Preserve desktop settings and optimize mobile WebGL passthrough
+        arSavedShadowOn = keyLight.castShadow;
+        arSavedPixelRatio = renderer.getPixelRatio();
+        keyLight.castShadow = false;
+        ground.visible = false;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setClearColor(0x000000, 0);
 
         renderer.xr.setReferenceSpaceType('local');
         await renderer.xr.setSession(xrSession);
 
-        document.getElementById('ar-overlay').classList.add('active');
+        arDisplayMode = (currentView === 'strip-front' || currentView === 'strip-back') ? 'strip' : 'tablet';
+        arScienceMode = 'normal';
+        arAutoSpin = false;
+        arDragMode = 'rotate';
+        arUserScale = 1.0;
+        arModelRotY = 0.0;
+        arModelTiltX = 0.0;
+        arPlacedGroup = null;
+        arContentPivot = null;
+        arAtomCloudPts = null;
+        arLastHitResult = null;
+        arAnchor = null;
+
+        overlayEl.classList.add('active');
         updateARLabel();
+        syncAROverlayControls();
 
         xrSession.addEventListener('select', onARTap);
         xrSession.addEventListener('end', onAREnd);
 
-        const viewerSpace = await xrSession.requestReferenceSpace('viewer');
-        xrHitTestSource = await xrSession.requestHitTestSource({ space: viewerSpace });
+        try {
+            const viewerSpace = await xrSession.requestReferenceSpace('viewer');
+            xrHitTestSource = await xrSession.requestHitTestSource({ space: viewerSpace });
+        } catch (htErr) {
+            console.warn('Hit-test not available, using manual front placement fallback:', htErr);
+            xrHitTestSource = null;
+            const statusEl = document.getElementById('ar-status');
+            if (statusEl) {
+                statusEl.textContent = '📐 Hit-test unavailable — tap 📍 Place to anchor in front of you';
+                statusEl.style.background = 'rgba(217,119,6,0.9)';
+            }
+        }
 
-        arPlacedGroup = null;
         if (activeGroup) activeGroup.visible = false;
-
         controls.enabled = false;
         scene.background = null;
         scene.fog = null;
 
+        // Pre-warm selected medicine GLB in background so tap-to-place is instant
+        const med = getSelectedMedicineName();
+        const mData = window.MEDICINE_DATA[med] || DEFAULT_COLOR;
+        const bUrl = getGlbBaseUrl();
+        if (bUrl) fetchGlbCloneForAR(bUrl, arDisplayMode === 'strip' ? mData.stripGlb : mData.tabletGlb, mData, glbCache);
+
     } catch (err) {
         console.error('AR session failed:', err);
-        alert('Could not start AR session. Make sure you are on Android Chrome and your site is on http://127.0.0.1 or HTTPS.\n\nError: ' + err.message);
+        const msg = err && err.name === 'NotAllowedError'
+            ? 'Camera permission was denied. Allow camera access in your browser site settings and reload the page.'
+            : (err && err.message ? err.message : String(err));
+        const banner = document.getElementById('ar-compat-banner');
+        if (banner) {
+            banner.classList.add('visible');
+            banner.innerHTML = `<strong>❌ Could not start WebXR AR:</strong> ${msg}<div style="margin-top:6px;"><button type="button" class="ar-quicklook-btn" style="margin-top:0;border:none;cursor:pointer;" onclick="window.focusInteractive3DFallback()">🔬 Use Interactive 3D Viewer (Non-AR Fallback)</button></div>`;
+        }
+        showToast('❌ AR failed: ' + msg, 5500);
         xrSession = null;
+        renderer.setClearColor(0x0f1b30, 1);
+        scene.background = new THREE.Color(0x0f1b30);
+        scene.fog = new THREE.FogExp2(0x0f1b30, 0.042);
+        ground.visible = true;
+        keyLight.castShadow = arSavedShadowOn;
+        controls.enabled = true;
+    } finally {
+        arStarting = false;
+        checkARSupport();
     }
 };
 
@@ -3821,71 +4863,74 @@ window.exitAR = function () {
 };
 
 function onARTap() {
-    if (!reticle.visible) return;
-
-    if (arPlacedGroup) {
-        scene.remove(arPlacedGroup);
-        disposeGroupResources(arPlacedGroup);
-        arPlacedGroup = null;
+    if (!xrSession) return;
+    if (reticle && reticle.visible) {
+        window.arPlaceAtReticle();
+    } else if (!xrHitTestSource && !arPlacedGroup) {
+        window.arPlaceAtReticle();
     }
-
-    arPlacedGroup = new THREE.Group();
-
-    // --- Single tablet resting flat on the left ---
-    const tab = createTablet(currentData, 0.032);
-    tab.position.set(-0.085, 0.010, 0);
-    arPlacedGroup.add(tab);
-
-    // --- Blister strip resting flat on the right ---
-    const strip = createBlisterStrip(currentData);
-    strip.scale.setScalar(0.030);
-    strip.position.set(0.11, 0.002, 0);
-    strip.rotation.x = -Math.PI / 2;
-    arPlacedGroup.add(strip);
-
-    const reticleMatrix = reticle.matrix.clone();
-    arPlacedGroup.position.setFromMatrixPosition(reticleMatrix);
-    arPlacedGroup.quaternion.setFromRotationMatrix(reticleMatrix);
-
-    scene.add(arPlacedGroup);
-
-    document.getElementById('ar-hint-bar').style.opacity = '0';
-    setTimeout(() => {
-        document.getElementById('ar-hint-bar').textContent = '👆 Tap again to move';
-        document.getElementById('ar-hint-bar').style.opacity = '1';
-    }, 400);
 }
 
 function onAREnd() {
+    if (xrHitTestSource && typeof xrHitTestSource.cancel === 'function') {
+        try { xrHitTestSource.cancel(); } catch (_) {}
+    }
+    if (arAnchor && typeof arAnchor.delete === 'function') {
+        try { arAnchor.delete(); } catch (_) {}
+    }
     xrSession = null;
     xrHitTestSource = null;
+    arLastHitResult = null;
+    arAnchor = null;
 
     document.getElementById('ar-overlay').classList.remove('active');
-    document.getElementById('ar-hint-bar').textContent = '👆 Tap a surface to place the tablet';
-    document.getElementById('ar-hint-bar').style.opacity = '1';
+    const dr = document.getElementById('ar-science-drawer');
+    if (dr) dr.classList.remove('open');
 
     if (arPlacedGroup) {
         scene.remove(arPlacedGroup);
-        disposeGroupResources(arPlacedGroup);
+        disposeARObjectSafe(arPlacedGroup);
         arPlacedGroup = null;
     }
+    arContentPivot = null;
+    arAtomCloudPts = null;
     reticle.visible = false;
 
+    keyLight.castShadow = arSavedShadowOn;
+    ground.visible = true;
+    renderer.setPixelRatio(arSavedPixelRatio || Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x0f1b30, 1);
     controls.enabled = true;
     scene.background = new THREE.Color(0x0f1b30);
     scene.fog = new THREE.FogExp2(0x0f1b30, 0.042);
 
+    const w = container.clientWidth, h = container.clientHeight;
+    if (w && h) {
+        renderer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+    }
+
     if (currentView === 'tablet') showTabletView(currentData, true);
     else                          showStripView(currentData, true, currentView);
+    checkARSupport();
 }
 
 function updateARLabel() {
-    const name = window._currentMedicineName || 'No medicine identified yet';
-    document.getElementById('ar-medicine-label').textContent = '💊 ' + name;
-    if (currentData !== DEFAULT_COLOR) {
-        const hex = '#' + currentData.tabletColor.toString(16).padStart(6, '0');
-        document.getElementById('ar-medicine-dot').style.background = hex;
+    const name = getSelectedMedicineName();
+    const lbl = document.getElementById('ar-medicine-label');
+    if (lbl) lbl.textContent = '💊 ' + name;
+    const sel = document.getElementById('ar-med-select');
+    if (sel) sel.value = name;
+    const vsel = document.getElementById('viewer-med-select');
+    if (vsel) vsel.value = window.MEDICINE_DATA[name] ? name : '';
+    const d = window.MEDICINE_DATA[name] || currentData;
+    if (d && d.tabletColor !== undefined) {
+        const hex = '#' + d.tabletColor.toString(16).padStart(6, '0');
+        const dot = document.getElementById('ar-medicine-dot');
+        if (dot) dot.style.background = hex;
     }
+    updateARInfoCard();
 }
 
 /* ============================================================
@@ -3902,7 +4947,13 @@ window.switchView = function (view) {
 
     if (view === 'tablet') {
         showTabletView(currentData, false);
+        if (window.AR_CAPABILITY && window.AR_CAPABILITY.mode === 'ios-quicklook') {
+            renderARCompatBanner(window.AR_CAPABILITY, true);
+        }
         return;
+    }
+    if (window.AR_CAPABILITY && window.AR_CAPABILITY.mode === 'ios-quicklook') {
+        renderARCompatBanner(window.AR_CAPABILITY, true);
     }
 
     if (wasStrip && isStrip && activeGroup) {

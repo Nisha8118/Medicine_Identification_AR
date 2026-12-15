@@ -24,6 +24,15 @@ CORS(app)
 
 model = joblib.load(MODEL_PATH)
 
+def send_3d_asset(directory, filename):
+    low = filename.lower()
+    if low.endswith(".usdz"):
+        return send_from_directory(directory, filename, mimetype="model/vnd.usdz+zip")
+    if low.endswith(".glb"):
+        return send_from_directory(directory, filename, mimetype="model/gltf-binary")
+    return send_from_directory(directory, filename)
+
+
 # ── Serve frontend at /app ────────────────────────────────────────────────────
 @app.route("/app")
 def serve_frontend():
@@ -31,7 +40,7 @@ def serve_frontend():
 
 @app.route("/app/<path:filename>")
 def serve_frontend_file(filename):
-    return send_from_directory(FRONTEND_DIR, filename)
+    return send_3d_asset(FRONTEND_DIR, filename)
 
 # ── Root redirect & cloud health check ────────────────────────────────────────
 @app.route("/")
@@ -209,7 +218,7 @@ def resolve_gallery_filenames(folder, short, anim_id):
 
 @app.route("/animations/<path:filename>")
 def serve_animation_asset(filename):
-    return send_from_directory(GALLERY_ROOT, filename)
+    return send_3d_asset(GALLERY_ROOT, filename)
 
 
 @app.route("/api/gallery-manifest")
