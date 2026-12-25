@@ -4,9 +4,11 @@ ML_Backend/venv/
 *.pyc
 *.pyo
 ML_Backend/uploads/
+ML_Backend/certs/
 
 # Large training dataset & local backup files
 ML_Backend/dataset/
+Backups/
 Animations/*/Backups/
 Blender_Models/backups/
 **/*.blend1

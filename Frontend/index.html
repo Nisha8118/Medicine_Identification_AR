@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Medicine Identification System — AR</title>
+    <link rel="icon" href="data:," />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
@@ -764,14 +765,19 @@
         }
         @media (max-width: 900px) {
             .dashboard-grid { grid-template-columns: 1fr; }
-            .header { padding: 14px 20px; flex-wrap: wrap; }
-            .header-badge { display: none; }
+            .header { padding: 12px 14px; flex-wrap: wrap; gap: 10px; }
+            .header-titles h1 { font-size: 1.15rem; }
+            .header-nav { width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 6px; margin-left: 0; }
+            .nav-pill { padding: 7px 11px; font-size: 0.74rem; }
+            .header-badge { display: inline-block; font-size: 0.68rem; padding: 3px 10px; }
             .reminder-grid { grid-template-columns: 1fr 1fr; }
             .btn-remind { grid-column: span 2; }
         }
         @media (max-width: 600px) {
             .gallery-cards-grid { grid-template-columns: 1fr; }
-            #gallery-viewer-container { height: 360px; }
+            #gallery-viewer-container { height: 340px; }
+            #comp-stage-live { min-width: 0 !important; width: 100%; }
+            .science-9-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
         }
         @media (max-width: 520px) {
             .reminder-grid { grid-template-columns: 1fr; }
@@ -866,7 +872,43 @@
             gap: 8px; flex-wrap: wrap; pointer-events: none; z-index: 4;
         }
         .comp-controls-grid {
-            display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+            display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+        }
+        .comp-stages-bar {
+            display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px; margin-top: 10px;
+        }
+        .btn-comp-stage {
+            padding: 8px 10px; border-radius: var(--radius-sm);
+            border: 1.5px solid #cbd5e1; background: #ffffff;
+            color: var(--navy); font-size: 0.76rem; font-weight: 700;
+            cursor: pointer; font-family: 'Poppins', Arial, sans-serif;
+            transition: border-color 0.15s, box-shadow 0.15s; text-align: center;
+        }
+        .btn-comp-stage:hover { border-color: #0284c7; background: #f0f9ff; color: #0369a1; }
+        .btn-comp-stage.active { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #0284c7; color: #ffffff; box-shadow: 0 3px 10px rgba(2,132,199,0.28); }
+        .comp-timeline-bar {
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            margin-top: 10px; padding: 8px 12px; border-radius: var(--radius-sm);
+            background: #e2e8f0; border: 1px solid #cbd5e1;
+        }
+        .comp-elem-strip {
+            display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+            margin-top: 10px; padding: 8px 12px; border-radius: var(--radius-sm);
+            background: #0f172a; color: #e2e8f0; font-size: 0.74rem;
+        }
+        .comp-el-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 3px 9px; border-radius: 99px;
+            background: rgba(30,41,59,0.9); border: 1px solid rgba(148,163,184,0.35);
+            font-weight: 600; font-size: 0.72rem;
+        }
+        .comp-el-dot {
+            width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+            border: 1px solid rgba(255,255,255,0.45);
+        }
+        @media (max-width: 760px) {
+            .comp-stages-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         .btn-comp-ctrl {
             padding: 8px 13px; border-radius: var(--radius-sm);
@@ -1070,6 +1112,7 @@
         #voice-subtitle-box.hidden { display: none; }
         body { padding-bottom: 120px; }
     </style>
+    <link rel="stylesheet" href="/app/research_platform.css" />
 
     <script type="importmap">
     {
@@ -1087,14 +1130,17 @@
 <header class="header">
     <div class="header-icon">💊</div>
     <div class="header-titles">
-        <h1>Medicine Identification System</h1>
-        <p>AI-Based Medicine Recognition with AR &amp; 3D Visualization</p>
+        <h1>Medicine Identification &amp; Research Platform</h1>
+        <p>AI-Based Medicine Recognition · 3D/AR Pharmaceutical &amp; Scientific Research System</p>
     </div>
     <nav class="header-nav" aria-label="Main Sections">
-        <button class="nav-pill active" id="nav-identifier" onclick="switchPageSection('identifier')">🔍 Medicine Identifier</button>
-        <button class="nav-pill"        id="nav-gallery"    onclick="switchPageSection('gallery')">🎬 3D Animation Gallery</button>
+        <button class="nav-pill active" id="nav-identifier" onclick="switchPageSection('identifier')">🤖 AI Laboratory</button>
+        <button class="nav-pill"        id="nav-gallery"    onclick="switchPageSection('gallery')">🧪 3D Pharmaceutical Laboratory</button>
+        <button class="nav-pill"        id="nav-research"   onclick="switchPageSection('research')">🔬 Scientific Research Centre</button>
+        <button class="nav-pill"        id="nav-vr"         onclick="switchPageSection('vr')">🥽 VR Research Lab</button>
+        <button type="button" class="btn-theme-toggle" id="theme-toggle-btn" onclick="window.togglePlatformTheme()">🌙 Dark Theme</button>
     </nav>
-    <span class="header-badge">SVM · HOG · WebXR · Three.js</span>
+    <span class="header-badge">SVM · XAI · WebXR · Research</span>
 </header>
 
 <!-- Blender toast notification -->
@@ -1168,12 +1214,24 @@
                     <h3>Drag &amp; Drop or Click to Upload</h3>
                     <p>Supports JPG, PNG, WEBP · Max 10 MB</p>
                 </div>
+                <div class="camera-actions-row">
+                    <button type="button" class="btn-cam-open" onclick="window.openCameraCapture()">📷 Capture via Live Camera</button>
+                </div>
+                <div id="camera-panel">
+                    <video id="camera-video" autoplay playsinline muted></video>
+                    <div id="camera-status" style="color:#cbd5e1;font-size:0.72rem;margin:6px 0;">Starting camera…</div>
+                    <div style="display:flex;gap:8px;">
+                        <button type="button" class="btn-mini primary" style="flex:1;padding:7px;" onclick="window.captureCameraPhoto()">📸 Take Photo &amp; Check Quality</button>
+                        <button type="button" class="btn-mini" style="background:#334155;color:#fff;" onclick="window.closeCameraCapture()">✕ Close</button>
+                    </div>
+                </div>
                 <div id="preview-container">
                     <div id="preview-frame">
                         <img id="preview-img" src="" alt="Preview" />
                         <div id="scan-grid-tint"></div>
                         <div id="scan-line"></div>
                     </div>
+                    <div id="quality-check-panel" role="status" aria-live="polite"></div>
                     <div id="scan-status-box" aria-live="polite">
                         <span class="scan-loader"></span>
                         <span id="scan-status-text">Scanning Medicine...</span>
@@ -1191,12 +1249,32 @@
                         <div id="result-badge">—</div>
                     </div>
                     <div id="result-status"></div>
-                    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                    <div id="result-action-btns" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
                         <button type="button" class="btn-gal-ctrl active" style="background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;border:none;" onclick="openNineStageExplorer()">
                             🚀 Open 9-Stage Scientific &amp; Digestion Explorer
                         </button>
                         <button type="button" class="btn-gal-ctrl" onclick="speakCurrentOverview()">🔊 Speak Summary</button>
+                        <button type="button" class="btn-gal-ctrl" id="btn-open-vr-pred" onclick="window.launchCurrentMedicineInVr && window.launchCurrentMedicineInVr(window._currentMedicineName)">🥽 Launch in VR Lab</button>
                     </div>
+                </div>
+            </div>
+
+            <!-- AI Diagnostics: Top-3 + Unknown Rejection Guard + Explainable AI -->
+            <div class="card" id="ai-diagnostics-card"></div>
+
+            <!-- Advanced Computer Vision Workbench: Similarity, Segmentation, Defects, Multi-Image & OCR -->
+            <div class="card" id="cv-workbench-card" style="margin-top:16px;">
+                <div class="card-title" style="margin-bottom:10px;"><span>👁️</span> Advanced Computer Vision &amp; OCR</div>
+                <div class="cv-tabs-row" id="cv-tabs-row">
+                    <button type="button" class="cv-tab-btn active" data-cvtab="similarity"   onclick="window.switchCvWorkbenchTab('similarity')">🔎 Visual Similarity</button>
+                    <button type="button" class="cv-tab-btn"        data-cvtab="segmentation" onclick="window.switchCvWorkbenchTab('segmentation')">✂️ Segmentation</button>
+                    <button type="button" class="cv-tab-btn"        data-cvtab="defects"      onclick="window.switchCvWorkbenchTab('defects')">🔬 Surface Defects</button>
+                    <button type="button" class="cv-tab-btn"        data-cvtab="ocr"          onclick="window.switchCvWorkbenchTab('ocr')">🔡 Packaging OCR</button>
+                    <button type="button" class="cv-tab-btn"        data-cvtab="multi"        onclick="window.switchCvWorkbenchTab('multi')">📷 Multi-Image Fusion</button>
+                    <button type="button" class="cv-tab-btn"        data-cvtab="qualityintel" onclick="window.switchCvWorkbenchTab('qualityintel')">🛡️ Quality Intelligence</button>
+                </div>
+                <div id="cv-workbench-body" style="font-size:0.78rem;color:var(--text-muted);">
+                    Upload a medicine image above or switch to <strong>Multi-Image Fusion</strong> to combine 2–6 camera angles.
                 </div>
             </div>
 
@@ -1226,6 +1304,13 @@
                     <option value="Montair">Montair</option>
                     <option value="Zincovit">Zincovit</option>
                 </select>
+            </div>
+            <div class="med-pill-strip" id="viewer-quick-pills" style="margin-bottom:10px;">
+                <button type="button" class="med-pill-btn" data-vmed="Acemiz" onclick="window.selectViewerMedicine('Acemiz')">Acemiz</button>
+                <button type="button" class="med-pill-btn" data-vmed="Meftal 250 DT" onclick="window.selectViewerMedicine('Meftal 250 DT')">Meftal 250 DT</button>
+                <button type="button" class="med-pill-btn" data-vmed="Melecobalamine" onclick="window.selectViewerMedicine('Melecobalamine')">Melecobalamine</button>
+                <button type="button" class="med-pill-btn" data-vmed="Montair" onclick="window.selectViewerMedicine('Montair')">Montair</button>
+                <button type="button" class="med-pill-btn" data-vmed="Zincovit" onclick="window.selectViewerMedicine('Zincovit')">Zincovit</button>
             </div>
             <div class="view-toggle-row">
                 <button class="btn-view active" id="btn-tablet" onclick="switchView('tablet')">💊 Tablet View</button>
@@ -1261,6 +1346,8 @@
                 <button class="btn-ctrl btn-assemble" id="btn-ctrl-assemble" onclick="playAssembleStripAnimation()" title="Animate individual tablet assembling into complete strip">✨ Assemble Strip</button>
                 <button class="btn-ctrl"        id="btn-ctrl-complete" onclick="switchView('strip-front')"          title="Display the complete blister strip">📦 Complete Strip</button>
                 <button class="btn-ctrl active" id="btn-ctrl-360"      onclick="toggleRotate360()"                  title="Toggle 360 degree continuous inspection rotation">🔄 360° View</button>
+                <button class="btn-ctrl"        id="btn-ctrl-mfg"      onclick="window.openManufacturingAnimation()" title="Watch 9-Stage Pharmaceutical Manufacturing in 3D">🏭 Manufacturing</button>
+                <button class="btn-ctrl"        id="btn-ctrl-comp"     onclick="window.openCompositionFromMainViewer()" title="Explore 4-Act Atoms → Molecules → Tablet 3D Composition">🧬 Composition (Atoms→Tablet)</button>
             </div>
             <div class="viewer-hint">
                 <span>🖱️ Drag to rotate</span>
@@ -1336,14 +1423,14 @@
                 <div>
                     <h3 id="comp-viewer-title" style="font-size:1.0rem;color:var(--navy);">🧬 6. 3D Tablet Composition Explorer</h3>
                     <p id="comp-viewer-subtitle" style="font-size:0.75rem;color:var(--text-muted);">
-                        Interactive Three.js GLTF AnimationMixer · Exploded view highlights Active Ingredients vs. Excipients
+                        4-Act First-Class 3D Journey: Individual Chemical Atoms → Combining into Active Molecules → Forming Complete Tablet → Exploded Layers
                     </p>
                 </div>
                 <span class="gal-hud-pill" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd;" id="comp-highlight-pill">All Components</span>
             </div>
 
             <div class="comp-edu-note">
-                ℹ️ <strong>Educational Illustration:</strong> This 3D exploded view visually distinguishes the tablet's outer coating/shell, active pharmaceutical ingredient(s), and inactive excipients for learning purposes. It does not represent exact microscopic crystal or chemical packing.
+                ℹ️ <strong>Educational Scientific Sequence:</strong> Displays the element atoms present in the active molecule(s), shows them bonding into verified 3D PubChem/RCSB molecular geometry, then illustrates incorporation with excipients and coating into the medicine's real 3D tablet shape.
             </div>
 
             <div id="comp-viewer-container">
@@ -1363,6 +1450,23 @@
                     <span class="spinner" style="border-color:rgba(255,255,255,0.25);border-top-color:#38bdf8;width:28px;height:28px;"></span>
                     <span>Loading 3D Composition Animation…</span>
                 </div>
+            </div>
+
+            <div class="comp-stages-bar" role="group" aria-label="Composition 4-Act Story Stages">
+                <button class="btn-comp-stage active" id="comp-btn-stage-atoms"    onclick="compExplorerControl('stageAtoms')">⚛️ 1. Different Atoms</button>
+                <button class="btn-comp-stage"        id="comp-btn-stage-mol"      onclick="compExplorerControl('stageMolecule')">🔗 2. Atoms → Molecule</button>
+                <button class="btn-comp-stage"        id="comp-btn-stage-tablet"   onclick="compExplorerControl('stageTablet')">💊 3. Molecules → Tablet</button>
+                <button class="btn-comp-stage"        id="comp-btn-stage-exploded" onclick="compExplorerControl('exploded')">💥 4. Exploded Layers</button>
+            </div>
+
+            <div class="comp-timeline-bar">
+                <span id="comp-stage-live" style="font-size:0.74rem;font-weight:700;color:var(--navy);min-width:210px;">Act 1 · Individual Atoms</span>
+                <input type="range" id="comp-scrubber" min="0" max="100" step="0.2" value="0" style="flex:1;min-width:140px;accent-color:#0284c7;" aria-label="Composition timeline scrubber" />
+                <span id="comp-time-readout" style="font-size:0.72rem;font-weight:600;color:#475569;min-width:74px;text-align:right;">0.0s / 14.0s</span>
+            </div>
+
+            <div class="comp-elem-strip" id="comp-elem-legend">
+                <span style="color:#94a3b8;">Loading element atoms &amp; active molecules…</span>
             </div>
 
             <div class="comp-controls-grid" role="group" aria-label="3D Tablet Composition Controls">
@@ -1409,6 +1513,31 @@
         </div>
         <div id="reminder-list"></div>
     </div>
+
+    <!-- IDENTIFICATION HISTORY CARD (AI LABORATORY) -->
+    <div class="card history-card" id="history-card">
+        <div class="card-title" style="justify-content:space-between;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:8px;"><span>🕒</span> Identification History</span>
+            <label class="history-consent-pill" title="By default, only metadata is saved locally. Enable this to opt into saving tiny image thumbnails.">
+                <input type="checkbox" id="hist-consent-checkbox" onchange="window.toggleHistoryConsent(this.checked)" />
+                Save image thumbnails locally (opt-in)
+            </label>
+        </div>
+        <div class="history-toolbar">
+            <input type="search" id="hist-search" placeholder="Search medicine or filename…" oninput="window.renderHistoryList()" style="flex:1;min-width:180px;" />
+            <select id="hist-filter" onchange="window.renderHistoryList()">
+                <option value="ALL">All Medicines</option>
+                <option value="Acemiz">Acemiz</option>
+                <option value="Meftal 250 DT">Meftal 250 DT</option>
+                <option value="Melecobalamine">Melecobalamine</option>
+                <option value="Montair">Montair</option>
+                <option value="Zincovit">Zincovit</option>
+                <option value="UNKNOWN">Unknown / Rejected</option>
+            </select>
+            <button type="button" class="btn-mini danger" onclick="window.clearCompleteHistory()">🗑 Clear All History</button>
+        </div>
+        <div class="history-grid" id="history-grid"></div>
+    </div>
 </div><!-- /#identifier-section -->
 
 <!-- ===== 3D ANIMATION GALLERY SECTION ===== -->
@@ -1419,6 +1548,55 @@
             <p>Inspect high-detail Blender 5.2 &amp; Three.js animations for all five medicines — including 360° tablet spins, strip assembly, front-to-back foil flips, cross-sections, and cinematic reveals.</p>
         </div>
         <span class="gallery-hero-tag">Blender 5.2 · Three.js AnimationMixer</span>
+    </div>
+
+    <!-- 3D Pharmaceutical Laboratory 4-SubView Switcher -->
+    <div class="lab3d-subnav" id="lab3d-subnav" role="tablist" aria-label="3D Laboratory Views">
+        <button type="button" class="res-subtab active" id="lab3d-btn-gallery"    data-lab3d="gallery"    onclick="window.switch3DLabSubView('gallery')">🎬 3D Gallery &amp; 9-Stage Explorer</button>
+        <button type="button" class="res-subtab"        id="lab3d-btn-twin"       data-lab3d="twin"       onclick="window.switch3DLabSubView('twin')">🧬 Digital Twin Studio</button>
+        <button type="button" class="res-subtab"        id="lab3d-btn-virtuallab" data-lab3d="virtuallab" onclick="window.switch3DLabSubView('virtuallab')">🧪 Virtual Lab &amp; 7 QC Sims</button>
+        <button type="button" class="res-subtab"        id="lab3d-btn-multimed"   data-lab3d="multimed"   onclick="window.switch3DLabSubView('multimed')">💊 Multi-Medicine 3D Lab</button>
+    </div>
+
+    <!-- SUB-VIEW 2: DIGITAL TWIN STUDIO -->
+    <div class="card hidden" id="digital-twin-view" style="margin-bottom:20px;">
+        <div class="gal-viewer-topbar" style="margin-bottom:10px;">
+            <div>
+                <h2 style="font-size:1.18rem;color:var(--navy);margin:0;">🧬 Synchronized Pharmaceutical Digital Twin Studio</h2>
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">
+                    Unified 3D tablet &amp; strip geometry, verified ingredients, chemical formulas, manufacturing stages &amp; parametric QC metrics
+                </p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="twin-mode-row">
+                <button type="button" class="btn-gal-ctrl active" data-twinmode="tablet" onclick="window.setDigitalTwinModelMode('tablet')">💊 Tablet</button>
+                <button type="button" class="btn-gal-ctrl"        data-twinmode="strip"  onclick="window.setDigitalTwinModelMode('strip')">📦 Blister Strip</button>
+                <button type="button" class="btn-gal-ctrl"        data-twinmode="cross"  onclick="window.setDigitalTwinModelMode('cross')">🔬 Illustrative Cut</button>
+            </div>
+        </div>
+        <div class="med-pill-strip" id="twin-med-pills" style="margin-bottom:12px;"></div>
+        <div class="twin-layout">
+            <div id="twin-canvas-wrap" class="twin-canvas-box"></div>
+            <div id="twin-synced-info" style="font-size:0.79rem;line-height:1.5;">Select a medicine to inspect its synchronized Digital Twin.</div>
+        </div>
+    </div>
+
+    <!-- SUB-VIEW 4: MULTI-MEDICINE SHARED 3D LABORATORY -->
+    <div class="card hidden" id="multi-med-lab-view" style="margin-bottom:20px;">
+        <div class="gal-viewer-topbar" style="margin-bottom:10px;">
+            <div>
+                <h2 style="font-size:1.18rem;color:var(--navy);margin:0;">💊 Multi-Medicine Shared 3D Laboratory</h2>
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">
+                    Inspect all five finalized Blender GLB models side-by-side — click any 3D medicine or pill button below to isolate &amp; compare
+                </p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-gal-ctrl active" id="mm-btn-tablet" onclick="window.setMultiMedMode('tablet')">💊 Compare Tablets</button>
+                <button type="button" class="btn-gal-ctrl"        id="mm-btn-strip"  onclick="window.setMultiMedMode('strip')">📦 Compare Strips</button>
+            </div>
+        </div>
+        <div class="med-pill-strip" id="mm-pills-row" style="margin-bottom:12px;"></div>
+        <div id="multimed-canvas-wrap" class="multimed-canvas-box" style="margin-bottom:14px;"></div>
+        <div id="multimed-comparison-grid"></div>
     </div>
 
     <!-- 5 Medicine Cards Grid -->
@@ -1432,8 +1610,30 @@
                 <p id="sci-hub-med-sub" style="margin:2px 0 0;font-size:0.76rem;color:#94a3b8;">Verified formulation, animated chemical formulas, molecular/atomic geometry, digestion, receptor action &amp; metabolism</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="pres-med-select" aria-label="Select medicine for guided presentation" style="padding:6px 10px;border-radius:999px;background:#0f172a;color:#f8fafc;border:1px solid #334155;font-size:0.74rem;">
+                    <option value="Acemiz">Acemiz</option>
+                    <option value="Meftal 250 DT">Meftal 250 DT</option>
+                    <option value="Melecobalamine">Melecobalamine</option>
+                    <option value="Montair">Montair</option>
+                    <option value="Zincovit">Zincovit</option>
+                </select>
+                <button type="button" class="btn-voice active" onclick="window.startGuidedPresentation()" style="padding:7px 14px;background:linear-gradient(135deg,#2563eb,#0d9488);">🎥 Start Guided Presentation</button>
                 <button type="button" class="btn-voice active" id="btn-story-tour" onclick="toggleContinuousStoryTour()" style="padding:7px 14px;background:linear-gradient(135deg,#0284c7,#0d9488);">▶ Play Continuous 9-Stage Story</button>
                 <a class="btn-download-blend" id="gal-btn-complete-blend" href="#" download style="padding:7px 14px;font-size:0.74rem;">⬇ Complete 10-Collection .blend</a>
+            </div>
+        </div>
+        <div class="pres-status-bar" id="pres-status-bar">
+            <span id="pres-step-label">🎥 Guided Presentation Ready</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-voice" onclick="window.presentationControl('prev')">⏮ Prev</button>
+                <button type="button" class="btn-voice" onclick="window.presentationControl('pause')">⏸ Pause</button>
+                <button type="button" class="btn-voice" onclick="window.presentationControl('resume')">⏯ Resume</button>
+                <button type="button" class="btn-voice" onclick="window.presentationControl('next')">⏭ Next</button>
+                <button type="button" class="btn-voice" onclick="window.togglePresentationFullscreen()">⛶ Full-Screen</button>
+                <button type="button" class="btn-voice" onclick="window.presentationControl('stop')">⏹ Exit</button>
+            </div>
+            <div class="pres-progress-track" aria-label="Presentation progress">
+                <div class="pres-progress-fill" id="pres-progress-fill"></div>
             </div>
         </div>
 
@@ -1447,10 +1647,28 @@
             <button type="button" class="sci-tab-btn"        data-stage="how_it_works"  onclick="selectScienceStage('how_it_works')">7. How It Works</button>
             <button type="button" class="sci-tab-btn"        data-stage="digestion"     onclick="selectScienceStage('digestion')">8. Digestion &amp; Absorption</button>
             <button type="button" class="sci-tab-btn"        data-stage="metabolism"    onclick="selectScienceStage('metabolism')">9. Metabolism &amp; Excretion</button>
+            <div style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;">
+                <button type="button" class="btn-voice" onclick="window.stepScienceStage(-1)">◀ Prev</button>
+                <span class="q-chip" id="sci-stage-badge" style="background:rgba(2,132,199,0.22);color:#7dd3fc;border-color:rgba(56,189,248,0.4);">Stage 1 / 9</span>
+                <button type="button" class="btn-voice" onclick="window.stepScienceStage(1)">Next ▶</button>
+            </div>
         </div>
 
         <div class="science-detail-panel" id="science-detail-panel">
             <div style="font-size:0.80rem;color:#94a3b8;">Select a medicine card above to explore its verified 9-stage scientific story.</div>
+        </div>
+
+        <!-- Contextual 3D View AI Research Assistant -->
+        <div id="ctx-ai-bar" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,0.72);border:1px solid rgba(56,189,248,0.28);">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <strong style="font-size:0.76rem;color:#38bdf8;">🤖 Ask AI About Current 3D View:</strong>
+                <input type="text" id="ctx-ai-input" placeholder="e.g., Explain the active ingredients, structure, or absorption for this stage…"
+                    style="flex:1;min-width:210px;padding:5px 10px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:0.75rem;"
+                    onkeydown="if(event.key==='Enter') window.askContextual3DAssistant()" />
+                <button type="button" class="btn-voice active" onclick="window.askContextual3DAssistant()">Ask Stage AI</button>
+                <button type="button" class="btn-voice" onclick="window.askContextual3DAssistant('Explain this stage and active ingredients for the current medicine')">✨ Explain This Stage</button>
+            </div>
+            <div id="ctx-ai-reply" style="margin-top:7px;"></div>
         </div>
     </section>
 
@@ -1504,6 +1722,40 @@
                 <button class="btn-gal-ctrl"        id="gal-btn-fullscreen" onclick="galleryPlayerControl('fullscreen')">⛶ Full Screen</button>
                 <button class="btn-gal-ctrl"        id="gal-btn-compview"   onclick="galleryPlayerControl('compositionView')">🧬 Composition View</button>
                 <button class="btn-gal-ctrl"        id="gal-btn-csview"     onclick="galleryPlayerControl('crossSectionView')">🔬 Cross-Section View</button>
+            </div>
+            <!-- Advanced Visualization Control Panel -->
+            <div class="adv-viz-toolbar" id="adv-viz-toolbar" role="group" aria-label="Advanced 3D Visualization Controls">
+                <button type="button" class="btn-gal-ctrl" id="adv-btn-slowmo" onclick="window.advToggleSlowMotion()">🐢 Slow Motion</button>
+                <label>Speed
+                    <select id="adv-speed-select" onchange="window.advSetAnimationSpeed(this.value)">
+                        <option value="0.25">0.25×</option>
+                        <option value="0.5">0.5×</option>
+                        <option value="1.0" selected>1.0×</option>
+                        <option value="1.5">1.5×</option>
+                        <option value="2.0">2.0×</option>
+                    </select>
+                </label>
+                <label>Camera
+                    <select id="adv-cam-preset" onchange="window.advSetCameraPreset(this.value)">
+                        <option value="hero">Hero Angle</option>
+                        <option value="macro">Macro Close-Up</option>
+                        <option value="side">Side Profile</option>
+                        <option value="top">Top-Down</option>
+                        <option value="iso">Isometric</option>
+                    </select>
+                </label>
+                <select id="adv-isolate-select" onchange="window.advIsolateComponent(this.value)" title="Isolate 3D sub-component">
+                    <option value="ALL">Isolate: All Components</option>
+                </select>
+                <button type="button" class="btn-gal-ctrl" id="adv-btn-transp" onclick="window.advToggleTransparent()">🧊 Transparent Mode</button>
+                <label style="display:inline-flex;align-items:center;gap:5px;">
+                    Explode <input type="range" id="adv-explode-slider" min="0" max="100" step="5" value="0" oninput="window.advSetExplodedAmount(this.value)" style="width:76px;" />
+                    <span id="adv-explode-pct">0%</span>
+                </label>
+                <button type="button" class="btn-gal-ctrl" id="adv-btn-reverse" onclick="window.advToggleReversePlayback()">⏪ Reverse</button>
+                <button type="button" class="btn-gal-ctrl" onclick="window.advCaptureScreenshot()">📸 Screenshot</button>
+                <button type="button" class="btn-gal-ctrl" id="adv-btn-record" onclick="window.advToggleVideoRecording()">⏺ Record Video</button>
+                <button type="button" class="btn-gal-ctrl" onclick="window.advResetVisualization()">↺ Reset Controls</button>
             </div>
             <div class="gal-journey-timeline" id="gal-journey-timeline">
                 <span class="gal-cs-mode-label" style="color:#22d3ee;">🚀 Journey Stage:</span>
@@ -1569,6 +1821,9 @@
             <button class="btn-gal-ctrl" id="mol-btn-resetcols"  onclick="molResetColors()">🎨 Reset Colours</button>
             <button class="btn-gal-ctrl" id="mol-btn-labels"     onclick="molToggleAtomLabels()">🏷 Show Atom Labels</button>
             <button class="btn-gal-ctrl" id="mol-btn-colormode"  onclick="molToggleColorMode()">🎨 Colour by: Element (CPK)</button>
+            <button class="btn-gal-ctrl active" id="mol-rep-ball"  onclick="window.setMolRepresentationMode('ball_stick')">🧬 Ball &amp; Stick</button>
+            <button class="btn-gal-ctrl"        id="mol-rep-space" onclick="window.setMolRepresentationMode('space_filling')">🟢 Space-Filling</button>
+            <button class="btn-gal-ctrl"        id="mol-rep-wire"  onclick="window.setMolRepresentationMode('wireframe')">🕸 Wireframe</button>
         </div>
 
         <div class="mol-explorer-grid">
@@ -1603,6 +1858,20 @@
 
                     <div class="gal-controls-row" id="mol-element-filters" style="margin-top:4px;"></div>
 
+                    <!-- Interactive Chemical Bond & Biological Target Explorer -->
+                    <div class="adv-viz-toolbar" id="bond-explorer-bar" style="margin-top:8px;">
+                        <strong style="color:#38bdf8;">🔗 Bond Explorer:</strong>
+                        <button type="button" class="btn-gal-ctrl" onclick="window._molApi && window._molApi.filterBondsByOrder('ALL')">All</button>
+                        <button type="button" class="btn-gal-ctrl" onclick="window._molApi && window._molApi.filterBondsByOrder('1')">Single σ</button>
+                        <button type="button" class="btn-gal-ctrl" onclick="window._molApi && window._molApi.filterBondsByOrder('2')">Double / π</button>
+                        <select id="bond-select-dropdown" onchange="window.selectChemicalBondFromUI(this.value)" style="max-width:260px;">
+                            <option value="-1">Select Chemical Bond…</option>
+                        </select>
+                        <button type="button" class="btn-gal-ctrl" onclick="window.stepChemicalBond(-1)">◀ Prev</button>
+                        <button type="button" class="btn-gal-ctrl" onclick="window.stepChemicalBond(1)">Next ▶</button>
+                        <button type="button" class="btn-gal-ctrl" onclick="window._molApi && window._molApi.highlightPharmacophore()">🧬 Polar Target Centers</button>
+                    </div>
+
                     <!-- ATOMIC CLOUD INTERACTIVE CONTROLS & NUCLIDE DETAILS -->
                     <div id="atomic-cloud-bar" style="display:none;margin-top:8px;padding:10px 12px;border-radius:var(--radius-sm);background:#0f172a;border:1px solid rgba(56,189,248,0.35);color:#e2e8f0;">
                         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:7px;">
@@ -1618,6 +1887,9 @@
                             <button class="btn-voice"        id="ac-btn-labels"  onclick="molToggleAtomLabels()">🏷 Labels</button>
                             <button class="btn-voice"        onclick="molExplorerControl('zoomIn')">➕ Zoom In</button>
                             <button class="btn-voice"        onclick="molExplorerControl('zoomOut')">➖ Zoom Out</button>
+                            <button class="btn-voice active" id="ac-layer-all"     onclick="window.molSetCloudLayer('all')">🌌 All Orbitals</button>
+                            <button class="btn-voice"        id="ac-layer-core"    onclick="window.molSetCloudLayer('core')">🔵 Core (1s)</button>
+                            <button class="btn-voice"        id="ac-layer-valence" onclick="window.molSetCloudLayer('valence')">🟢 Valence</button>
                             <button class="btn-voice"        onclick="molResetAtomicCloud()">↺ Reset View</button>
                             <button class="btn-voice active" style="background:#0284c7;" onclick="molExplorerControl('exitAtomDive')">↩ Return to Molecule</button>
                         </div>
@@ -1670,6 +1942,249 @@
             </aside>
         </div>
     </div>
+
+    <!-- INTERACTIVE 3D VIRTUAL PHARMACEUTICAL LABORATORY -->
+    <div class="card hidden" id="virtual-lab-card" style="margin-top:22px;">
+        <div class="gal-viewer-topbar" style="margin-bottom:8px;">
+            <div>
+                <h2 style="font-size:1.18rem;color:var(--navy);margin:0;">🏭 Virtual Pharmaceutical Laboratory (6 Equipment Stations + 7 QC Simulations)</h2>
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">
+                    Interactive Blender 5.2 equipment suite &amp; parametric Quality Control laboratory experiments
+                </p>
+            </div>
+            <a class="btn-download-blend" id="vlab-btn-download" href="#" download style="display:none;">
+                ⬇ Download Virtual_Pharm_Lab.blend
+            </a>
+        </div>
+        <div class="vlab-grid">
+            <div id="vlab-stations-list">Loading laboratory equipment stations…</div>
+            <div id="vlab-canvas-wrap">
+                <div id="gallery-hud-overlay">
+                    <span class="gal-hud-pill" id="vlab-hud-label">🏭 Full Laboratory Floor</span>
+                </div>
+                <div id="vlab-loading" class="gal-loading-overlay active">
+                    <span>Loading Virtual Pharmaceutical Lab 3D scene…</span>
+                </div>
+            </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:20px 0 16px;" />
+        <div class="gal-viewer-topbar" style="margin-bottom:10px;">
+            <div>
+                <h3 style="font-size:1.05rem;color:var(--navy);margin:0;">🧪 7 Interactive Pharmaceutical QC Simulations</h3>
+                <p style="font-size:0.75rem;color:#b45309;margin:3px 0 0;font-weight:600;">
+                    ⚠️ Educational Parametric Simulation — NOT measured batch QC / compendial test data
+                </p>
+            </div>
+            <select id="qc-sim-med-select" aria-label="Select medicine for QC simulation" onchange="window.selectVLabSimMed(this.value)" style="padding:6px 12px;border-radius:8px;border:1px solid var(--border);font-size:0.80rem;">
+                <option value="Acemiz">Acemiz</option>
+                <option value="Meftal 250 DT">Meftal 250 DT</option>
+                <option value="Melecobalamine">Melecobalamine</option>
+                <option value="Montair">Montair</option>
+                <option value="Zincovit">Zincovit</option>
+            </select>
+        </div>
+        <div class="med-pill-strip" id="qc-sim-pills"></div>
+        <div class="qc-sim-grid">
+            <div>
+                <div class="qc-slider-row">
+                    <div style="display:flex;justify-content:space-between;">
+                        <label id="qc-p1-label" for="qc-p1-slider">Parameter 1</label>
+                        <strong id="qc-p1-val">—</strong>
+                    </div>
+                    <input type="range" id="qc-p1-slider" min="0" max="100" value="50" oninput="window.onQcParamChange()" />
+                </div>
+                <div class="qc-slider-row">
+                    <div style="display:flex;justify-content:space-between;">
+                        <label id="qc-p2-label" for="qc-p2-slider">Parameter 2</label>
+                        <strong id="qc-p2-val">—</strong>
+                    </div>
+                    <input type="range" id="qc-p2-slider" min="0" max="100" value="50" oninput="window.onQcParamChange()" />
+                </div>
+                <div id="qc-sim-readout" style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:0.79rem;line-height:1.5;margin-bottom:10px;"></div>
+                <canvas id="qc-sim-chart" width="460" height="190" style="width:100%;max-height:190px;border-radius:10px;border:1px solid var(--border);background:#0f172a;"></canvas>
+            </div>
+            <div id="qc-sim-canvas-wrap" class="qc-sim-canvas-box"></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SECTION C: SCIENTIFIC RESEARCH CENTRE ===== -->
+<section id="research-section" class="page-section hidden" aria-label="Scientific Research Centre">
+    <div class="research-hero">
+        <div>
+            <h2>🔬 Pharmaceutical Scientific Research Centre</h2>
+            <p>Verified active ingredients, PubChem/RCSB molecular data, pharmacokinetics (ADME), side-by-side comparison &amp; downloadable research PDF reports</p>
+        </div>
+        <span class="gallery-hero-tag">PubChem · RCSB PDB · Regulatory Data</span>
+    </div>
+
+    <div class="res-subnav" role="tablist">
+        <button type="button" class="res-subtab active" id="subtab-dashboard"    onclick="window.switchResearchSubTabExtended('dashboard')">📊 Pharmaceutical Research Dashboard</button>
+        <button type="button" class="res-subtab"        id="subtab-compare"      onclick="window.switchResearchSubTabExtended('compare')">⚖️ Side-by-Side Medicine Comparison</button>
+        <button type="button" class="res-subtab"        id="subtab-interactions" onclick="window.switchResearchSubTabExtended('interactions')">⚠️ Drug Interaction Explorer</button>
+        <button type="button" class="res-subtab"        id="subtab-graph"        onclick="window.switchResearchSubTabExtended('graph')">🕸️ Scientific Knowledge Graph</button>
+        <button type="button" class="res-subtab"        id="subtab-lifecycle"    onclick="window.switchResearchSubTabExtended('lifecycle')">⏳ 11-Stage Lifecycle Timeline</button>
+        <button type="button" class="res-subtab"        id="subtab-assistant"    onclick="window.switchResearchSubTabExtended('assistant')">🤖 AI Research Assistant</button>
+    </div>
+
+    <div id="res-dashboard-view">
+        <div class="med-pill-strip" id="res-med-pills"></div>
+        <div id="res-dashboard-body">
+            <div class="card">Loading verified research database…</div>
+        </div>
+    </div>
+
+    <div id="res-compare-view" class="hidden">
+        <div class="cmp-selector-bar">
+            <strong style="font-size:0.84rem;color:var(--navy);">Compare Any Two Medicines:</strong>
+            <select id="cmp-select-a" aria-label="Medicine A" onchange="window.onComparisonSelectionChange()">
+                <option value="Acemiz">Acemiz</option>
+                <option value="Meftal 250 DT">Meftal 250 DT</option>
+                <option value="Melecobalamine">Melecobalamine</option>
+                <option value="Montair">Montair</option>
+                <option value="Zincovit">Zincovit</option>
+            </select>
+            <button type="button" class="btn-mini" onclick="window.swapComparisonMedicines()">⇄ Swap</button>
+            <select id="cmp-select-b" aria-label="Medicine B" onchange="window.onComparisonSelectionChange()">
+                <option value="Acemiz">Acemiz</option>
+                <option value="Meftal 250 DT">Meftal 250 DT</option>
+                <option value="Melecobalamine">Melecobalamine</option>
+                <option value="Montair" selected>Montair</option>
+                <option value="Zincovit">Zincovit</option>
+            </select>
+        </div>
+        <div id="res-compare-body"></div>
+    </div>
+
+    <div id="res-interactions-view" class="hidden">
+        <div id="res-interactions-body"></div>
+    </div>
+
+    <div id="res-graph-view" class="hidden">
+        <div id="res-graph-body"></div>
+    </div>
+
+    <div id="res-lifecycle-view" class="hidden">
+        <div class="med-pill-strip" id="lc-med-pills" style="margin-bottom:12px;"></div>
+        <div id="res-lifecycle-body"></div>
+    </div>
+
+    <div id="res-assistant-view" class="hidden">
+        <div class="card">
+            <div class="gal-viewer-topbar" style="margin-bottom:10px;">
+                <div>
+                    <h3 style="margin:0;color:var(--navy);">🤖 Grounded Pharmaceutical AI Research Assistant</h3>
+                    <p style="font-size:0.76rem;color:var(--text-muted);margin:2px 0 0;">
+                        Answers strictly from verified formulation, PubChem molecular, ADME, and excipient records. Does not fabricate properties or provide clinical dosing advice.
+                    </p>
+                </div>
+                <select id="ast-med-context" aria-label="Focus medicine" style="padding:6px 12px;border-radius:8px;border:1px solid var(--border);font-size:0.80rem;">
+                    <option value="">Auto-detect / Selected Medicine</option>
+                    <option value="Acemiz">Acemiz</option>
+                    <option value="Meftal 250 DT">Meftal 250 DT</option>
+                    <option value="Melecobalamine">Melecobalamine</option>
+                    <option value="Montair">Montair</option>
+                    <option value="Zincovit">Zincovit</option>
+                </select>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('What is the verified composition of Acemiz?')">Composition</button>
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('What excipients are listed for Montair?')">Excipients</button>
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('What is the chemical formula and molecular weight of Mefenamic Acid?')">Formula &amp; MW</button>
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('Explain the mechanism of action of Montair.')">Mechanism of Action</button>
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('Describe the absorption and metabolism of Melecobalamine.')">Absorption &amp; Metabolism</button>
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('Compare the formulations of Acemiz vs Meftal 250 DT.')">Compare Formulations</button>
+            </div>
+            <div class="ast-chat-feed" id="ast-chat-feed">
+                <div style="font-size:0.80rem;color:var(--text-muted);">Ask a scientific question below or click any preset prompt above.</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input type="text" id="ast-question-input" placeholder="Ask about composition, excipients, chemical formulas, MOA, ADME, or formulation differences…"
+                    style="flex:1;min-width:220px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);font-size:0.82rem;"
+                    onkeydown="if(event.key==='Enter') window.askResearchAssistant()" />
+                <button type="button" class="btn-predict" style="width:auto;padding:9px 18px;margin:0;" onclick="window.askResearchAssistant()">Ask Assistant</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SECTION D: VIRTUAL REALITY PHARMACEUTICAL RESEARCH LAB ===== -->
+<section id="vr-section" class="page-section hidden" aria-label="Virtual Reality Pharmaceutical Research Laboratory">
+    <div class="research-hero" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 55%,#0f766e 100%);">
+        <div>
+            <h2>🥽 Virtual Reality (VR) Pharmaceutical Laboratory</h2>
+            <p>Walk around, teleport between 8 scientific stations, inspect &amp; dissect 3D tablets, explore molecules &amp; atomic probability clouds, and run educational simulations — in WebXR VR or Desktop/Mobile 3D Walkthrough Mode.</p>
+        </div>
+        <span class="gallery-hero-tag" id="vr-compat-badge">Checking WebXR VR…</span>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;padding:14px 18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div style="font-size:0.80rem;color:var(--text-muted);" id="vr-compat-note">
+                Checking WebXR headset compatibility…
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-mini primary" id="vr-btn-enter-xr" onclick="window.vrEnterSession()">🥽 Enter VR Headset (WebXR)</button>
+                <button type="button" class="btn-mini" onclick="window.vrTeleportZone('atrium')">↺ Reset Atrium</button>
+                <button type="button" class="btn-mini" onclick="window.vrToggleSpatialConsole()">🖥 Toggle 3D VR Console</button>
+                <button type="button" class="btn-mini" onclick="window.voicePlayCurrent && window.voicePlayCurrent()">🔊 Narrate Zone</button>
+                <button type="button" class="btn-mini" id="vr-btn-audio-test" onclick="window.testVrAudioAndSpeech && window.testVrAudioAndSpeech()">🎵 Test Spatial Audio &amp; Speech</button>
+            </div>
+        </div>
+        <div id="vr-audio-status" style="font-size:0.73rem;color:var(--text-muted);margin-top:6px;"></div>
+    </div>
+
+    <div class="vr-lab-layout">
+        <div class="card" style="padding:10px;">
+            <div id="vr-canvas-wrap"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:0.74rem;color:var(--text-muted);">
+                <span><strong>Controls:</strong> Drag mouse to look · <strong>WASD / Arrows</strong> or tap floor/pads to teleport · Point-and-click 3D VR console inside lab</span>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <button type="button" class="btn-mini" onpointerdown="window.vrSetTouchWalk(1,0)"  onpointerup="window.vrSetTouchWalk(0,0)" onpointerleave="window.vrSetTouchWalk(0,0)">▲ Walk</button>
+                    <button type="button" class="btn-mini" onpointerdown="window.vrSetTouchWalk(-1,0)" onpointerup="window.vrSetTouchWalk(0,0)" onpointerleave="window.vrSetTouchWalk(0,0)">▼ Back</button>
+                    <button type="button" class="btn-mini" onpointerdown="window.vrSetTouchWalk(0,-1)" onpointerup="window.vrSetTouchWalk(0,0)" onpointerleave="window.vrSetTouchWalk(0,0)">◀ Left</button>
+                    <button type="button" class="btn-mini" onpointerdown="window.vrSetTouchWalk(0,1)"  onpointerup="window.vrSetTouchWalk(0,0)" onpointerleave="window.vrSetTouchWalk(0,0)">▶ Right</button>
+                    <button type="button" class="btn-mini" onclick="window.vrAdjustAtriumScale(1.18)">➕ Scale Up</button>
+                    <button type="button" class="btn-mini" onclick="window.vrAdjustAtriumScale(0.84)">➖ Scale Down</button>
+                </div>
+            </div>
+        </div>
+
+        <aside class="card" style="padding:16px;">
+            <div style="font-size:0.76rem;font-weight:700;color:var(--accent);text-transform:uppercase;margin-bottom:6px;">1. Select Medicine in VR</div>
+            <div class="med-pill-strip" id="vr-med-pills" style="margin-bottom:12px;">
+                <button type="button" class="med-pill-btn active" data-vrmed="Acemiz" onclick="window.vrSelectMedicine('Acemiz')">Acemiz</button>
+                <button type="button" class="med-pill-btn" data-vrmed="Meftal 250 DT" onclick="window.vrSelectMedicine('Meftal 250 DT')">Meftal 250 DT</button>
+                <button type="button" class="med-pill-btn" data-vrmed="Melecobalamine" onclick="window.vrSelectMedicine('Melecobalamine')">Melecobalamine</button>
+                <button type="button" class="med-pill-btn" data-vrmed="Montair" onclick="window.vrSelectMedicine('Montair')">Montair</button>
+                <button type="button" class="med-pill-btn" data-vrmed="Zincovit" onclick="window.vrSelectMedicine('Zincovit')">Zincovit</button>
+            </div>
+
+            <div style="font-size:0.76rem;font-weight:700;color:var(--accent);text-transform:uppercase;margin-bottom:6px;">2. Teleport to Laboratory Zone</div>
+            <div class="med-pill-strip" id="vr-zone-pills" style="margin-bottom:12px;">
+                <button type="button" class="med-pill-btn active" data-vrzone="atrium" onclick="window.vrTeleportZone('atrium')">1. Atrium</button>
+                <button type="button" class="med-pill-btn" data-vrzone="dissection" onclick="window.vrTeleportZone('dissection')">2. Dissection</button>
+                <button type="button" class="med-pill-btn" data-vrzone="molecules" onclick="window.vrTeleportZone('molecules')">3. Molecules</button>
+                <button type="button" class="med-pill-btn" data-vrzone="atomic" onclick="window.vrTeleportZone('atomic')">4. Atomic Cloud</button>
+                <button type="button" class="med-pill-btn" data-vrzone="digestion" onclick="window.vrTeleportZone('digestion')">5. Digestion</button>
+                <button type="button" class="med-pill-btn" data-vrzone="mechanism" onclick="window.vrTeleportZone('mechanism')">6. Mechanism</button>
+                <button type="button" class="med-pill-btn" data-vrzone="manufacturing" onclick="window.vrTeleportZone('manufacturing')">7. Manufacturing</button>
+                <button type="button" class="med-pill-btn" data-vrzone="qc" onclick="window.vrTeleportZone('qc')">8. QC Bench</button>
+            </div>
+
+            <div style="font-size:0.76rem;font-weight:700;color:var(--accent);text-transform:uppercase;margin-bottom:6px;">3. Zone Interactive Controls</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;" id="vr-zone-actions"></div>
+
+            <div class="adme-box" style="margin-bottom:10px;">
+                <h4>📊 Active Zone Dossier</h4>
+                <div id="vr-zone-readout" style="font-size:0.77rem;line-height:1.5;">Enter VR or click any zone pad to begin.</div>
+            </div>
+            <div style="font-size:0.71rem;color:var(--text-muted);">
+                ℹ️ WebXR Headset features (point trigger, grip grab-and-rotate, local-floor tracking) activate on compatible VR browsers over HTTPS; laptops &amp; phones automatically provide complete interactive 3D walkthrough fallback.
+            </div>
+        </aside>
+    </div>
 </section>
 </div>
 
@@ -1696,9 +2211,23 @@
             </label>
             <select id="voice-select" title="Preferred Voice" style="max-width:135px;background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:6px;padding:2px 5px;font-size:0.70rem;"></select>
             <button type="button" class="btn-voice active" id="vbtn-subs" onclick="voiceToggleCaptions()">CC Subtitles: ON</button>
+            <button type="button" class="btn-voice"        id="vbtn-collapse" onclick="window.voiceToggleDockCollapse()" title="Minimize or expand voice bar">▾</button>
         </div>
     </div>
     <div id="voice-subtitle-box" aria-live="polite">Subtitles appear here automatically with synchronized scientific narration for every medicine animation and stage.</div>
+    <div class="voice-cmd-row" id="voice-cmd-bar">
+        <button type="button" class="btn-voice active" onclick="window.startVoiceCommandListening()">🎙️ Voice Command</button>
+        <input type="text" id="voice-cmd-input" class="voice-cmd-input" placeholder='Say or type: "explain composition", "show atomic structure", "explain digestion", "open medicine comparison"…'
+            onkeydown="if(event.key==='Enter') window.executeVoiceCommand()" />
+        <button type="button" class="btn-voice" onclick="window.executeVoiceCommand()">▶ Run</button>
+        <button type="button" class="btn-voice" onclick="window.executeVoiceCommand('explain composition')">Composition</button>
+        <button type="button" class="btn-voice" onclick="window.executeVoiceCommand('open molecular visualization')">Molecules</button>
+        <button type="button" class="btn-voice" onclick="window.executeVoiceCommand('show atomic structure')">Atoms</button>
+        <button type="button" class="btn-voice" onclick="window.executeVoiceCommand('explain digestion')">Digestion</button>
+        <button type="button" class="btn-voice" onclick="window.executeVoiceCommand('open medicine comparison')">Compare</button>
+        <button type="button" class="btn-voice" onclick="window.executeVoiceCommand('explain mechanism of action')">Mechanism</button>
+        <span id="voice-cmd-feedback" style="font-size:0.69rem;color:#94a3b8;"></span>
+    </div>
 </div>
 
 
@@ -3614,7 +4143,8 @@ let galleryActive = false;
    ANIMATION LOOP (also used by WebXR)
    ============================================================ */
 renderer.setAnimationLoop(function (timestamp, frame) {
-    if (galleryActive && !xrSession) return;
+    const idHidden = document.getElementById('identifier-section')?.classList.contains('hidden');
+    if ((galleryActive || idHidden) && !xrSession) return;
     // ---- WebXR AR logic ----
     if (xrSession && frame) {
         const refSpace = renderer.xr.getReferenceSpace();
@@ -3877,6 +4407,10 @@ renderer.setAnimationLoop(function (timestamp, frame) {
         controls.update();
     }
 
+    if (!renderer.xr.isPresenting) {
+        const idSec = document.getElementById('identifier-section');
+        if (idSec && idSec.classList.contains('hidden')) return;
+    }
     renderer.render(scene, camera);
 });
 
@@ -4159,13 +4693,29 @@ checkARSupport();
 
 window.selectViewerMedicine = function (medName) {
     if (!medName || !window.MEDICINE_DATA[medName]) return;
+    const sel = document.getElementById('viewer-med-select');
+    if (sel) sel.value = medName;
+    document.querySelectorAll('#viewer-quick-pills button').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-vmed') === medName);
+    });
     window.updateTabletColor(medName);
+    if (typeof updateInfoCard === 'function') updateInfoCard(medName);
     if (window.renderSafetyGuide) window.renderSafetyGuide(medName);
     if (window.loadMolecularExplorerForMedicine) window.loadMolecularExplorerForMedicine(medName);
     if (window.loadScienceProfileForMedicine) window.loadScienceProfileForMedicine(medName);
     if (window.AR_CAPABILITY && window.AR_CAPABILITY.mode === 'ios-quicklook') {
         renderARCompatBanner(window.AR_CAPABILITY, true);
     }
+};
+window.openCompositionFromMainViewer = function () {
+    const medName = (window._currentMedicineName && window.MEDICINE_DATA[window._currentMedicineName])
+        ? window._currentMedicineName
+        : 'Acemiz';
+    window.selectViewerMedicine(medName);
+    setTimeout(() => {
+        const panel = document.getElementById('comp-explorer-panel');
+        if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 150);
 };
 
 function updateARInfoCard() {
@@ -5250,6 +5800,9 @@ function galleryRenderTick(nowMs) {
     galLastTickMs = nowMs;
 
     if (galMixer && galPlaying) {
+        if (galAction && galAction.timeScale < 0 && galDuration > 0 && galAction.time <= 0.025) {
+            galAction.time = galDuration - 0.025;
+        }
         galMixer.update(dt);
         updateGalleryTimeUI();
     }
@@ -5346,6 +5899,68 @@ window.setGalleryActive = function (isActive) {
     }
 };
 
+// Shared GLB ArrayBuffer cache + GPU disposal helper across all Three.js viewers
+window._glbBufferCache = window._glbBufferCache || new Map();
+window._glbInFlight    = window._glbInFlight || new Map();
+
+window.disposeObject3D = function (root) {
+    if (!root) return;
+    root.traverse(obj => {
+        if (obj.geometry && typeof obj.geometry.dispose === 'function') {
+            obj.geometry.dispose();
+        }
+        if (obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            mats.forEach(m => {
+                if (!m) return;
+                ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'bumpMap', 'emissiveMap', 'alphaMap'].forEach(k => {
+                    if (m[k] && typeof m[k].dispose === 'function') m[k].dispose();
+                });
+                if (typeof m.dispose === 'function') m.dispose();
+            });
+        }
+    });
+};
+
+window.sharedLoadGlb = function (url, loader, onSuccess, onError) {
+    const resolved = galResolveUrl(url);
+    const l = loader || gltfLoader;
+    const parseBuf = (buf) => {
+        try {
+            l.parse(buf.slice(0), resolved, gltf => onSuccess && onSuccess(gltf), err => onError && onError(err));
+        } catch (err) {
+            if (onError) onError(err);
+        }
+    };
+    if (window._glbBufferCache.has(resolved)) {
+        parseBuf(window._glbBufferCache.get(resolved));
+        return;
+    }
+    let req = window._glbInFlight.get(resolved);
+    if (!req) {
+        req = fetch(resolved)
+            .then(r => {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.arrayBuffer();
+            })
+            .then(buf => {
+                if (window._glbBufferCache.size > 16) {
+                    const firstKey = window._glbBufferCache.keys().next().value;
+                    window._glbBufferCache.delete(firstKey);
+                }
+                window._glbBufferCache.set(resolved, buf);
+                window._glbInFlight.delete(resolved);
+                return buf;
+            })
+            .catch(err => {
+                window._glbInFlight.delete(resolved);
+                throw err;
+            });
+        window._glbInFlight.set(resolved, req);
+    }
+    req.then(buf => parseBuf(buf)).catch(err => onError && onError(err));
+};
+
 window.loadGalleryAnimation = function (glbUrl, meta) {
     ensureGalleryRenderer();
     galCurrentMeta = meta;
@@ -5354,8 +5969,9 @@ window.loadGalleryAnimation = function (glbUrl, meta) {
     const loaderEl = document.getElementById('gal-loading-overlay');
     if (loaderEl) loaderEl.classList.add('active');
 
-    gltfLoader.load(
+    window.sharedLoadGlb(
         glbUrl,
+        gltfLoader,
         gltf => {
             if (token !== galLoadToken) return;
             if (loaderEl) loaderEl.classList.remove('active');
@@ -5462,8 +6078,8 @@ window.loadGalleryAnimation = function (glbUrl, meta) {
             document.querySelectorAll('.btn-gal-mode').forEach(b => b.classList.remove('active'));
             syncGalleryControlStates();
             updateGalleryTimeUI();
+            if (window.onGalleryModelLoaded) window.onGalleryModelLoaded(galModelRoot, galAction, meta);
         },
-        undefined,
         err => {
             if (token !== galLoadToken) return;
             if (loaderEl) loaderEl.classList.remove('active');
@@ -5542,6 +6158,96 @@ window.galleryPlayerControl = function (cmd) {
             window.selectGalleryAnimation(galleryState.selectedMed, targetAnim);
         }
     }
+};
+
+window._galApi = {
+    setSpeed(rate) {
+        const r = Math.max(0.1, Math.min(3.0, Number(rate) || 1.0));
+        const sign = window._galReversePlay ? -1 : 1;
+        if (galAction) galAction.timeScale = sign * r;
+    },
+    setReverse(rev, absRate = 1.0) {
+        window._galReversePlay = Boolean(rev);
+        if (galAction) {
+            galAction.timeScale = (rev ? -1 : 1) * Math.max(0.1, Math.min(3.0, Number(absRate) || 1.0));
+            if (rev && galAction.time <= 0.03 && galDuration > 0) galAction.time = galDuration - 0.03;
+            galAction.paused = false;
+        }
+        galPlaying = true;
+    },
+    captureScreenshotPng() {
+        if (!galRenderer || !galScene || !galCamera) return null;
+        galRenderer.render(galScene, galCamera);
+        return galRenderer.domElement.toDataURL('image/png');
+    },
+    getRenderCanvas() {
+        return galRenderer ? galRenderer.domElement : null;
+    },
+    setCameraPreset(preset) {
+        if (!galInitialized) return;
+        const def = window._galDefaultCam || [0.25, 1.35, 6.8];
+        const tgt = window._galDefaultTgt || [0, 0, 0];
+        const z = def[2] || 6.8;
+        const map = {
+            hero: def,
+            macro: [0.30, 0.72, Math.max(2.2, z * 0.45)],
+            side: [z * 0.90, 0.45, z * 0.25],
+            top: [0.0, z * 0.96, 0.45],
+            iso: [-z * 0.42, z * 0.65, z * 0.80],
+        };
+        galCamera.position.set(...(map[preset] || def));
+        galControls.target.set(...tgt);
+        galControls.update();
+    },
+    setTransparentMode(enabled) {
+        applyGalleryXRayShader(Boolean(enabled));
+    },
+    getComponents() {
+        if (!galModelRoot) return [];
+        const names = [];
+        galModelRoot.traverse(o => {
+            if (o.isMesh && o.name && !o.name.toLowerCase().includes('text')) {
+                names.push(o.name);
+            }
+        });
+        return names.slice(0, 40);
+    },
+    isolateComponent(targetName) {
+        if (!galModelRoot) return;
+        const isAll = !targetName || targetName === 'ALL';
+        galModelRoot.traverse(o => {
+            if (o.isMesh) {
+                o.visible = isAll ? true : (o.name === targetName);
+            }
+        });
+    },
+    setExplodedView(amount01) {
+        if (!galModelRoot) return;
+        const t = Math.max(0, Math.min(1, Number(amount01) || 0));
+        const center = new THREE.Vector3();
+        const box = new THREE.Box3().setFromObject(galModelRoot);
+        if (!box.isEmpty()) box.getCenter(center);
+        galModelRoot.traverse(o => {
+            if (!o.isMesh) return;
+            if (!o.userData._origLocalPos) o.userData._origLocalPos = o.position.clone();
+            if (t === 0) {
+                o.position.copy(o.userData._origLocalPos);
+                return;
+            }
+            const dir = new THREE.Vector3();
+            o.getWorldPosition(dir).sub(center);
+            if (dir.lengthSq() < 1e-4) dir.set(0, 1, 0);
+            dir.normalize().multiplyScalar(t * 1.45);
+            o.position.copy(o.userData._origLocalPos).add(dir);
+        });
+    },
+    resetAll() {
+        this.setSpeed(1.0);
+        this.setTransparentMode(false);
+        this.isolateComponent('ALL');
+        this.setExplodedView(0);
+        window.galleryPlayerControl('resetCamera');
+    },
 };
 
 function applyGalleryXRayShader(enableXRay) {
@@ -5820,6 +6526,9 @@ function compTick(nowMs) {
     if (compMixer && compPlaying) {
         compMixer.update(dt);
     }
+    if (compAction && compDuration > 0.1) {
+        syncCompTimelineUi(compAction.time % compDuration);
+    }
     if (compTurntable && compRotate360) {
         compTurntable.rotation.y += 0.009;
     }
@@ -5828,6 +6537,59 @@ function compTick(nowMs) {
         compRenderer.render(compScene, compCamera);
     }
 }
+
+let compScrubbing = false;
+function syncCompTimelineUi(tSec) {
+    const t = Math.max(0, Math.min(compDuration || 14.0, tSec || 0));
+    const dur = compDuration || 14.0;
+    const pct = (t / dur) * 100.0;
+    const sc = document.getElementById('comp-scrubber');
+    if (sc && !compScrubbing) sc.value = pct.toFixed(1);
+    const tr = document.getElementById('comp-time-readout');
+    if (tr) tr.textContent = `${t.toFixed(1)}s / ${dur.toFixed(1)}s`;
+
+    let actKey = 'atoms', actText = 'Act 1 · Individual Chemical Atoms';
+    if (dur >= 13.0) {
+        if (t < 3.5) {
+            actKey = 'atoms'; actText = 'Act 1 · Different Chemical Atoms';
+        } else if (t < 7.17) {
+            actKey = 'mol'; actText = 'Act 2 · Atoms Combining into Molecule(s)';
+        } else if (t < 10.67) {
+            actKey = 'tablet'; actText = 'Act 3 · Molecules Forming Tablet';
+        } else {
+            actKey = 'exploded'; actText = 'Act 4 · Exploded Composition & Tablet';
+        }
+    }
+    const sl = document.getElementById('comp-stage-live');
+    if (sl) sl.textContent = actText;
+    const mapIds = {
+        atoms: 'comp-btn-stage-atoms',
+        mol: 'comp-btn-stage-mol',
+        tablet: 'comp-btn-stage-tablet',
+        exploded: 'comp-btn-stage-exploded',
+    };
+    Object.entries(mapIds).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (b) b.classList.toggle('active', k === actKey);
+    });
+}
+
+(function wireCompScrubber() {
+    const sc = document.getElementById('comp-scrubber');
+    if (!sc) return;
+    sc.addEventListener('pointerdown', () => { compScrubbing = true; });
+    window.addEventListener('pointerup', () => { compScrubbing = false; });
+    sc.addEventListener('input', () => {
+        if (!compAction || !compMixer) return;
+        const t = (parseFloat(sc.value || '0') / 100.0) * (compDuration || 14.0);
+        compAction.paused = true;
+        compAction.time = Math.max(0, Math.min(compDuration - 0.05, t));
+        compPlaying = false;
+        compMixer.update(0);
+        syncCompTimelineUi(compAction.time);
+        syncCompButtons();
+    });
+})();
 
 function startCompLoopIfNeeded() {
     if (isSafetyGuideVisible() && !compRafId) {
@@ -5851,7 +6613,7 @@ function applyCompositionHighlight(mode) {
     compModelRoot.traverse(obj => {
         if (!obj.isMesh) return;
         const n = (obj.name || '').toLowerCase();
-        const isActiveNode = n.includes('comp_active') || n.includes('label_active') || n.includes('line_active') || n.includes('ring_active');
+        const isActiveNode = n.includes('comp_active') || n.includes('mol_') || n.includes('el_show') || n.includes('el_sphere') || n.includes('el_ring') || n.includes('el_lbl') || n.includes('atom') || n.includes('bond') || n.includes('label_active') || n.includes('line_active') || n.includes('ring_active');
         const isExcipNode  = n.includes('comp_excipients') || n.includes('comp_coating') ||
                              n.includes('label_excipients') || n.includes('label_coating') ||
                              n.includes('line_excipients') || n.includes('line_coating') || n.includes('ring_excipients');
@@ -5954,15 +6716,18 @@ window.loadCompositionExplorer = function (glbUrl, medName) {
                 compDuration = 10.0;
                 compPlaying = false;
             }
+            const isFirstClass4Act = compDuration >= 13.0;
             const isCompRedesign = compDuration >= 11.0;
-            compCamera.position.set(isCompRedesign ? 0.1 : 1.4, isCompRedesign ? 1.35 : 1.0, isCompRedesign ? 9.4 : 7.6);
-            compControls.target.set(isCompRedesign ? 0.0 : 1.25, isCompRedesign ? 0.35 : 0.15, 0);
+            compCamera.position.set(isFirstClass4Act ? 0.0 : (isCompRedesign ? 0.1 : 1.4), isFirstClass4Act ? 1.05 : (isCompRedesign ? 1.35 : 1.0), isFirstClass4Act ? 6.2 : (isCompRedesign ? 9.4 : 7.6));
+            compControls.target.set(isCompRedesign ? 0.0 : 1.25, isFirstClass4Act ? 0.22 : (isCompRedesign ? 0.35 : 0.15), 0);
             compControls.update();
             const rBox = document.getElementById('comp-focus-readout');
             if (rBox) rBox.style.display = 'none';
             compRotate360 = false;
             applyCompositionHighlight('all');
             syncCompButtons('comp-btn-explore');
+            syncCompTimelineUi(0);
+            refreshCompElementLegend(medName);
         },
         undefined,
         err => {
@@ -6012,10 +6777,40 @@ window.highlightCompositionRole = function (role, itemIdx) {
     if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 
+const COMP_ELEM_COLORS = {
+    C: '#475569', H: '#F8FAFC', O: '#EF4444', N: '#3B82F6',
+    Cl: '#22C55E', S: '#EAB308', P: '#F97316', Co: '#F472B6', F: '#14B8A6'
+};
+async function refreshCompElementLegend(medName) {
+    const strip = document.getElementById('comp-elem-legend');
+    if (!strip || !medName) return;
+    const slug = medName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    try {
+        const d = window.cachedJsonFetch
+            ? await window.cachedJsonFetch(`/api/molecules/${encodeURIComponent(slug)}`)
+            : await (await fetch(galResolveUrl(`/api/molecules/${encodeURIComponent(slug)}`))).json();
+        const mols = (d && d.activeIngredients) || [];
+        const elems = new Map();
+        mols.forEach(m => (m.elements || []).forEach(el => {
+            if (!elems.has(el.symbol)) elems.set(el.symbol, el);
+        }));
+        const elChips = Array.from(elems.values()).map(el =>
+            `<span class="comp-el-chip"><span class="comp-el-dot" style="background:${COMP_ELEM_COLORS[el.symbol] || '#94a3b8'};"></span>${el.symbol} (Z=${el.atomicNumber}) ${el.name}</span>`
+        ).join('');
+        const molChips = mols.map(m =>
+            `<span class="comp-el-chip" style="border-color:rgba(56,189,248,0.55);color:#7dd3fc;">🧬 ${m.name.split('(')[0].trim()} · <code>${m.formula}</code></span>`
+        ).join('');
+        strip.innerHTML = `<span style="font-size:0.70rem;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-right:4px;">Atoms → Molecules:</span>${elChips}${molChips}`;
+    } catch (_) {
+        strip.innerHTML = `<span style="color:#94a3b8;">Element &amp; molecule breakdown ready inside 3D animation.</span>`;
+    }
+}
+
 window.compExplorerControl = function (cmd) {
     if (!compInitialized) return;
     startCompLoopIfNeeded();
 
+    const isFirstClass4Act = compDuration >= 13.0;
     const isCompRedesign = compDuration >= 11.0;
 
     if (cmd === 'explore') {
@@ -6026,30 +6821,53 @@ window.compExplorerControl = function (cmd) {
             compAction.play();
         }
         compPlaying = true;
-        compCamera.position.set(isCompRedesign ? 0.1 : 1.4, isCompRedesign ? 1.35 : 1.0, isCompRedesign ? 9.4 : 7.6);
-        compControls.target.set(isCompRedesign ? 0.0 : 1.25, isCompRedesign ? 0.35 : 0.15, 0);
+        compCamera.position.set(isFirstClass4Act ? 0.0 : (isCompRedesign ? 0.1 : 1.4), isFirstClass4Act ? 1.05 : (isCompRedesign ? 1.35 : 1.0), isFirstClass4Act ? 6.2 : (isCompRedesign ? 9.4 : 7.6));
+        compControls.target.set(isCompRedesign ? 0.0 : 1.25, isFirstClass4Act ? 0.22 : (isCompRedesign ? 0.35 : 0.15), 0);
         compControls.update();
         syncCompButtons('comp-btn-explore');
+    } else if (cmd === 'stageAtoms' || cmd === 'stageMolecule' || cmd === 'stageTablet') {
+        applyCompositionHighlight('all');
+        if (compAction) {
+            compAction.paused = false;
+            compAction.time = cmd === 'stageAtoms' ? 1.40 : (cmd === 'stageMolecule' ? 3.80 : 8.55);
+            compAction.play();
+            if (compMixer) compMixer.update(0);
+            syncCompTimelineUi(compAction.time);
+        }
+        compPlaying = true;
+        if (cmd === 'stageAtoms') {
+            compCamera.position.set(0.0, 1.05, 6.2);
+            compControls.target.set(0.0, 0.22, 0.0);
+        } else if (cmd === 'stageMolecule') {
+            compCamera.position.set(0.0, 1.05, 7.2);
+            compControls.target.set(0.0, 0.14, 0.0);
+        } else {
+            compCamera.position.set(0.15, 0.95, 5.4);
+            compControls.target.set(0.0, 0.08, 0.0);
+        }
+        compControls.update();
+        syncCompButtons('comp-btn-play');
     } else if (cmd === 'active' || cmd === 'excipients' || cmd === 'exploded') {
         if (compAction) {
             compAction.paused = true;
-            const targetTime = isCompRedesign
-                ? (cmd === 'active' ? 8.15 : 5.50)
-                : Math.min(compDuration * 0.50, 5.0);
+            const targetTime = isFirstClass4Act
+                ? 11.55
+                : (isCompRedesign ? (cmd === 'active' ? 8.15 : 5.50) : Math.min(compDuration * 0.50, 5.0));
             compAction.time = Math.min(targetTime, Math.max(0.1, compDuration - 0.1));
             if (compMixer) compMixer.update(0);
+            syncCompTimelineUi(compAction.time);
         }
         compPlaying = false;
         applyCompositionHighlight(cmd === 'exploded' ? 'all' : cmd);
-        compCamera.position.set(isCompRedesign ? 0.1 : 1.5, isCompRedesign ? 1.25 : 0.9, isCompRedesign ? 9.6 : 8.2);
-        compControls.target.set(isCompRedesign ? 0.0 : 1.45, isCompRedesign ? 0.35 : 0.18, 0);
+        compCamera.position.set(isFirstClass4Act ? 1.05 : (isCompRedesign ? 0.1 : 1.5), isFirstClass4Act ? 1.05 : (isCompRedesign ? 1.25 : 0.9), isFirstClass4Act ? 6.8 : (isCompRedesign ? 9.6 : 8.2));
+        compControls.target.set(isFirstClass4Act ? 1.05 : (isCompRedesign ? 0.0 : 1.45), isFirstClass4Act ? 0.18 : (isCompRedesign ? 0.35 : 0.18), 0);
         compControls.update();
         syncCompButtons(cmd === 'active' ? 'comp-btn-active' : (cmd === 'excipients' ? 'comp-btn-excipients' : 'comp-btn-exploded'));
     } else if (cmd === 'reassemble') {
         applyCompositionHighlight('all');
         if (compAction) {
             compAction.paused = false;
-            compAction.time = isCompRedesign ? 9.50 : Math.min(compDuration * 0.65, 6.5);
+            compAction.time = isFirstClass4Act ? 12.60 : (isCompRedesign ? 9.50 : Math.min(compDuration * 0.65, 6.5));
             compAction.play();
             if (compMixer) compMixer.update(0);
         }
@@ -6082,9 +6900,10 @@ window.compExplorerControl = function (cmd) {
         compPlaying = (cmd === 'restart');
         const rBox = document.getElementById('comp-focus-readout');
         if (rBox) rBox.style.display = 'none';
-        compCamera.position.set(isCompRedesign ? 0.1 : 1.4, isCompRedesign ? 1.35 : 1.0, isCompRedesign ? 9.4 : 7.6);
-        compControls.target.set(isCompRedesign ? 0.0 : 1.25, isCompRedesign ? 0.35 : 0.15, 0);
+        compCamera.position.set(isFirstClass4Act ? 0.0 : (isCompRedesign ? 0.1 : 1.4), isFirstClass4Act ? 1.05 : (isCompRedesign ? 1.35 : 1.0), isFirstClass4Act ? 6.2 : (isCompRedesign ? 9.4 : 7.6));
+        compControls.target.set(isCompRedesign ? 0.0 : 1.25, isFirstClass4Act ? 0.22 : (isCompRedesign ? 0.35 : 0.15), 0);
         compControls.update();
+        syncCompTimelineUi(0);
         syncCompButtons();
     }
 };
@@ -6105,19 +6924,20 @@ let molRaycaster = new THREE.Raycaster(), molPointer = new THREE.Vector2();
 
 // Verified predominant stable nuclide / oxidation state notes (no arbitrary particle counts)
 const ISOTOPE_ATOMIC_META = {
-    H:  { isotope: 'Protium (¹H, 99.98%)',            p: 1,  n: 0,  e: 1,  eNote: '1 electron (covalent single-bond electron pair shared in organics)', colorHex: '#F8FAFC' },
-    C:  { isotope: 'Carbon-12 (¹²C, 98.9%)',           p: 6,  n: 6,  e: 6,  eNote: '6 electrons (neutral · tetravalent covalent backbone)', colorHex: '#334155' },
-    N:  { isotope: 'Nitrogen-14 (¹⁴N, 99.6%)',         p: 7,  n: 7,  e: 7,  eNote: '7 electrons (neutral · amine/ring lone-pair donor)', colorHex: '#2563EB' },
-    O:  { isotope: 'Oxygen-16 (¹⁶O, 99.8%)',           p: 8,  n: 8,  e: 8,  eNote: '8 electrons (neutral · electronegative hydroxyl/carbonyl center)', colorHex: '#DC2626' },
-    F:  { isotope: 'Fluorine-19 (¹⁹F, 100%)',          p: 9,  n: 10, e: 9,  eNote: '9 electrons (neutral covalent organofluorine)', colorHex: '#22C55E' },
-    P:  { isotope: 'Phosphorus-31 (³¹P, 100%)',        p: 15, n: 16, e: 15, eNote: '15 electrons (phosphate nucleotide linker P(V))', colorHex: '#F97316' },
-    S:  { isotope: 'Sulfur-32 (³²S, 95.0%)',           p: 16, n: 16, e: 16, eNote: '16 electrons (divalent thioether linker in Montelukast)', colorHex: '#EAB308' },
-    Cl: { isotope: 'Chlorine-35 (³⁵Cl, 75.8% · ³⁷Cl 24.2%)', p: 17, n: 18, e: 17, eNote: '17 electrons covalent aryl-Cl (18 e⁻ as Cl⁻ ion)', colorHex: '#16A34A' },
-    Co: { isotope: 'Cobalt-59 (⁵⁹Co, 100%)',           p: 27, n: 32, e: 24, eNote: '24 electrons in Co³⁺ corrin complex (27 e⁻ in neutral atom)', colorHex: '#F472B6' },
+    H:  { isotope: 'Protium (¹H, 99.98%)',            mass: '1.008 u',  config: '1s¹',                  p: 1,  n: 0,  e: 1,  eNote: '1 electron (covalent single-bond electron pair shared in organics)', colorHex: '#F8FAFC' },
+    C:  { isotope: 'Carbon-12 (¹²C, 98.9%)',           mass: '12.011 u', config: '1s² 2s² 2p²',          p: 6,  n: 6,  e: 6,  eNote: '6 electrons (neutral · tetravalent covalent backbone)', colorHex: '#334155' },
+    N:  { isotope: 'Nitrogen-14 (¹⁴N, 99.6%)',         mass: '14.007 u', config: '1s² 2s² 2p³',          p: 7,  n: 7,  e: 7,  eNote: '7 electrons (neutral · amine/ring lone-pair donor)', colorHex: '#2563EB' },
+    O:  { isotope: 'Oxygen-16 (¹⁶O, 99.8%)',           mass: '15.999 u', config: '1s² 2s² 2p⁴',          p: 8,  n: 8,  e: 8,  eNote: '8 electrons (neutral · electronegative hydroxyl/carbonyl center)', colorHex: '#DC2626' },
+    F:  { isotope: 'Fluorine-19 (¹⁹F, 100%)',          mass: '18.998 u', config: '1s² 2s² 2p⁵',          p: 9,  n: 10, e: 9,  eNote: '9 electrons (neutral covalent organofluorine)', colorHex: '#22C55E' },
+    P:  { isotope: 'Phosphorus-31 (³¹P, 100%)',        mass: '30.974 u', config: '[Ne] 3s² 3p³',         p: 15, n: 16, e: 15, eNote: '15 electrons (phosphate nucleotide linker P(V))', colorHex: '#F97316' },
+    S:  { isotope: 'Sulfur-32 (³²S, 95.0%)',           mass: '32.06 u',  config: '[Ne] 3s² 3p⁴',         p: 16, n: 16, e: 16, eNote: '16 electrons (divalent thioether linker in Montelukast)', colorHex: '#EAB308' },
+    Cl: { isotope: 'Chlorine-35 (³⁵Cl, 75.8% · ³⁷Cl 24.2%)', mass: '35.45 u', config: '[Ne] 3s² 3p⁵', p: 17, n: 18, e: 17, eNote: '17 electrons covalent aryl-Cl (18 e⁻ as Cl⁻ ion)', colorHex: '#16A34A' },
+    Co: { isotope: 'Cobalt-59 (⁵⁹Co, 100%)',           mass: '58.933 u', config: '[Ar] 3d⁶ (Co³⁺ ion)',  p: 27, n: 32, e: 24, eNote: '24 electrons in Co³⁺ corrin complex (27 e⁻ in neutral atom)', colorHex: '#F472B6' },
 };
 
 let molQuantumGroup = null, molQuantumNucleusGrp = null, molQuantumCloudGrp = null;
 let molAtomDiveActive = false, molAtomicRotate = true, molShowNucleus = true, molShowCloud = true;
+let molCloudLayerMode = 'all';
 let molCameraTargetGoal = null, molCameraPosGoal = null, molQuantumActiveMeta = null;
 
 function createConceptualQuantumCloudGroup(elemSym, atomicZ, cpkHexStr) {
@@ -6160,43 +6980,53 @@ function createConceptualQuantumCloudGroup(elemSym, atomicZ, cpkHexStr) {
         nucleusGrp.add(sp);
     }
 
-    // 3,200-point dynamic conceptual s + p/d orbital electron probability density cloud (NEVER planetary Bohr rings)
-    const count = 3200;
-    const pos = new Float32Array(count * 3);
-    const col = new Float32Array(count * 3);
+    // 3,200-point dynamic conceptual s (core) + p/d (valence) orbital electron probability density cloud (NEVER planetary Bohr rings)
+    const countCore = 1200;
+    const countVal = 2000;
+    const cPos = new Float32Array(countCore * 3), cCol = new Float32Array(countCore * 3);
+    const vPos = new Float32Array(countVal * 3),  vCol = new Float32Array(countVal * 3);
     const cCore = new THREE.Color(0x22d3ee);
     const cElem = new THREE.Color(elemHex);
-    for (let i = 0; i < count; i++) {
-        let px, py, pz, mix;
-        if (i < 1200) {
-            const u = Math.random() * 2 - 1, phi = Math.random() * Math.PI * 2;
-            const rad = 0.14 + Math.pow(Math.random(), 0.72) * 0.46;
-            const sq = Math.sqrt(Math.max(0, 1 - u * u));
-            px = rad * sq * Math.cos(phi); py = rad * u; pz = rad * sq * Math.sin(phi);
-            mix = 0.22;
-        } else {
-            const lobe = i % 3, sgn = (i % 2 === 0) ? 1 : -1;
-            const rL = 0.26 + Math.pow(Math.random(), 0.62) * 0.72;
-            const g1 = (Math.random() + Math.random() - 1) * 0.24;
-            const g2 = (Math.random() + Math.random() - 1) * 0.24;
-            if (lobe === 0) { px = sgn * rL; py = g1; pz = g2; }
-            else if (lobe === 1) { px = g1; py = sgn * rL; pz = g2; }
-            else { px = g1; py = g2; pz = sgn * rL; }
-            mix = 0.78;
-        }
-        pos[i * 3] = px; pos[i * 3 + 1] = py; pos[i * 3 + 2] = pz;
-        const cc = cCore.clone().lerp(cElem, mix);
-        col[i * 3] = cc.r; col[i * 3 + 1] = cc.g; col[i * 3 + 2] = cc.b;
+
+    for (let i = 0; i < countCore; i++) {
+        const u = Math.random() * 2 - 1, phi = Math.random() * Math.PI * 2;
+        const rad = 0.14 + Math.pow(Math.random(), 0.72) * 0.42;
+        const sq = Math.sqrt(Math.max(0, 1 - u * u));
+        cPos[i * 3] = rad * sq * Math.cos(phi);
+        cPos[i * 3 + 1] = rad * u;
+        cPos[i * 3 + 2] = rad * sq * Math.sin(phi);
+        const cc = cCore.clone().lerp(cElem, 0.22);
+        cCol[i * 3] = cc.r; cCol[i * 3 + 1] = cc.g; cCol[i * 3 + 2] = cc.b;
     }
-    const cloudGeo = new THREE.BufferGeometry();
-    cloudGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    cloudGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const cloudMat = new THREE.PointsMaterial({
-        size: 0.030, vertexColors: true, transparent: true, opacity: 0.84,
-        depthWrite: false, blending: THREE.AdditiveBlending,
-    });
-    const pts = new THREE.Points(cloudGeo, cloudMat);
-    cloudGrp.add(pts);
+    for (let i = 0; i < countVal; i++) {
+        const lobe = i % 3, sgn = (i % 2 === 0) ? 1 : -1;
+        const rL = 0.28 + Math.pow(Math.random(), 0.62) * 0.72;
+        const g1 = (Math.random() + Math.random() - 1) * 0.24;
+        const g2 = (Math.random() + Math.random() - 1) * 0.24;
+        let px, py, pz;
+        if (lobe === 0) { px = sgn * rL; py = g1; pz = g2; }
+        else if (lobe === 1) { px = g1; py = sgn * rL; pz = g2; }
+        else { px = g1; py = g2; pz = sgn * rL; }
+        vPos[i * 3] = px; vPos[i * 3 + 1] = py; vPos[i * 3 + 2] = pz;
+        const cc = cCore.clone().lerp(cElem, 0.80);
+        vCol[i * 3] = cc.r; vCol[i * 3 + 1] = cc.g; vCol[i * 3 + 2] = cc.b;
+    }
+
+    const mkPts = (posArr, colArr, sizePx) => {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
+        return new THREE.Points(geo, new THREE.PointsMaterial({
+            size: sizePx, vertexColors: true, transparent: true, opacity: 0.84,
+            depthWrite: false, blending: THREE.AdditiveBlending,
+        }));
+    };
+    const corePts = mkPts(cPos, cCol, 0.028);
+    const valencePts = mkPts(vPos, vCol, 0.032);
+    cloudGrp.add(corePts);
+    cloudGrp.add(valencePts);
+    cloudGrp.userData.corePts = corePts;
+    cloudGrp.userData.valencePts = valencePts;
 
     // Subtle translucent volumetric orbital envelope
     const envGeo = new THREE.SphereGeometry(0.68, 22, 16);
@@ -6284,7 +7114,8 @@ function ensureMolRenderer() {
 
     const ro = new ResizeObserver(() => {
         if (!molRenderer || !molCamera) return;
-        const nw = host.clientWidth || 600, nh = host.clientHeight || 430;
+        const nw = host.clientWidth, nh = host.clientHeight;
+        if (!nw || !nh) return;
         molCamera.aspect = nw / nh;
         molCamera.updateProjectionMatrix();
         molRenderer.setSize(nw, nh);
@@ -6480,11 +7311,13 @@ let molDimOthersByMol = false;
 let molColorByMolecule = false;
 let molShowAtomLabels = false;
 let molLabelsRafId = 0;
+let molRepMode = 'ball_stick'; // 'ball_stick' | 'space_filling' | 'wireframe'
 
 function clearMolSceneAll() {
     if (!molGroup) return;
     if (molQuantumGroup && molQuantumGroup.parent) {
         molQuantumGroup.parent.remove(molQuantumGroup);
+        window.disposeObject3D && window.disposeObject3D(molQuantumGroup);
         molQuantumGroup = null;
     }
     molQuantumNucleusGrp = null;
@@ -6507,6 +7340,8 @@ function clearMolSceneAll() {
     molDimOthersByMol = false;
     molAtomDiveActive = false;
     molActiveElement = 'ALL';
+    molRepMode = 'ball_stick';
+    molCloudLayerMode = 'all';
     if (molSelectionRing) molSelectionRing.visible = false;
     if (typeof syncAtomicCloudUI === 'function') syncAtomicCloudUI(null);
     const lblLayer = document.getElementById('mol-labels-layer');
@@ -6557,6 +7392,8 @@ function buildOneMoleculeIntoScene(mol, xOffset, targetSpan) {
         m.userData.cpkColor = cpkCol;
         m.userData.molColor = molColHex;
         m.userData.globalAtomIdx = molAtomMeshes.length;
+        const sym = m.userData.atomMeta.symbol;
+        m.userData.vdwFactor = sym === 'H' ? 2.25 : 2.55;
         subGrp.add(m);
         molAtomMeshes.push(m);
         entryAtoms.push(m);
@@ -6674,6 +7511,9 @@ function updateLegendSyncUI() {
         btnCol.classList.toggle('active', molColorByMolecule);
         btnCol.textContent = molColorByMolecule ? '🎨 Colour by: Molecule Legend' : '🎨 Colour by: Element (CPK)';
     }
+    document.getElementById('mol-rep-ball')?.classList.toggle('active', molRepMode === 'ball_stick');
+    document.getElementById('mol-rep-space')?.classList.toggle('active', molRepMode === 'space_filling');
+    document.getElementById('mol-rep-wire')?.classList.toggle('active', molRepMode === 'wireframe');
 
     const molBadges = document.getElementById('mol-canvas-mol-badges');
     if (molBadges) {
@@ -6714,6 +7554,9 @@ function applyMolVisualStyles() {
 
         ent.atoms.forEach(m => {
             m.visible = molShowAtoms && ent.group.visible;
+            const repAtomScale = molRepMode === 'space_filling' ? (m.userData.vdwFactor || 2.45) : (molRepMode === 'wireframe' ? 0.38 : 1.0);
+            if (!molAnimPlaying) m.scale.setScalar(repAtomScale);
+            m.material.wireframe = (molRepMode === 'wireframe');
             const sym = m.userData.atomMeta.symbol;
             const elemMatch = (molActiveElement === 'ALL' || sym === molActiveElement);
             const targetCol = molColorByMolecule ? m.userData.molColor : m.userData.cpkColor;
@@ -6739,7 +7582,9 @@ function applyMolVisualStyles() {
         });
 
         ent.bonds.forEach(b => {
-            b.visible = molShowBonds && ent.group.visible;
+            b.visible = molShowBonds && ent.group.visible && molRepMode !== 'space_filling';
+            b.material.wireframe = (molRepMode === 'wireframe');
+            if (!molAnimPlaying) b.scale.set(molRepMode === 'wireframe' ? 0.55 : 1.0, 1.0, molRepMode === 'wireframe' ? 0.55 : 1.0);
             const baseBondCol = molColorByMolecule ? b.userData.molColor : 0x94a3b8;
             b.material.color.setHex(baseBondCol);
             const dimBond = isMolDimmed || molActiveElement !== 'ALL';
@@ -6906,6 +7751,7 @@ window.loadAllMoleculesInExplorer = function (payload) {
     if (hudT) hudT.textContent = `⚛️ ${payload.medicine} · ${n} Verified Molecule${n > 1 ? 's' : ''}`;
     const insp = document.getElementById('mol-atom-inspector');
     if (insp) insp.innerHTML = 'Click any atomic sphere or Element Chip in the Atom Colour Legend to inspect its Element Name, Symbol, Atomic Number (Z), and bonds.';
+    if (window.onMolBondsReady) window.onMolBondsReady(molBondMeshes);
 };
 
 window.loadMoleculeInExplorer = function (mol) {
@@ -6934,6 +7780,56 @@ window.loadMoleculeInExplorer = function (mol) {
     if (hudT) hudT.textContent = `⚛️ ${mol.name} (${mol.formula})`;
     const insp = document.getElementById('mol-atom-inspector');
     if (insp) insp.innerHTML = 'Click any atomic sphere or Element Chip in the Atom Colour Legend to inspect its Element Name, Symbol, Atomic Number (Z), and bonds.';
+    if (window.onMolBondsReady) window.onMolBondsReady(molBondMeshes);
+};
+
+window._molApi = {
+    getBonds() {
+        return molBondMeshes.map((bm, i) => ({
+            globalIdx: i,
+            molId: bm.userData.molId,
+            molName: bm.userData.bondMeta?.molName || 'Molecule',
+            idx: bm.userData.bondMeta?.idx ?? i,
+            order: bm.userData.bondMeta?.order ?? 1,
+            atomALabel: bm.userData.bondMeta?.atomALabel || '',
+            atomBLabel: bm.userData.bondMeta?.atomBLabel || '',
+            lengthAngstrom: bm.userData.bondMeta?.lengthAngstrom || '?',
+        }));
+    },
+    focusBond(globalIdx) {
+        const bm = molBondMeshes[globalIdx];
+        if (bm) selectBondInExplorer(bm);
+    },
+    filterBondsByOrder(order) {
+        startMolLoopIfNeeded();
+        molBondMeshes.forEach(bm => {
+            const ord = bm.userData.bondMeta?.order ?? 1;
+            const show = (order === 'ALL') || (order === '2' ? ord >= 2 : ord === 1);
+            bm.visible = molShowBonds && show;
+            bm.material.transparent = !show;
+            bm.material.opacity = show ? 1.0 : 0.12;
+            bm.material.emissive.setHex(show && order !== 'ALL' ? 0x38bdf8 : 0x000000);
+            bm.material.emissiveIntensity = show && order !== 'ALL' ? 0.55 : 0.0;
+        });
+    },
+    highlightPharmacophore() {
+        startMolLoopIfNeeded();
+        const polar = new Set(['N', 'O', 'S', 'Cl', 'Co', 'P', 'F']);
+        molAtomMeshes.forEach(m => {
+            const sym = m.userData.atomMeta?.symbol;
+            const isPolar = polar.has(sym);
+            m.material.transparent = !isPolar;
+            m.material.opacity = isPolar ? 1.0 : 0.16;
+            m.material.emissive.setHex(isPolar ? 0xf59e0b : 0x000000);
+            m.material.emissiveIntensity = isPolar ? 0.65 : 0.0;
+        });
+        molBondMeshes.forEach(b => { b.material.transparent = true; b.material.opacity = 0.25; });
+        const insp = document.getElementById('mol-atom-inspector');
+        if (insp) {
+            insp.innerHTML = `<strong style="color:#fbbf24;">🧬 Polar Pharmacophore Functional Atoms Highlighted (N, O, S, Cl, Co, P)</strong>` +
+                `<div style="margin-top:4px;font-size:0.75rem;color:#cbd5e1;">Highlights hydrogen-bonding, acidic, anionic, and coordination centers that mediate verified biological receptor interactions; hydrophobic carbon scaffolds are dimmed. Educational highlight only (not computed docking).</div>`;
+        }
+    },
 };
 
 window.molSelectMoleculeById = function (molId, highlightOthers = true) {
@@ -7013,6 +7909,16 @@ window.molToggleColorMode = function () {
     applyMolVisualStyles();
 };
 
+window.setMolRepresentationMode = function (mode) {
+    molRepMode = ['ball_stick', 'space_filling', 'wireframe'].includes(mode) ? mode : 'ball_stick';
+    applyMolVisualStyles();
+    const st = document.getElementById('mol-hud-state');
+    if (st) {
+        const names = { ball_stick: 'Ball & Stick', space_filling: 'Space-Filling (VdW)', wireframe: 'Skeletal Wireframe' };
+        st.textContent = `🧬 Mode: ${names[molRepMode]}`;
+    }
+};
+
 window.molHighlightElement = function (sym) {
     applyMolElementHighlight(sym);
 };
@@ -7022,7 +7928,8 @@ function syncAtomicCloudUI(am) {
     if (bar) bar.style.display = molAtomDiveActive ? 'block' : 'none';
     if (!molAtomDiveActive || !am) return;
     const iso = ISOTOPE_ATOMIC_META[am.symbol] || {
-        isotope: `${am.symbol} (Z=${am.atomicNumber})`, p: am.atomicNumber, n: am.atomicNumber, e: am.atomicNumber,
+        isotope: `${am.symbol} (Z=${am.atomicNumber})`, mass: '—', config: 'Verified ground state',
+        p: am.atomicNumber, n: am.atomicNumber, e: am.atomicNumber,
         eNote: `${am.atomicNumber} electrons`, colorHex: '#38BDF8',
     };
     const info = document.getElementById('atomic-info-banner');
@@ -7030,7 +7937,7 @@ function syncAtomicCloudUI(am) {
     if (info) {
         info.innerHTML = `
             <span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:${colHex};border:1px solid #fff;vertical-align:middle;margin-right:5px;"></span>
-            <strong>${am.name} (${am.symbol})</strong> · Atomic No. <strong>Z=${am.atomicNumber}</strong> · Ref Nuclide: <strong>${iso.isotope}</strong><br>
+            <strong>${am.name} (${am.symbol})</strong> · <strong>Z=${am.atomicNumber}</strong> · Atomic Mass: <strong>${iso.mass || '—'}</strong> · Config: <code>${iso.config || '—'}</code> · Nuclide: <strong>${iso.isotope}</strong><br>
             <span style="color:#fecaca;">🔴 Protons: ${iso.p}</span> &nbsp;|&nbsp; <span style="color:#cbd5e1;">⚪ Neutrons: ${iso.n}</span> &nbsp;|&nbsp; <span style="color:#7dd3fc;">🫧 ${iso.eNote}</span>
         `;
     }
@@ -7049,7 +7956,20 @@ function syncAtomicCloudUI(am) {
     if (bn) { bn.classList.toggle('active', molShowNucleus);  bn.textContent = `🔴 Nucleus (p⁺/n⁰): ${molShowNucleus ? 'ON' : 'OFF'}`; }
     if (bc) { bc.classList.toggle('active', molShowCloud);    bc.textContent = `🫧 Electron Cloud: ${molShowCloud ? 'ON' : 'OFF'}`; }
     if (bl) { bl.classList.toggle('active', molShowAtomLabels); }
+    document.getElementById('ac-layer-all')?.classList.toggle('active', molCloudLayerMode === 'all');
+    document.getElementById('ac-layer-core')?.classList.toggle('active', molCloudLayerMode === 'core');
+    document.getElementById('ac-layer-valence')?.classList.toggle('active', molCloudLayerMode === 'valence');
 }
+
+window.molSetCloudLayer = function (mode) {
+    molCloudLayerMode = ['all', 'core', 'valence'].includes(mode) ? mode : 'all';
+    if (molQuantumCloudGrp && molQuantumCloudGrp.userData) {
+        const { corePts, valencePts } = molQuantumCloudGrp.userData;
+        if (corePts) corePts.visible = (molCloudLayerMode === 'all' || molCloudLayerMode === 'core');
+        if (valencePts) valencePts.visible = (molCloudLayerMode === 'all' || molCloudLayerMode === 'valence');
+    }
+    syncAtomicCloudUI(molQuantumActiveMeta);
+};
 
 window.molSelectAtomicElement = function (sym) {
     const matchIdx = molAtomMeshes.findIndex(m => m.visible && m.userData.atomMeta.symbol === sym);
@@ -7084,7 +8004,11 @@ window.molResetAtomicCloud = function () {
 window.molExplorerControl = function (cmd) {
     startMolLoopIfNeeded();
     if (cmd === 'structure') {
-        if (molQuantumGroup && molQuantumGroup.parent) { molQuantumGroup.parent.remove(molQuantumGroup); molQuantumGroup = null; }
+        if (molQuantumGroup && molQuantumGroup.parent) {
+            molQuantumGroup.parent.remove(molQuantumGroup);
+            window.disposeObject3D && window.disposeObject3D(molQuantumGroup);
+            molQuantumGroup = null;
+        }
         molAtomDiveActive = false;
         molQuantumNucleusGrp = null; molQuantumCloudGrp = null; molQuantumActiveMeta = null;
         molShowAtoms = true; molShowBonds = true;
@@ -7133,7 +8057,11 @@ window.molExplorerControl = function (cmd) {
         const targetMesh = molAtomMeshes[idx];
         if (!targetMesh) return;
         selectAtomInExplorer(targetMesh);
-        if (molQuantumGroup && molQuantumGroup.parent) { molQuantumGroup.parent.remove(molQuantumGroup); molQuantumGroup = null; }
+        if (molQuantumGroup && molQuantumGroup.parent) {
+            molQuantumGroup.parent.remove(molQuantumGroup);
+            window.disposeObject3D && window.disposeObject3D(molQuantumGroup);
+            molQuantumGroup = null;
+        }
         const am = targetMesh.userData.atomMeta;
         molQuantumActiveMeta = am;
         molQuantumGroup = createConceptualQuantumCloudGroup(am.symbol, am.atomicNumber, am.cpkHex);
@@ -7152,6 +8080,7 @@ window.molExplorerControl = function (cmd) {
         molCameraTargetGoal = worldPos.clone();
         molCameraPosGoal = worldPos.clone().add(new THREE.Vector3(0.22, 0.18, 1.38));
         molAtomDiveActive = true;
+        molCloudLayerMode = 'all';
         syncAtomicCloudUI(am);
         updateMolLabelsOverlay();
         const st = document.getElementById('mol-hud-state');
@@ -7162,7 +8091,11 @@ window.molExplorerControl = function (cmd) {
             insp.innerHTML += `<div style="margin-top:6px;padding:6px 8px;border-radius:6px;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.35);color:#7dd3fc;font-size:0.72rem;">⚛️ <strong>Conceptual Atomic Cloud (${iso.isotope}):</strong> ${iso.p}p⁺, ${iso.n}n⁰, ${iso.eNote}. Depicts conceptual orbital probability density (ψ²), NOT circular planetary orbits or literal microscopy.</div>`;
         }
     } else if (cmd === 'exitAtomDive' || cmd === 'reset') {
-        if (molQuantumGroup && molQuantumGroup.parent) { molQuantumGroup.parent.remove(molQuantumGroup); molQuantumGroup = null; }
+        if (molQuantumGroup && molQuantumGroup.parent) {
+            molQuantumGroup.parent.remove(molQuantumGroup);
+            window.disposeObject3D && window.disposeObject3D(molQuantumGroup);
+            molQuantumGroup = null;
+        }
         molQuantumNucleusGrp = null; molQuantumCloudGrp = null; molQuantumActiveMeta = null;
         molAtomDiveActive = false;
         syncAtomicCloudUI(null);
@@ -7224,18 +8157,52 @@ function resetScanVisuals() {
     if (tick) tick.style.display = 'none';
 }
 
+let _lastPreviewSig = '';
+let _lastPreviewAt = 0;
+
 function showPreview(file) {
+    if (!file) return;
+    const sig = `${file.name}:${file.size}:${file.lastModified}`;
+    const now = Date.now();
+    if (sig === _lastPreviewSig && (now - _lastPreviewAt) < 400) return;
+    _lastPreviewSig = sig;
+    _lastPreviewAt = now;
+
     resetScanVisuals();
+    const diagCard = document.getElementById('ai-diagnostics-card');
+    if (diagCard) diagCard.classList.remove('visible');
     const reader = new FileReader();
     reader.onload = e => {
         document.getElementById('preview-img').src = e.target.result;
         document.getElementById('preview-name').textContent = file.name;
         document.getElementById('preview-container').style.display = 'block';
+        if (window.runPreClassificationQualityCheck) {
+            window.runPreClassificationQualityCheck(file, e.target.result, file.name);
+        }
+        if (window.runCvWorkbenchAnalysis) {
+            window.runCvWorkbenchAnalysis(file);
+        }
+        if (window.runQualityIntelligence) {
+            window.runQualityIntelligence(file);
+        }
     };
     reader.readAsDataURL(file);
 }
+window.showPreview = showPreview;
 
-/* ---- Prediction ---- */
+/* ---- Prediction (With Strict Pre-Scan Tablet-Only Gate) ---- */
+function hideMedicineOutputsOnReject() {
+    const actBtns = document.getElementById('result-action-btns');
+    if (actBtns) actBtns.style.display = 'none';
+    const infoCard = document.getElementById('med-info-card');
+    if (infoCard) infoCard.style.display = 'none';
+    const sg = document.getElementById('safety-guide-section');
+    if (sg) sg.classList.add('hidden');
+    const remEl = document.getElementById('rem-medicine');
+    if (remEl) remEl.value = '';
+    window._currentMedicineName = null;
+}
+
 async function predictMedicine() {
     if (isIdentifying) return;
     const input = document.getElementById('imageInput');
@@ -7244,7 +8211,7 @@ async function predictMedicine() {
     isIdentifying = true;
     const btn = document.getElementById('identify-btn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner"></span>Identifying…';
+    btn.innerHTML = '<span class="spinner"></span>Checking Tablet…';
 
     const frame = document.getElementById('preview-frame');
     const statusBox = document.getElementById('scan-status-box');
@@ -7253,27 +8220,78 @@ async function predictMedicine() {
     const rw = document.getElementById('result-wrapper');
     const rb = document.getElementById('result-badge');
     const rs = document.getElementById('result-status');
+    const file = input.files[0];
+    const fileSig = `${file.name}:${file.size}:${file.lastModified}`;
+    const previewSrc = document.getElementById('preview-img')?.src || null;
 
     resetScanVisuals();
-    if (frame) frame.classList.add('scanning');
-    let msgIdx = 0;
-    if (statusText) statusText.textContent = SCAN_STATUS_MESSAGES[0];
-    if (statusBox) statusBox.classList.add('active');
-    scanStepTimer = setInterval(() => {
-        msgIdx = (msgIdx + 1) % SCAN_STATUS_MESSAGES.length;
-        if (statusText) statusText.textContent = SCAN_STATUS_MESSAGES[msgIdx];
-    }, 850);
-
-    rw.classList.remove('hidden');
-    rb.textContent = 'Scanning…';
-    rb.style.background = '#94a3b8';
-    rb.style.color = '#ffffff';
-    rs.textContent = 'Processing uploaded image with SVM classifier…';
-
-    const fd = new FormData();
-    fd.append('image', input.files[0]);
 
     try {
+        // 1. Pre-scan Tablet-Only Gate BEFORE scanning animation starts
+        let gateObj = null;
+        if (typeof window.getTabletGateState === 'function') {
+            const gs = window.getTabletGateState();
+            if (gs.sig === fileSig) {
+                if (!gs.gate && gs.promise) {
+                    try { await gs.promise; } catch (_) {}
+                }
+                const gs2 = window.getTabletGateState();
+                if (gs2.sig === fileSig && gs2.gate) gateObj = gs2.gate;
+            }
+        }
+        if (!gateObj) {
+            const qFd = new FormData();
+            qFd.append('image', file);
+            const qRes = await fetch(galResolveUrl('/api/quality-check'), { method: 'POST', body: qFd });
+            if (qRes.ok) {
+                const qJson = await qRes.json();
+                gateObj = qJson.tabletGate || null;
+            }
+        }
+        if (gateObj && gateObj.isTabletImage === false) {
+            rw.classList.remove('hidden');
+            if (frame) frame.classList.add('scan-error');
+            rb.textContent = '🚫 Unknown / Not a Tablet — Scan Blocked';
+            rb.style.background = '#dc2626';
+            rb.style.color = '#ffffff';
+            rs.textContent = '⛔ Only tablet or medicine blister strip images can be scanned. No medicine name predicted.';
+            hideMedicineOutputsOnReject();
+            if (window.handleEnhancedPredictionResult) {
+                window.handleEnhancedPredictionResult({
+                    predicted_medicine: 'Unknown Medicine',
+                    closest_medicine: null,
+                    rejected: true,
+                    top_predictions: [],
+                    rejection: {
+                        isUnknown: true,
+                        reasons: gateObj.reasons || [gateObj.message || 'Not a tablet image'],
+                        modelScopeWarning: 'Only clear tablet or blister strip images of the 5 supported medicines are scanned.',
+                    },
+                }, previewSrc, file.name);
+            }
+            return;
+        }
+
+        // 2. Start Tablet Scanning Animation only after pre-scan check passed
+        btn.innerHTML = '<span class="spinner"></span>Identifying…';
+        if (frame) frame.classList.add('scanning');
+        let msgIdx = 0;
+        if (statusText) statusText.textContent = SCAN_STATUS_MESSAGES[0];
+        if (statusBox) statusBox.classList.add('active');
+        scanStepTimer = setInterval(() => {
+            msgIdx = (msgIdx + 1) % SCAN_STATUS_MESSAGES.length;
+            if (statusText) statusText.textContent = SCAN_STATUS_MESSAGES[msgIdx];
+        }, 850);
+
+        rw.classList.remove('hidden');
+        rb.textContent = 'Scanning…';
+        rb.style.background = '#94a3b8';
+        rb.style.color = '#ffffff';
+        rs.textContent = 'Processing uploaded tablet image with SVM classifier…';
+
+        const fd = new FormData();
+        fd.append('image', file);
+
         const res  = await fetch(galResolveUrl('/predict'), { method: 'POST', body: fd });
         if (!res.ok) throw new Error('Server error ' + res.status);
         const data = await res.json();
@@ -7281,32 +8299,50 @@ async function predictMedicine() {
             throw new Error(data && data.error ? data.error : 'Invalid prediction response from server');
         }
         const med = data.predicted_medicine;
+        const fileName = file.name || 'medicine_photo.jpg';
 
         resetScanVisuals();
-        if (frame) frame.classList.add('scan-done');
-        if (tick) tick.style.display = 'inline-flex';
-        rb.textContent = med;
-
-        const md = window.MEDICINE_DATA && window.MEDICINE_DATA[med];
-        if (md) {
-            const hex = '#' + md.tabletColor.toString(16).padStart(6, '0');
-            rb.style.background = hex;
-            const r = (md.tabletColor >> 16) & 255;
-            const g = (md.tabletColor >> 8) & 255;
-            const b = md.tabletColor & 255;
-            const lum = (0.299 * r + 0.587 * g + 0.114 * b);
-            rb.style.color = lum > 160 ? '#1a2b4a' : '#ffffff';
-        } else {
-            rb.style.background = '#3b82f6';
+        if (data.rejected) {
+            if (frame) frame.classList.add('scan-error');
+            rb.textContent = '🚫 Unknown / Not a Tablet — Rejected';
+            rb.style.background = '#dc2626';
             rb.style.color = '#ffffff';
-        }
-        rs.textContent = '✅ Identified successfully by SVM classifier';
+            rs.textContent = '⛔ Only tablet or medicine blister strip images can be scanned — no medicine predicted.';
+            hideMedicineOutputsOnReject();
+        } else {
+            if (frame) frame.classList.add('scan-done');
+            if (tick) tick.style.display = 'inline-flex';
+            const actBtns = document.getElementById('result-action-btns');
+            if (actBtns) actBtns.style.display = 'flex';
+            rb.textContent = med;
 
-        if (window.updateTabletColor) window.updateTabletColor(med);
-        updateInfoCard(med);
-        if (window.renderSafetyGuide) window.renderSafetyGuide(med);
-        document.getElementById('rem-medicine').value = med;
-        if (window.speakMedicineIdentification) window.speakMedicineIdentification(med);
+            const md = window.MEDICINE_DATA && window.MEDICINE_DATA[med];
+            if (md) {
+                const hex = '#' + md.tabletColor.toString(16).padStart(6, '0');
+                rb.style.background = hex;
+                const r = (md.tabletColor >> 16) & 255;
+                const g = (md.tabletColor >> 8) & 255;
+                const b = md.tabletColor & 255;
+                const lum = (0.299 * r + 0.587 * g + 0.114 * b);
+                rb.style.color = lum > 160 ? '#1a2b4a' : '#ffffff';
+            } else {
+                rb.style.background = '#3b82f6';
+                rb.style.color = '#ffffff';
+            }
+            rs.textContent = data.low_confidence
+                ? '⚠️ Low-margin SVM match — inspect Top-3 candidates and strip label carefully'
+                : '✅ Identified by SVM classifier (see Top-3 Margins & Explainability below)';
+
+            if (window.updateTabletColor) window.updateTabletColor(med);
+            updateInfoCard(med);
+            if (window.renderSafetyGuide) window.renderSafetyGuide(med);
+            document.getElementById('rem-medicine').value = med;
+            if (window.speakMedicineIdentification) window.speakMedicineIdentification(med);
+        }
+
+        if (window.handleEnhancedPredictionResult) {
+            window.handleEnhancedPredictionResult(data, previewSrc, fileName);
+        }
 
     } catch (err) {
         resetScanVisuals();
@@ -7445,6 +8481,18 @@ function switchPageSection(section) {
     if (navId)  navId.classList.toggle('active', !isGallery);
     if (navGal) navGal.classList.toggle('active', isGallery);
 
+    if (!isGallery) {
+        if (voiceState.tourActive) {
+            voiceState.tourActive = false;
+            if (voiceState.tourTimer) { clearTimeout(voiceState.tourTimer); voiceState.tourTimer = 0; }
+            const btn = document.getElementById('btn-story-tour');
+            if (btn) btn.textContent = '▶ Play Continuous 9-Stage Story';
+        }
+        if (currentFormulaTimer) { clearInterval(currentFormulaTimer); currentFormulaTimer = 0; }
+        if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+        }
+    }
     if (window.setGalleryActive) window.setGalleryActive(isGallery);
     if (isGallery && window.syncMolLoop) window.syncMolLoop();
     if (!isGallery && window.syncCompLoop) window.syncCompLoop();
@@ -7819,6 +8867,9 @@ function renderSafetyGuide(medName) {
     if (window.loadCompositionExplorer) {
         window.loadCompositionExplorer(galResolveUrl(glbPath), medName);
     }
+    if (typeof refreshCompElementLegend === 'function') {
+        refreshCompElementLegend(medName);
+    }
 }
 window.renderSafetyGuide = renderSafetyGuide;
 
@@ -7833,11 +8884,12 @@ async function loadGalleryManifest() {
     if (grid) grid.innerHTML = '<div class="card" style="grid-column:1/-1;text-align:center;">Loading 3D animation gallery…</div>';
 
     try {
-        const res = await fetch(galResolveUrl('/api/gallery-manifest'));
-        if (!res.ok) throw new Error('Manifest HTTP ' + res.status);
-        const payload = await res.json();
+        const payload = window.cachedJsonFetch
+            ? await window.cachedJsonFetch('/api/gallery-manifest')
+            : await (await fetch(galResolveUrl('/api/gallery-manifest'))).json();
         galleryState.manifest = (payload.medicines || []).filter(m => (m.animations || []).length > 0);
         galleryState.loaded = true;
+        window._galleryManifestReady = true;
 
         if (!galleryState.manifest.length) {
             if (grid) grid.innerHTML = '<div class="card" style="grid-column:1/-1;">No exported animations found yet. Run Blender generator first.</div>';
@@ -7848,6 +8900,11 @@ async function loadGalleryManifest() {
             ? window._currentMedicineName
             : galleryState.manifest[0].name;
         selectGalleryMedicine(preferredMed, false);
+        if (window._pendingStageAnim && window._pendingStageAnim.med === preferredMed) {
+            const pend = window._pendingStageAnim.ids;
+            window._pendingStageAnim = null;
+            switchGalleryAnimSilently(preferredMed, pend);
+        }
     } catch (err) {
         console.error('Gallery manifest load failed:', err);
         if (grid) {
@@ -7894,6 +8951,18 @@ function selectGalleryMedicine(medName, scrollToStage = true) {
     const med = galleryState.manifest.find(m => m.name === medName);
     if (!med) return;
 
+    if (galleryState.selectedMed && galleryState.selectedMed !== med.name) {
+        if (voiceState.tourActive) {
+            voiceState.tourActive = false;
+            if (voiceState.tourTimer) { clearTimeout(voiceState.tourTimer); voiceState.tourTimer = 0; }
+            const btn = document.getElementById('btn-story-tour');
+            if (btn) btn.textContent = '▶ Play Continuous 9-Stage Story';
+        }
+        if (currentFormulaTimer) { clearInterval(currentFormulaTimer); currentFormulaTimer = 0; }
+        if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+            window.speechSynthesis.cancel();
+        }
+    }
     galleryState.selectedMed = med.name;
     document.querySelectorAll('.med-gal-card').forEach(el => {
         el.classList.toggle('selected', el.getAttribute('data-med') === med.name);
@@ -7990,6 +9059,16 @@ function selectGalleryAnimation(medName, animId) {
     }
 }
 window.selectGalleryAnimation = selectGalleryAnimation;
+window.playGalleryAnimation = selectGalleryAnimation;
+window.ensureGalleryLoadedForCurrent = function () {
+    if (!galleryState.loaded) {
+        loadGalleryManifest();
+    } else if (window._currentMedicineName && galleryState.selectedMed !== window._currentMedicineName) {
+        if (galleryState.manifest.some(m => m.name === window._currentMedicineName)) {
+            selectGalleryMedicine(window._currentMedicineName, false);
+        }
+    }
+};
 
 let currentMolPayload = null;
 const molPayloadCache = {};
@@ -8161,11 +9240,33 @@ if ('speechSynthesis' in window) {
     window.speechSynthesis.onvoiceschanged = populateVoiceSelector;
 }
 
+let voiceKeepAliveTimer = 0;
+function clearVoiceKeepAlive() {
+    if (voiceKeepAliveTimer) { clearInterval(voiceKeepAliveTimer); voiceKeepAliveTimer = 0; }
+}
+
+window.voiceToggleDockCollapse = function () {
+    const dock = document.getElementById('voice-narration-dock');
+    const btn = document.getElementById('vbtn-collapse');
+    if (!dock) return;
+    const isColl = dock.classList.toggle('collapsed');
+    if (btn) btn.textContent = isColl ? '▴' : '▾';
+};
+if (window.innerWidth <= 640) {
+    const _vdock = document.getElementById('voice-narration-dock');
+    const _vbtn = document.getElementById('vbtn-collapse');
+    if (_vdock && !_vdock.classList.contains('collapsed')) {
+        _vdock.classList.add('collapsed');
+        if (_vbtn) _vbtn.textContent = '▴';
+    }
+}
+
 window.speakSceneNarration = function (sceneLabel, text, onEnded = null) {
     if (!text) return;
     voiceState.lastLabel = sceneLabel || 'Scientific Narration';
     voiceState.lastText = text;
     if (voiceState.tourTimer) { clearTimeout(voiceState.tourTimer); voiceState.tourTimer = 0; }
+    clearVoiceKeepAlive();
 
     const tag = document.getElementById('voice-scene-tag');
     if (tag) tag.textContent = (voiceState.muted ? '🔇 ' : '🔊 ') + voiceState.lastLabel;
@@ -8192,10 +9293,25 @@ window.speakSceneNarration = function (sceneLabel, text, onEnded = null) {
         utt.volume = voiceState.volume;
         utt.rate = voiceState.rate;
         utt.pitch = 1.0;
-        if (onEnded) utt.onend = () => onEnded();
+        utt.onend = () => {
+            clearVoiceKeepAlive();
+            if (onEnded) onEnded();
+        };
+        utt.onerror = () => clearVoiceKeepAlive();
         window.speechSynthesis.speak(utt);
+        // Prevent Chromium/Edge Web Speech API ~15s silent pause bug on longer medical explanations
+        voiceKeepAliveTimer = setInterval(() => {
+            if (!('speechSynthesis' in window) || !window.speechSynthesis.speaking) {
+                clearVoiceKeepAlive();
+                return;
+            }
+            if (!window.speechSynthesis.paused) {
+                window.speechSynthesis.resume();
+            }
+        }, 9500);
     } catch (err) {
         console.warn('Speech synthesis unavailable:', err);
+        clearVoiceKeepAlive();
         if (onEnded) voiceState.tourTimer = setTimeout(onEnded, 5200);
     }
 };
@@ -8248,9 +9364,10 @@ window.voiceToggleCaptions = function () {
 
 window.speakMedicineIdentification = async function (medName) {
     try {
-        const res = await fetch(galResolveUrl(`/api/medicine-science/${encodeURIComponent(toMedicineSlug(medName))}`));
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+        const slug = encodeURIComponent(toMedicineSlug(medName));
+        const data = window.cachedJsonFetch
+            ? await window.cachedJsonFetch(`/api/medicine-science/${slug}`)
+            : await (await fetch(galResolveUrl(`/api/medicine-science/${slug}`))).json();
         if (data && data.narrations) {
             speakSceneNarration(`Identified: ${medName}`, `Medicine identified as ${medName}. ${data.narrations.overview}`);
             return;
@@ -8284,6 +9401,7 @@ window.narrateAnimationSelection = function (medName, animId, animTitle) {
         DigestionAbsorption: n.digestion,
         MechanismOfAction: n.how_it_works,
         MetabolismElimination: n.metabolism,
+        Manufacturing: `${medName} educational 9-stage pharmaceutical manufacturing sequence covering raw prep, blending, granulation, compression, coating or de-dusting, quality inspection, and blister sealing.`,
         TabletRotation: n.overview,
         StripAssembly: n.overview,
         FrontToBack: n.overview,
@@ -8298,9 +9416,10 @@ window.loadScienceProfileForMedicine = async function (medName) {
     const subEl   = document.getElementById('sci-hub-med-sub');
     if (titleEl) titleEl.textContent = `${medName} — 9-Stage Complete Pharmaceutical Explorer`;
     try {
-        const res = await fetch(galResolveUrl(`/api/medicine-science/${encodeURIComponent(toMedicineSlug(medName))}`));
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+        const slug = encodeURIComponent(toMedicineSlug(medName));
+        const data = window.cachedJsonFetch
+            ? await window.cachedJsonFetch(`/api/medicine-science/${slug}`)
+            : await (await fetch(galResolveUrl(`/api/medicine-science/${slug}`))).json();
         currentSciencePayload = data;
         if (subEl) subEl.textContent = `${data.brandName} · ${data.category}`;
         renderScienceStage(currentScienceStage, false);
@@ -8387,7 +9506,11 @@ window.selectDigestionSubStage = function (idx, autoSpeak = true) {
 
 function switchGalleryAnimSilently(medName, preferredIds) {
     const med = galleryState.manifest.find(m => m.name === medName);
-    if (!med) return;
+    if (!med) {
+        window._pendingStageAnim = { med: medName, ids: preferredIds };
+        return;
+    }
+    window._pendingStageAnim = null;
     for (const pid of preferredIds) {
         if (med.animations.some(a => a.id === pid)) {
             voiceState.suppressAutoSpeak = true;
@@ -8399,6 +9522,10 @@ function switchGalleryAnimSilently(medName, preferredIds) {
 
 function renderScienceStage(stageKey, triggerSpeech = true, onSpeechDone = null) {
     currentScienceStage = stageKey;
+    window._currentScienceStage = stageKey;
+    const stageIdx = STORY_STAGE_ORDER.indexOf(stageKey);
+    const stBadge = document.getElementById('sci-stage-badge');
+    if (stBadge && stageIdx >= 0) stBadge.textContent = `Stage ${stageIdx + 1} / 9`;
     document.querySelectorAll('#science-9-tabs .sci-tab-btn').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-stage') === stageKey);
     });
@@ -8520,6 +9647,12 @@ window.selectScienceStage = function (stageKey) {
     renderScienceStage(stageKey, true);
 };
 
+window.stepScienceStage = function (delta) {
+    const idx = Math.max(0, STORY_STAGE_ORDER.indexOf(currentScienceStage));
+    const nextIdx = (idx + Number(delta || 1) + STORY_STAGE_ORDER.length) % STORY_STAGE_ORDER.length;
+    window.selectScienceStage(STORY_STAGE_ORDER[nextIdx]);
+};
+
 const STORY_STAGE_ORDER = ['overview', 'composition', 'formula', 'molecule', 'atom', 'cross_section', 'how_it_works', 'digestion', 'metabolism'];
 window.toggleContinuousStoryTour = function () {
     const btn = document.getElementById('btn-story-tour');
@@ -8546,5 +9679,9 @@ window.toggleContinuousStoryTour = function () {
 };
 
 </script>
+<script src="/app/research_platform.js"></script>
+<script type="module" src="/app/innovation_modules.js"></script>
+<script type="module" src="/app/nextlevel_modules.js"></script>
+<script type="module" src="/app/vr_lab.js"></script>
 </body>
 </html>

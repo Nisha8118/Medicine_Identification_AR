@@ -10,7 +10,7 @@ COPY ML_Backend/requirements.txt /app/ML_Backend/requirements.txt
 RUN pip install --upgrade pip && \
     pip install -r /app/ML_Backend/requirements.txt
 
-COPY ML_Backend/app.py ML_Backend/features.py /app/ML_Backend/
+COPY ML_Backend/app.py ML_Backend/features.py ML_Backend/ai_diagnostics.py ML_Backend/science_catalog.py ML_Backend/pdf_report.py ML_Backend/cv_advanced.py ML_Backend/research_assistant.py /app/ML_Backend/
 COPY ML_Backend/models/ /app/ML_Backend/models/
 COPY Frontend/ /app/Frontend/
 COPY Animations/ /app/Animations/
