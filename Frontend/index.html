@@ -1203,7 +1203,7 @@
             <button type="button" class="ar-btn" onclick="window.arPlaceAtReticle()" title="Place or move to current surface reticle">📍 Place</button>
             <button type="button" class="ar-btn" onclick="window.arAdjustScale(0.84)" title="Scale down">➖</button>
             <span id="ar-scale-readout" style="color:#94a3b8;font-size:0.7rem;font-weight:700;min-width:34px;text-align:center;">1.0×</span>
-            <button type="button" class="ar-btn" onclick="window.arAdjustScale(1.18)" title="Scale up">➕</button>
+            <button type="button" class="ar-btn" onclick="window.arAdjustScale(1.18)" title="Scale up (max 5.0×)">➕</button>
             <button type="button" class="ar-btn" onclick="window.arRotateStep()" title="Rotate 45 degrees">⟲</button>
             <button type="button" class="ar-btn" onclick="window.arResetPlacement()" title="Reset scale & rotation">↺</button>
             <button type="button" class="ar-btn" onclick="window.arRemovePlaced()" title="Remove placed model">🗑</button>
@@ -4122,24 +4122,6 @@ renderer.setAnimationLoop(function (timestamp, frame) {
                     }
                 }
             } catch (_) {}
-
-            if (arPendingFrameAnchor && typeof frame.createAnchor === 'function' && typeof XRRigidTransform === 'function') {
-                const req = arPendingFrameAnchor;
-                arPendingFrameAnchor = null;
-                try {
-                    const xform = new XRRigidTransform(
-                        { x: req.pos.x, y: req.pos.y, z: req.pos.z, w: 1 },
-                        { x: req.quat.x, y: req.quat.y, z: req.quat.z, w: req.quat.w }
-                    );
-                    frame.createAnchor(xform, refSpace).then(anc => {
-                        if (!xrSession) { try { anc.delete(); } catch (_) {} return; }
-                        if (arAnchor && typeof arAnchor.delete === 'function') {
-                            try { arAnchor.delete(); } catch (_) {}
-                        }
-                        arAnchor = anc;
-                    }).catch(() => {});
-                } catch (_) {}
-            }
         }
 
         let gotRealHit = false;
@@ -4153,21 +4135,21 @@ renderer.setAnimationLoop(function (timestamp, frame) {
                         gotRealHit = true;
                         arLastHitResult = hit;
                         arEstSurfaceY = pose.transform.position.y;
-                        reticle.visible = true;
+                        reticle.visible = !arPlacedGroup;
                         reticle.matrix.fromArray(pose.transform.matrix);
                         const statusEl = document.getElementById('ar-status');
                         if (statusEl) {
                             statusEl.textContent = arPlacedGroup
-                                ? '✅ Surface ready · Tap 📍 Place to move here'
+                                ? '🔒 Locked in place · Pinch up to 5.0× · Tap 📍 Place to move'
                                 : '✅ Surface detected — tap anywhere to place!';
-                            statusEl.style.background = 'rgba(22,163,74,0.88)';
+                            statusEl.style.background = arPlacedGroup ? 'rgba(13,148,136,0.88)' : 'rgba(22,163,74,0.88)';
                         }
                     }
                 }
             } catch (_) {}
         }
 
-        // Adaptive spatial reticle so ANY place (even plain tables, blankets, or walls) is detected immediately
+        // Adaptive spatial reticle so ANY place (even plain tables, blankets, or walls) is detected immediately when unplaced
         if (!gotRealHit) {
             arLastHitResult = null;
             const smartPos = new THREE.Vector3();
@@ -4180,28 +4162,23 @@ renderer.setAnimationLoop(function (timestamp, frame) {
             const yaw = Math.atan2(arLastCamDir.x, arLastCamDir.z);
             const smartQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0, 'YXZ'));
             reticle.matrix.compose(smartPos, smartQuat, new THREE.Vector3(1, 1, 1));
-            reticle.visible = true;
+            reticle.visible = !arPlacedGroup;
 
             const statusEl = document.getElementById('ar-status');
             if (statusEl) {
                 statusEl.textContent = arPlacedGroup
-                    ? '📌 Anchored · Drag to inspect · Tap 📍 Place to move'
+                    ? '🔒 Locked in place · Pinch up to 5.0× · Tap 📍 Place to move'
                     : '✅ Area detected — tap anywhere or 📍 Place!';
                 statusEl.style.background = arPlacedGroup ? 'rgba(13,148,136,0.88)' : 'rgba(22,163,74,0.88)';
             }
         }
-        // Keep placed model anchored to WebXR anchor when supported
-        if (arPlacedGroup && arAnchor && arAnchor.anchorSpace && refSpace) {
-            try {
-                const aPose = frame.getPose(arAnchor.anchorSpace, refSpace);
-                if (aPose) {
-                    arPlacedGroup.position.set(
-                        aPose.transform.position.x + arMoveOffset.x,
-                        aPose.transform.position.y,
-                        aPose.transform.position.z + arMoveOffset.z
-                    );
-                }
-            } catch (_) {}
+        // Keep placed model strictly locked at its placed WebXR local-space coordinates (+ explicit user drag offset)
+        if (arPlacedGroup) {
+            arPlacedGroup.position.set(
+                arAnchorBasePos.x + arMoveOffset.x,
+                arAnchorBasePos.y,
+                arAnchorBasePos.z + arMoveOffset.z
+            );
         }
         // Advance live Blender animation mixer & 360 spin / atom cloud in AR
         const xrNow = typeof timestamp === 'number' ? timestamp : performance.now();
@@ -5162,25 +5139,12 @@ async function rebuildARPlacedModel() {
     }
 }
 
-async function placeMedicineAtPose(posVec, quatObj, hitObj = null) {
+async function placeMedicineAtPose(posVec, quatObj, _hitObj = null) {
     if (arAnchor && typeof arAnchor.delete === 'function') {
         try { arAnchor.delete(); } catch (_) {}
         arAnchor = null;
     }
-    if (hitObj && typeof hitObj.createAnchor === 'function') {
-        try {
-            arAnchor = await hitObj.createAnchor();
-        } catch (_) {
-            arAnchor = null;
-        }
-    } else {
-        // Request a spatial frame-anchor on the next XR frame so even adaptive-area placement locks in 6DoF space
-        arPendingFrameAnchor = {
-            pos: posVec.clone(),
-            quat: quatObj ? quatObj.clone() : new THREE.Quaternion(),
-        };
-    }
-
+    arPendingFrameAnchor = null;
     arMoveOffset.set(0, 0, 0);
     arAnchorBasePos.copy(posVec);
 
@@ -5201,7 +5165,7 @@ async function placeMedicineAtPose(posVec, quatObj, hitObj = null) {
 
     const hintEl = document.getElementById('ar-hint-bar');
     if (hintEl) {
-        hintEl.textContent = '👆 Drag to rotate/move · Pinch to zoom · Tap 📍 Place to reposition';
+        hintEl.textContent = '🔒 Locked in place · Drag to rotate · Pinch up to 5.0×';
         hintEl.style.opacity = '1';
     }
 }
@@ -5212,12 +5176,15 @@ window.arPlaceAtReticle = function () {
     if (now - arLastPlaceMs < 220) return;
     arLastPlaceMs = now;
 
-    if (reticle && reticle.visible) {
+    // Update reticle matrix once right before explicit placement
+    if (reticle) {
         const m = reticle.matrix.clone();
         const p = new THREE.Vector3().setFromMatrixPosition(m);
         const q = new THREE.Quaternion().setFromRotationMatrix(m);
-        placeMedicineAtPose(p, q, arLastHitResult);
-        return;
+        if (p.lengthSq() > 1e-6) {
+            placeMedicineAtPose(p, q, arLastHitResult);
+            return;
+        }
     }
     // Forward spatial placement from latest tracked WebXR pose
     const fwd = arLastCamDir.clone();
@@ -5295,7 +5262,7 @@ window.arToggleInfo = function () {
 };
 
 window.arAdjustScale = function (factor) {
-    arUserScale = THREE.MathUtils.clamp(arUserScale * factor, 0.35, 3.2);
+    arUserScale = THREE.MathUtils.clamp(arUserScale * factor, 0.35, 5.0);
     if (arPlacedGroup) arPlacedGroup.scale.setScalar(arUserScale);
     syncAROverlayControls();
 };
@@ -5354,10 +5321,13 @@ window.arSwitchMedicine = function (medName) {
     const layer = document.getElementById('ar-gesture-layer');
     if (!layer) return;
 
-    // Prevent WebXR 'select' firing when tapping interactive overlay UI controls
-    ['ar-top-bar', 'ar-info-card', 'ar-bottom-dock'].forEach(id => {
+    // Prevent WebXR 'select' firing when tapping interactive overlay UI controls or dragging on already-placed model
+    ['ar-top-bar', 'ar-status', 'ar-info-card', 'ar-hint-bar', 'ar-bottom-dock', 'ar-science-drawer'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('beforexrselect', ev => ev.preventDefault());
+    });
+    layer.addEventListener('beforexrselect', ev => {
+        if (arPlacedGroup) ev.preventDefault();
     });
 
     let touchStartMs = 0;
@@ -5417,7 +5387,7 @@ window.arSwitchMedicine = function (medName) {
             }
         } else if (ev.touches.length === 2 && pinchStartDist > 10) {
             const d = dist2(ev.touches[0], ev.touches[1]);
-            arUserScale = THREE.MathUtils.clamp(pinchStartScale * (d / pinchStartDist), 0.35, 3.2);
+            arUserScale = THREE.MathUtils.clamp(pinchStartScale * (d / pinchStartDist), 0.35, 5.0);
             arPlacedGroup.scale.setScalar(arUserScale);
             const sr = document.getElementById('ar-scale-readout');
             if (sr) sr.textContent = `${arUserScale.toFixed(1)}×`;
@@ -5582,9 +5552,8 @@ window.exitAR = function () {
 
 function onARTap() {
     if (!xrSession) return;
+    // Lock placement once placed so touching, rotating, or zooming never teleports the tablet
     if (!arPlacedGroup) {
-        window.arPlaceAtReticle();
-    } else if (reticle && reticle.visible && arLastHitResult) {
         window.arPlaceAtReticle();
     }
 }
