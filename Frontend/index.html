@@ -389,10 +389,10 @@
         }
         #ar-info-card {
             position: absolute; top: 98px; left: 10px; right: 10px; max-width: 360px; margin: 0 auto; z-index: 3;
-            background: rgba(15,23,42,0.80); backdrop-filter: blur(8px);
+            background: rgba(15,23,42,0.84); backdrop-filter: blur(8px);
             border: 1px solid rgba(56,189,248,0.35); border-radius: 12px;
             padding: 8px 11px; color: #e2e8f0; font-size: 0.72rem; line-height: 1.4;
-            pointer-events: auto; display: none;
+            pointer-events: auto; display: none; max-height: 26vh; overflow-y: auto;
         }
         #ar-info-card.visible { display: block; }
         #ar-hint-bar {
@@ -429,8 +429,10 @@
             border-color: #c4b5fd;
         }
         #ar-science-drawer {
-            display: none; padding-top: 4px;
+            display: none; padding-top: 6px;
             border-top: 1px dashed rgba(148,163,184,0.25);
+            flex-direction: column; gap: 6px; align-items: stretch;
+            max-height: 36vh; overflow-y: auto;
         }
         #ar-science-drawer.open { display: flex; }
         #ar-compat-banner {
@@ -1174,14 +1176,27 @@
             <button type="button" class="ar-btn active" id="ar-mode-tablet" onclick="window.arSetDisplayMode('tablet')">💊 Tablet</button>
             <button type="button" class="ar-btn"        id="ar-mode-strip"  onclick="window.arSetDisplayMode('strip')">📦 Strip</button>
             <button type="button" class="ar-btn"        id="ar-btn-spin"    onclick="window.arToggleSpin()">🔄 360°</button>
-            <button type="button" class="ar-btn ar-btn-sci" id="ar-btn-sci-toggle" onclick="window.arToggleScienceDrawer()">🧪 Explore</button>
+            <button type="button" class="ar-btn ar-btn-sci" id="ar-btn-sci-toggle" onclick="window.arToggleScienceDrawer()">🧪 9-Stage &amp; Lab</button>
         </div>
-        <div class="ar-ctrl-row" id="ar-science-drawer">
-            <button type="button" class="ar-btn active" id="ar-sci-normal"      onclick="window.arSetScienceMode('normal')">✨ Product</button>
-            <button type="button" class="ar-btn"        id="ar-sci-cross"       onclick="window.arSetScienceMode('cross')">🔪 Cutaway</button>
-            <button type="button" class="ar-btn"        id="ar-sci-comp"        onclick="window.arSetScienceMode('composition')">🧬 Composition</button>
-            <button type="button" class="ar-btn"        id="ar-sci-mol"         onclick="window.arSetScienceMode('molecule')">⚛️ Molecule</button>
-            <button type="button" class="ar-btn"        id="ar-sci-atom"        onclick="window.arSetScienceMode('atom')">🫧 Atom Cloud</button>
+        <div id="ar-science-drawer">
+            <div class="ar-ctrl-row">
+                <button type="button" class="ar-btn active" id="ar-sci-normal"        onclick="window.arSetScienceMode('normal')">✨ Product</button>
+                <button type="button" class="ar-btn"        id="ar-sci-cross"         onclick="window.arSetScienceMode('cross')">🔪 Cutaway</button>
+                <button type="button" class="ar-btn"        id="ar-sci-comp"          onclick="window.arSetScienceMode('composition')">🧬 Composition</button>
+                <button type="button" class="ar-btn"        id="ar-sci-mol"           onclick="window.arSetScienceMode('molecule')">⚛️ Molecule</button>
+                <button type="button" class="ar-btn"        id="ar-sci-atom"          onclick="window.arSetScienceMode('atom')">🫧 Atom Cloud</button>
+                <button type="button" class="ar-btn"        id="ar-sci-digestion"     onclick="window.arSetScienceMode('digestion')">🫁 Digestion</button>
+                <button type="button" class="ar-btn"        id="ar-sci-mechanism"     onclick="window.arSetScienceMode('mechanism')">⚡ Mechanism</button>
+                <button type="button" class="ar-btn"        id="ar-sci-metabolism"    onclick="window.arSetScienceMode('metabolism')">🧬 Metabolism</button>
+                <button type="button" class="ar-btn"        id="ar-sci-dissolution"   onclick="window.arSetScienceMode('dissolution')">💧 Dissolution</button>
+                <button type="button" class="ar-btn"        id="ar-sci-manufacturing" onclick="window.arSetScienceMode('manufacturing')">🏭 Manufacturing</button>
+            </div>
+            <div class="ar-ctrl-row" style="padding-top:4px;border-top:1px solid rgba(56,189,248,0.18);">
+                <button type="button" class="ar-btn" onclick="window.arStepStage(-1)" title="Previous stage">◀ Prev</button>
+                <span id="ar-stage-pill" style="color:#7dd3fc;font-size:0.70rem;font-weight:700;padding:2px 8px;background:rgba(2,132,199,0.28);border-radius:999px;">Stage 1/9 · Overview</span>
+                <button type="button" class="ar-btn" onclick="window.arStepStage(1)" title="Next stage">Next ▶</button>
+                <button type="button" class="ar-btn" onclick="window.arSpeakCurrentStage()" title="Narrate current AR stage">🔊 Voice</button>
+            </div>
         </div>
         <div class="ar-ctrl-row">
             <button type="button" class="ar-btn" id="ar-btn-dragmode" onclick="window.arToggleDragMode()" title="Switch 1-finger drag between Rotate and Move on surface">🖐 Drag: Rotate</button>
@@ -1348,6 +1363,9 @@
                 <button class="btn-ctrl active" id="btn-ctrl-360"      onclick="toggleRotate360()"                  title="Toggle 360 degree continuous inspection rotation">🔄 360° View</button>
                 <button class="btn-ctrl"        id="btn-ctrl-mfg"      onclick="window.openManufacturingAnimation()" title="Watch 9-Stage Pharmaceutical Manufacturing in 3D">🏭 Manufacturing</button>
                 <button class="btn-ctrl"        id="btn-ctrl-comp"     onclick="window.openCompositionFromMainViewer()" title="Explore 4-Act Atoms → Molecules → Tablet 3D Composition">🧬 Composition (Atoms→Tablet)</button>
+                <button class="btn-ctrl"        id="btn-ctrl-9stage"   onclick="window.openNineStageExplorer()" title="Open full 9-Stage Scientific, Molecular & Digestion Explorer">🚀 9-Stage Explorer</button>
+                <button class="btn-ctrl"        id="btn-ctrl-digest"   onclick="window.openNineStageExplorer('digestion')" title="Watch 3D Digestion & Absorption Pathway">🫁 Digestion (3D)</button>
+                <button class="btn-ctrl"        id="btn-ctrl-vr"       onclick="window.launchCurrentMedicineInVr && window.launchCurrentMedicineInVr(window._currentMedicineName)" title="Open 8-Zone Virtual Reality Pharmaceutical Lab">🥽 VR Pharm Lab</button>
             </div>
             <div class="viewer-hint">
                 <span>🖱️ Drag to rotate</span>
@@ -4185,7 +4203,12 @@ renderer.setAnimationLoop(function (timestamp, frame) {
                 }
             } catch (_) {}
         }
-        // Subtle 360 spin or dynamic quantum cloud rotation in AR
+        // Advance live Blender animation mixer & 360 spin / atom cloud in AR
+        const xrNow = typeof timestamp === 'number' ? timestamp : performance.now();
+        const xrDt = arLastLoopMs ? Math.min(0.05, (xrNow - arLastLoopMs) / 1000) : 0.016;
+        arLastLoopMs = xrNow;
+        if (arMixer) arMixer.update(xrDt);
+
         if (arPlacedGroup) {
             if (arAutoSpin && arContentPivot) {
                 arModelRotY += 0.015;
@@ -4451,7 +4474,23 @@ let arSurfaceCalibrated = false;
 let arLastPlaceMs    = 0;
 const arSciGlbCache  = new Map();
 const arMolApiCache  = new Map();
+const arSciDataCache = new Map();
 let arShadowTexCache = null;
+let arMixer          = null;
+let arLastLoopMs     = 0;
+let arStageIdx       = 0;
+
+const AR_9_STAGES = [
+    { id: 'overview',      label: 'Stage 1/9 · Overview',                sciMode: 'normal' },
+    { id: 'composition',   label: 'Stage 2/9 · Composition',             sciMode: 'composition' },
+    { id: 'formula',       label: 'Stage 3/9 · Chemical Formulas',       sciMode: 'molecule' },
+    { id: 'molecule',      label: 'Stage 4/9 · 3D Molecular Structure',  sciMode: 'molecule' },
+    { id: 'atom',          label: 'Stage 5/9 · Atomic Cloud',            sciMode: 'atom' },
+    { id: 'how_it_works',  label: 'Stage 6/9 · Mechanism of Action',     sciMode: 'mechanism' },
+    { id: 'cross_section', label: 'Stage 7/9 · Cutaway Cross-Section',   sciMode: 'cross' },
+    { id: 'digestion',     label: 'Stage 8/9 · Digestion & Absorption',  sciMode: 'digestion' },
+    { id: 'metabolism',    label: 'Stage 9/9 · Metabolism & Elimination',sciMode: 'metabolism' },
+];
 
 const AR_MED_ASSETS = {
     'Acemiz':         { slug: 'acemiz',         usdzPrefix: 'acemiz',         folder: 'Acemiz',         sciPrefix: 'Acemiz' },
@@ -4720,22 +4759,32 @@ function updateARInfoCard() {
     const card = document.getElementById('ar-info-card');
     if (!card) return;
     const medName = getSelectedMedicineName();
+    const meta = AR_MED_ASSETS[medName] || AR_MED_ASSETS['Acemiz'];
     const d = window.MEDICINE_DATA[medName] || DEFAULT_COLOR;
     const sci = (window.MEDICINE_SAFETY_DATA && window.MEDICINE_SAFETY_DATA[medName]) || null;
+    const sciJson = arSciDataCache.get(meta.slug) || null;
+    const stageObj = AR_9_STAGES[arStageIdx] || AR_9_STAGES[0];
+
     const modeDesc = {
-        normal:      'Realistic 3D Pharmaceutical Model',
-        cross:       'Educational Cutaway Visualization (illustrative layers)',
-        composition: 'Educational Composition View (verified APIs & excipients)',
-        molecule:    'Verified 3D Active Molecule (ball-and-stick)',
-        atom:        'Conceptual Atomic Orbital Cloud (ψ² density, not Bohr orbits)',
+        normal:        'Realistic 3D Pharmaceutical Model',
+        cross:         'Educational Cutaway Cross-Section (animated)',
+        composition:   '4-Act Composition: Atoms → Molecules → Tablet (animated)',
+        molecule:      'Verified 3D Active Molecule (ball-and-stick)',
+        atom:          'Conceptual Atomic Orbital Cloud (ψ² density, not Bohr orbits)',
+        digestion:     '3D GI Digestion & Intestinal Absorption Animation',
+        mechanism:     '3D Target Receptor & Mechanism of Action Animation',
+        metabolism:    '3D Hepatic Metabolism & Renal/Fecal Elimination Animation',
+        dissolution:   '3D Coating Breakdown & Drug Dissolution Animation',
+        manufacturing: '9-Stage Pharmaceutical Manufacturing Process Animation',
     }[arScienceMode] || '';
 
+    const stageNarr = (sciJson && sciJson.narrations && sciJson.narrations[stageObj.id]) || '';
     const genericLine = sci ? `${sci.genericName} · ${sci.strengthForm}` : `${d.form} · ${d.colorName}`;
     card.innerHTML =
-        `<div style="font-weight:700;color:#38bdf8;margin-bottom:2px;">💊 ${medName}</div>` +
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px;"><strong style="color:#38bdf8;">💊 ${medName}</strong><span style="color:#7dd3fc;font-size:0.65rem;">${stageObj.label}</span></div>` +
         `<div style="color:#f8fafc;">${genericLine}</div>` +
-        `<div style="color:#94a3b8;margin-top:2px;">${d.foilDesc || d.colorName}</div>` +
-        `<div style="color:#fde68a;margin-top:3px;font-size:0.68rem;">🔬 ${modeDesc}</div>`;
+        `<div style="color:#fde68a;margin-top:3px;font-size:0.68rem;">🔬 ${modeDesc}</div>` +
+        (stageNarr ? `<div style="color:#cbd5e1;margin-top:4px;font-size:0.69rem;line-height:1.38;">${stageNarr}</div>` : '');
     card.classList.toggle('visible', arInfoVisible);
 }
 
@@ -4750,6 +4799,7 @@ function syncAROverlayControls() {
     const bd = document.getElementById('ar-btn-dragmode');
     const bi = document.getElementById('ar-btn-info');
     const sr = document.getElementById('ar-scale-readout');
+    const sp = document.getElementById('ar-stage-pill');
     if (bt) bt.classList.toggle('active', arDisplayMode === 'tablet');
     if (bs) bs.classList.toggle('active', arDisplayMode === 'strip');
     if (bp) bp.classList.toggle('active', arAutoSpin);
@@ -4759,6 +4809,7 @@ function syncAROverlayControls() {
     }
     if (bi) bi.classList.toggle('active', arInfoVisible);
     if (sr) sr.textContent = `${arUserScale.toFixed(1)}×`;
+    if (sp) sp.textContent = (AR_9_STAGES[arStageIdx] || AR_9_STAGES[0]).label;
 
     const sciMap = {
         normal: 'ar-sci-normal',
@@ -4766,12 +4817,62 @@ function syncAROverlayControls() {
         composition: 'ar-sci-comp',
         molecule: 'ar-sci-mol',
         atom: 'ar-sci-atom',
+        digestion: 'ar-sci-digestion',
+        mechanism: 'ar-sci-mechanism',
+        metabolism: 'ar-sci-metabolism',
+        dissolution: 'ar-sci-dissolution',
+        manufacturing: 'ar-sci-manufacturing',
     };
     Object.entries(sciMap).forEach(([k, id]) => {
         const el = document.getElementById(id);
         if (el) el.classList.toggle('active', arScienceMode === k);
     });
     updateARInfoCard();
+}
+
+async function fetchGlbWithAnimsForAR(url, data, cacheStore) {
+    if (!url) return { obj: null, animations: [] };
+    if (cacheStore.has(url)) {
+        const cached = cacheStore.get(url);
+        const cl = cached.prep.clone(true);
+        cl.userData.isFromGlb = true;
+        return { obj: cl, animations: cached.animations || [] };
+    }
+    return new Promise(resolve => {
+        gltfLoader.load(
+            url,
+            gltf => {
+                const prep = configureLoadedGlb(gltf.scene, data);
+                const anims = gltf.animations || [];
+                cacheStore.set(url, { prep, animations: anims });
+                const cl = prep.clone(true);
+                cl.userData.isFromGlb = true;
+                resolve({ obj: cl, animations: anims });
+            },
+            undefined,
+            err => {
+                console.warn('AR GLB load warning:', url, err);
+                resolve({ obj: null, animations: [] });
+            }
+        );
+    });
+}
+
+async function ensureARSciData(medName) {
+    const meta = AR_MED_ASSETS[medName] || AR_MED_ASSETS['Acemiz'];
+    if (arSciDataCache.has(meta.slug)) return arSciDataCache.get(meta.slug);
+    try {
+        const url = typeof window.galResolveUrl === 'function'
+            ? window.galResolveUrl(`/api/medicine-science/${meta.slug}`)
+            : `/api/medicine-science/${meta.slug}`;
+        const res = await fetch(url);
+        if (res.ok) {
+            const payload = await res.json();
+            arSciDataCache.set(meta.slug, payload);
+            return payload;
+        }
+    } catch (_) {}
+    return null;
 }
 
 async function fetchGlbCloneForAR(baseUrl, filename, data, cacheStore) {
@@ -4936,6 +5037,17 @@ async function buildARContentForCurrentState() {
     let targetSpan = arDisplayMode === 'strip' ? 0.15 : 0.085;
     let liftY = 0.001;
 
+    const sciGlbSuffix = {
+        cross:         'CrossSection',
+        composition:   'Composition',
+        digestion:     'DigestionAbsorption',
+        mechanism:     'MechanismOfAction',
+        metabolism:    'MetabolismElimination',
+        dissolution:   'DissolutionRelease',
+        manufacturing: 'Manufacturing',
+    }[arScienceMode] || null;
+
+    let anims = [];
     if (arScienceMode === 'normal') {
         if (arDisplayMode === 'strip') {
             innerObj = await fetchGlbCloneForAR(baseUrl, data.stripGlb, data, glbCache);
@@ -4947,20 +5059,19 @@ async function buildARContentForCurrentState() {
             if (!innerObj) innerObj = markOwnedForDisposal(createTablet(data, 1.0));
             targetSpan = 0.085;
         }
-    } else if (arScienceMode === 'cross' || arScienceMode === 'composition') {
-        const suffix = arScienceMode === 'cross' ? 'CrossSection' : 'Composition';
-        const sciUrl = typeof window.galResolveUrl === 'function'
-            ? window.galResolveUrl(`/animations/${meta.folder}/GLB/${meta.sciPrefix}_${suffix}.glb`)
-            : `/animations/${meta.folder}/GLB/${meta.sciPrefix}_${suffix}.glb`;
-        innerObj = await fetchGlbCloneForAR('', sciUrl, data, arSciGlbCache);
+    } else if (sciGlbSuffix) {
+        const rawPath = `/animations/${meta.folder}/GLB/${meta.sciPrefix}_${sciGlbSuffix}.glb`;
+        const sciUrl = typeof window.galResolveUrl === 'function' ? window.galResolveUrl(rawPath) : rawPath;
+        const loaded = await fetchGlbWithAnimsForAR(sciUrl, data, arSciGlbCache);
+        innerObj = loaded.obj;
+        anims = loaded.animations || [];
         if (!innerObj) {
-            // Clean fallback if optional gallery GLB unavailable
             const fallback = createTablet(data, 1.0);
             markOwnedForDisposal(fallback);
             innerObj = fallback;
         }
-        targetSpan = 0.125;
-        liftY = 0.015;
+        targetSpan = (arScienceMode === 'digestion' || arScienceMode === 'manufacturing') ? 0.22 : 0.145;
+        liftY = 0.018;
     } else if (arScienceMode === 'molecule' || arScienceMode === 'atom') {
         let payload = arMolApiCache.get(meta.slug);
         if (!payload) {
@@ -4991,11 +5102,17 @@ async function buildARContentForCurrentState() {
         return null;
     }
 
-    return normalizeModelToTablePivot(innerObj, targetSpan, layFlat, liftY);
+    const normalized = normalizeModelToTablePivot(innerObj, targetSpan, layFlat, liftY);
+    normalized.userData._arAnimations = anims;
+    return normalized;
 }
 
 async function rebuildARPlacedModel() {
     if (!arPlacedGroup) return;
+    if (arMixer) { arMixer.stopAllAction(); arMixer = null; }
+    const medName = getSelectedMedicineName();
+    ensureARSciData(medName).then(() => { if (arInfoVisible) updateARInfoCard(); });
+
     const statusEl = document.getElementById('ar-status');
     if (statusEl) {
         statusEl.textContent = '⏳ Loading real 3D medicine model…';
@@ -5029,6 +5146,14 @@ async function rebuildARPlacedModel() {
     arContentPivot.rotation.set(arModelTiltX, arModelRotY, 0);
     arPlacedGroup.add(arContentPivot);
     arPlacedGroup.scale.setScalar(arUserScale);
+
+    const anims = normalizedPivot.userData._arAnimations || [];
+    if (anims.length > 0) {
+        arMixer = new THREE.AnimationMixer(normalizedPivot);
+        const act = arMixer.clipAction(anims[0]);
+        act.setLoop(THREE.LoopRepeat);
+        act.play();
+    }
     syncAROverlayControls();
 
     if (statusEl) {
@@ -5118,8 +5243,31 @@ window.arSetDisplayMode = function (mode) {
 
 window.arSetScienceMode = function (sciMode) {
     arScienceMode = sciMode || 'normal';
+    const matchIdx = AR_9_STAGES.findIndex(s => s.sciMode === arScienceMode);
+    if (matchIdx >= 0) arStageIdx = matchIdx;
     syncAROverlayControls();
     if (arPlacedGroup) rebuildARPlacedModel();
+};
+
+window.arStepStage = async function (delta) {
+    arStageIdx = (arStageIdx + delta + AR_9_STAGES.length) % AR_9_STAGES.length;
+    const st = AR_9_STAGES[arStageIdx];
+    arScienceMode = st.sciMode;
+    arInfoVisible = true;
+    await ensureARSciData(getSelectedMedicineName());
+    syncAROverlayControls();
+    if (arPlacedGroup) await rebuildARPlacedModel();
+};
+
+window.arSpeakCurrentStage = async function () {
+    const medName = getSelectedMedicineName();
+    const st = AR_9_STAGES[arStageIdx] || AR_9_STAGES[0];
+    const sciJson = await ensureARSciData(medName);
+    const text = (sciJson && sciJson.narrations && sciJson.narrations[st.id])
+        || `${medName}, ${st.label}. Interactive augmented reality exploration.`;
+    if (typeof window.speakSceneNarration === 'function') {
+        window.speakSceneNarration(`${medName} · ${st.label}`, text);
+    }
 };
 
 window.arToggleScienceDrawer = function () {
@@ -5172,6 +5320,7 @@ window.arResetPlacement = function () {
 };
 
 window.arRemovePlaced = function () {
+    if (arMixer) { arMixer.stopAllAction(); arMixer = null; }
     if (arAnchor && typeof arAnchor.delete === 'function') {
         try { arAnchor.delete(); } catch (_) {}
         arAnchor = null;
@@ -5181,6 +5330,7 @@ window.arRemovePlaced = function () {
         disposeARObjectSafe(arPlacedGroup);
         arPlacedGroup = null;
     }
+    if (arMixer) { arMixer.stopAllAction(); arMixer = null; }
     arContentPivot = null;
     arAtomCloudPts = null;
     const hintEl = document.getElementById('ar-hint-bar');
@@ -5460,6 +5610,7 @@ function onAREnd() {
         disposeARObjectSafe(arPlacedGroup);
         arPlacedGroup = null;
     }
+    if (arMixer) { arMixer.stopAllAction(); arMixer = null; }
     arContentPivot = null;
     arAtomCloudPts = null;
     reticle.visible = false;
@@ -9425,10 +9576,17 @@ window.speakCurrentOverview = function () {
     if (med) window.speakMedicineIdentification(med);
 };
 
-window.openNineStageExplorer = function () {
+window.openNineStageExplorer = function (stageId) {
+    const curMed = window._currentMedicineName || 'Acemiz';
     switchPageSection('gallery');
     const hub = document.getElementById('nine-stage-science-hub');
-    if (hub) setTimeout(() => hub.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
+    setTimeout(() => {
+        if (window.selectGalleryMedicine && curMed) window.selectGalleryMedicine(curMed, false);
+        if (stageId && typeof window.selectScienceStage === 'function') {
+            setTimeout(() => window.selectScienceStage(stageId), 260);
+        }
+        if (hub) hub.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 180);
 };
 
 window.narrateAnimationSelection = function (medName, animId, animTitle) {
