@@ -1200,6 +1200,7 @@
         </div>
         <div class="ar-ctrl-row">
             <button type="button" class="ar-btn" id="ar-btn-dragmode" onclick="window.arToggleDragMode()" title="Switch 1-finger drag between Rotate and Move on surface">🖐 Drag: Rotate</button>
+            <button type="button" class="ar-btn active" id="ar-btn-pinmode" onclick="window.arTogglePinMode()" title="Toggle Strict Position & Size Lock vs 6DoF Plane Walk">🔒 Fixed Pin</button>
             <button type="button" class="ar-btn" id="ar-btn-place" onclick="window.arPlaceAtReticle(true)" title="Place or move to current surface reticle">📍 Place</button>
             <button type="button" class="ar-btn" onclick="window.arAdjustScale(0.84)" title="Scale down">➖</button>
             <span id="ar-scale-readout" style="color:#94a3b8;font-size:0.7rem;font-weight:700;min-width:34px;text-align:center;">1.0×</span>
@@ -4114,8 +4115,9 @@ renderer.setAnimationLoop(function (timestamp, frame) {
                 const vp = frame.getViewerPose(refSpace);
                 if (vp && vp.transform) {
                     arEmulatedPose = Boolean(vp.emulatedPosition);
-                    const p = vp.transform.position;
-                    const o = vp.transform.orientation;
+                    const eyeT = (vp.views && vp.views[0] && vp.views[0].transform) ? vp.views[0].transform : vp.transform;
+                    const p = eyeT.position;
+                    const o = eyeT.orientation;
                     arLastCamPos.set(p.x, p.y, p.z);
                     arLastCamDir.set(0, 0, -1).applyQuaternion(new THREE.Quaternion(o.x, o.y, o.z, o.w)).normalize();
                     if (!arSurfaceCalibrated) {
@@ -4207,12 +4209,14 @@ renderer.setAnimationLoop(function (timestamp, frame) {
         const statusEl = document.getElementById('ar-status');
         if (statusEl) {
             if (arPlacedGroup) {
-                statusEl.textContent = arEmulatedPose
-                    ? '⚠️ Low light/tracking — hold steady or point at textured surface'
-                    : (arAnchor && arAnchorIsPlane
-                        ? '🔒 Anchored strictly to table plane · Tap 📍 Re-Place to move'
-                        : '🔒 Locked strictly in place · Pinch up to 5.0× · Tap 📍 Re-Place to move');
-                statusEl.style.background = arEmulatedPose ? 'rgba(217,119,6,0.92)' : 'rgba(13,148,136,0.90)';
+                statusEl.textContent = arPinMode === 'strict'
+                    ? '🔒 Position & Size Locked · Drag to rotate · Pinch up to 5.0×'
+                    : (arEmulatedPose
+                        ? '⚠️ Low light/tracking — hold steady or switch to 🔒 Fixed Pin'
+                        : '🌐 Plane 6DoF Active · Tap 🔒 Fixed Pin to stop any drift');
+                statusEl.style.background = (arPinMode === 'plane' && arEmulatedPose)
+                    ? 'rgba(217,119,6,0.92)'
+                    : 'rgba(13,148,136,0.90)';
             } else if (arEmulatedPose) {
                 statusEl.textContent = '📡 Initializing 3D tracking… move phone slowly in light';
                 statusEl.style.background = 'rgba(217,119,6,0.90)';
@@ -4231,30 +4235,35 @@ renderer.setAnimationLoop(function (timestamp, frame) {
             }
         }
 
-        // Only update anchor base pose from real solid-plane anchors (never noisy point anchors), clamping >20cm jumps
-        if (arPlacedGroup && arAnchorIsPlane && arAnchor && arAnchor.anchorSpace && refSpace) {
-            try {
-                const aPose = frame.getPose(arAnchor.anchorSpace, refSpace);
-                if (aPose) {
-                    const ap = aPose.transform.position;
-                    const jumpSq =
-                        (ap.x - arAnchorBasePos.x) * (ap.x - arAnchorBasePos.x) +
-                        (ap.y - arAnchorBasePos.y) * (ap.y - arAnchorBasePos.y) +
-                        (ap.z - arAnchorBasePos.z) * (ap.z - arAnchorBasePos.z);
-                    if (jumpSq < 0.04) {
-                        arAnchorBasePos.set(ap.x, ap.y, ap.z);
-                    }
-                }
-            } catch (_) {}
-        }
-
-        // Keep placed model strictly locked at its anchored coordinates (+ explicit user Move drag offset)
+        // Strict drift-proof position lock: cancels ARCore VIO drift so tablet never runs away or varies size on its own
         if (arPlacedGroup) {
-            arPlacedGroup.position.set(
-                arAnchorBasePos.x + arMoveOffset.x,
-                arAnchorBasePos.y,
-                arAnchorBasePos.z + arMoveOffset.z
-            );
+            if (arPinMode === 'plane' && arAnchorIsPlane && arAnchor && arAnchor.anchorSpace && refSpace && !arEmulatedPose) {
+                try {
+                    const aPose = frame.getPose(arAnchor.anchorSpace, refSpace);
+                    if (aPose) {
+                        const ap = aPose.transform.position;
+                        const jumpSq =
+                            (ap.x - arAnchorBasePos.x) * (ap.x - arAnchorBasePos.x) +
+                            (ap.y - arAnchorBasePos.y) * (ap.y - arAnchorBasePos.y) +
+                            (ap.z - arAnchorBasePos.z) * (ap.z - arAnchorBasePos.z);
+                        if (jumpSq < 0.01) { // max 10cm single-frame tolerance
+                            arAnchorBasePos.set(ap.x, ap.y, ap.z);
+                        }
+                    }
+                } catch (_) {}
+                arPlacedGroup.position.set(
+                    arAnchorBasePos.x + arMoveOffset.x,
+                    arAnchorBasePos.y,
+                    arAnchorBasePos.z + arMoveOffset.z
+                );
+            } else {
+                arPlacedGroup.position.set(
+                    arLastCamPos.x + arLockedRelOffset.x + arMoveOffset.x,
+                    arLastCamPos.y + arLockedRelOffset.y,
+                    arLastCamPos.z + arLockedRelOffset.z + arMoveOffset.z
+                );
+            }
+            arPlacedGroup.scale.setScalar(arUserScale);
         }
         // Advance live Blender animation mixer & 360 spin / atom cloud in AR
         const xrNow = typeof timestamp === 'number' ? timestamp : performance.now();
@@ -4521,6 +4530,8 @@ let arModelTiltX     = 0.0;
 let arInfoVisible    = false;
 let arMoveOffset     = new THREE.Vector3(0, 0, 0);
 let arAnchorBasePos  = new THREE.Vector3(0, 0, -0.5);
+let arLockedRelOffset = new THREE.Vector3(0, -0.25, -0.55);
+let arPinMode        = 'strict';   // 'strict' (zero VIO drift & constant size) | 'plane' (optional 6DoF plane anchor)
 let arRenderToken    = 0;
 let arSavedShadowOn  = true;
 let arSavedPixelRatio = 1;
@@ -4856,6 +4867,7 @@ function syncAROverlayControls() {
     const bs = document.getElementById('ar-mode-strip');
     const bp = document.getElementById('ar-btn-spin');
     const bd = document.getElementById('ar-btn-dragmode');
+    const bpm = document.getElementById('ar-btn-pinmode');
     const bpl = document.getElementById('ar-btn-place');
     const bi = document.getElementById('ar-btn-info');
     const sr = document.getElementById('ar-scale-readout');
@@ -4864,6 +4876,10 @@ function syncAROverlayControls() {
     if (bs) bs.classList.toggle('active', arDisplayMode === 'strip');
     if (bp) bp.classList.toggle('active', arAutoSpin);
     if (bpl) bpl.textContent = arPlacedGroup ? '📍 Re-Place' : '📍 Place';
+    if (bpm) {
+        bpm.textContent = arPinMode === 'strict' ? '🔒 Fixed Pin' : '🌐 6DoF Walk';
+        bpm.classList.toggle('active', arPinMode === 'strict');
+    }
     if (bd) {
         bd.textContent = arDragMode === 'move' ? '🖐 Drag: Move' : '🖐 Drag: Rotate';
         bd.classList.toggle('active', arDragMode === 'move');
@@ -5232,7 +5248,19 @@ async function placeMedicineAtPose(posVec, quatObj, anchorPromise = null, isPlan
     const myAnchorTok = ++arAnchorToken;
     arPendingFrameAnchor = null;
     arMoveOffset.set(0, 0, 0);
-    arAnchorBasePos.copy(posVec);
+
+    // Compute camera-relative world vector and clamp extreme placement distances so size stays consistent
+    const rel = posVec.clone().sub(arLastCamPos);
+    const relDist = rel.length();
+    if (relDist < 0.35 || relDist > 1.25 || isNaN(relDist)) {
+        if (relDist > 1e-4) {
+            rel.normalize().multiplyScalar(THREE.MathUtils.clamp(relDist, 0.42, 0.95));
+        } else {
+            rel.set(0, -0.25, -0.58);
+        }
+    }
+    arLockedRelOffset.copy(rel);
+    arAnchorBasePos.copy(arLastCamPos).add(arLockedRelOffset);
 
     if (isPlaneHit && anchorPromise && typeof anchorPromise.then === 'function') {
         anchorPromise.then(anc => {
@@ -5248,7 +5276,7 @@ async function placeMedicineAtPose(posVec, quatObj, anchorPromise = null, isPlan
         arPlacedGroup = new THREE.Group();
         scene.add(arPlacedGroup);
     }
-    arPlacedGroup.position.copy(posVec);
+    arPlacedGroup.position.copy(arAnchorBasePos);
     // Keep vertical axis upright on table surfaces while matching heading when available
     if (quatObj) {
         const euler = new THREE.Euler().setFromQuaternion(quatObj, 'YXZ');
@@ -5331,6 +5359,24 @@ window.arToggleSpin = function () {
 
 window.arToggleDragMode = function () {
     arDragMode = arDragMode === 'rotate' ? 'move' : 'rotate';
+    syncAROverlayControls();
+};
+
+window.arTogglePinMode = function () {
+    if (arPinMode === 'strict') {
+        if (!arAnchorIsPlane || !arAnchor) {
+            showToast('ℹ️ Flat plane anchor unavailable here — keeping 🔒 Fixed Pin so tablet never drifts.', 3200);
+            arPinMode = 'strict';
+        } else {
+            arAnchorBasePos.copy(arLastCamPos).add(arLockedRelOffset);
+            arPinMode = 'plane';
+            showToast('🌐 6DoF Walk enabled on detected surface plane.', 2400);
+        }
+    } else {
+        arLockedRelOffset.copy(arAnchorBasePos).sub(arLastCamPos);
+        arPinMode = 'strict';
+        showToast('🔒 Fixed Pin active — tablet position & size will not drift.', 2400);
+    }
     syncAROverlayControls();
 };
 
@@ -5480,12 +5526,14 @@ window.arSwitchMedicine = function (medName) {
                 arModelTiltX = THREE.MathUtils.clamp(arModelTiltX + dy * 0.006, -0.65, 0.65);
                 arContentPivot.rotation.set(arModelTiltX, arModelRotY, 0);
             }
-        } else if (ev.touches.length === 2 && pinchStartDist > 10) {
+        } else if (ev.touches.length === 2 && pinchStartDist > 44) {
             const d = dist2(ev.touches[0], ev.touches[1]);
-            arUserScale = THREE.MathUtils.clamp(pinchStartScale * (d / pinchStartDist), 0.35, 5.0);
-            arPlacedGroup.scale.setScalar(arUserScale);
-            const sr = document.getElementById('ar-scale-readout');
-            if (sr) sr.textContent = `${arUserScale.toFixed(1)}×`;
+            if (Math.abs(d - pinchStartDist) > 14) {
+                arUserScale = THREE.MathUtils.clamp(pinchStartScale * (d / pinchStartDist), 0.35, 5.0);
+                arPlacedGroup.scale.setScalar(arUserScale);
+                const sr = document.getElementById('ar-scale-readout');
+                if (sr) sr.textContent = `${arUserScale.toFixed(1)}×`;
+            }
         }
     }, { passive: true });
 
@@ -5575,6 +5623,7 @@ window.startAR = async function () {
         arScienceMode = 'normal';
         arAutoSpin = false;
         arDragMode = 'rotate';
+        arPinMode = 'strict';
         arUserScale = 1.0;
         arModelRotY = 0.0;
         arModelTiltX = 0.0;
