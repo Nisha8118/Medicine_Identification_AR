@@ -1200,7 +1200,7 @@
         </div>
         <div class="ar-ctrl-row">
             <button type="button" class="ar-btn" id="ar-btn-dragmode" onclick="window.arToggleDragMode()" title="Switch 1-finger drag between Rotate and Move on surface">🖐 Drag: Rotate</button>
-            <button type="button" class="ar-btn" onclick="window.arPlaceAtReticle()" title="Place or move to current surface reticle">📍 Place</button>
+            <button type="button" class="ar-btn" id="ar-btn-place" onclick="window.arPlaceAtReticle(true)" title="Place or move to current surface reticle">📍 Place</button>
             <button type="button" class="ar-btn" onclick="window.arAdjustScale(0.84)" title="Scale down">➖</button>
             <span id="ar-scale-readout" style="color:#94a3b8;font-size:0.7rem;font-weight:700;min-width:34px;text-align:center;">1.0×</span>
             <button type="button" class="ar-btn" onclick="window.arAdjustScale(1.18)" title="Scale up (max 5.0×)">➕</button>
@@ -4108,16 +4108,18 @@ renderer.setAnimationLoop(function (timestamp, frame) {
     if (xrSession && frame) {
         arLastXRFrame = frame;
         const refSpace = renderer.xr.getReferenceSpace();
+        let arEmulatedPose = false;
         if (refSpace) {
             try {
                 const vp = frame.getViewerPose(refSpace);
                 if (vp && vp.transform) {
+                    arEmulatedPose = Boolean(vp.emulatedPosition);
                     const p = vp.transform.position;
                     const o = vp.transform.orientation;
                     arLastCamPos.set(p.x, p.y, p.z);
                     arLastCamDir.set(0, 0, -1).applyQuaternion(new THREE.Quaternion(o.x, o.y, o.z, o.w)).normalize();
                     if (!arSurfaceCalibrated) {
-                        arEstSurfaceY = p.y - 0.34;
+                        arEstSurfaceY = p.y - 0.55;
                         arSurfaceCalibrated = true;
                     }
                 }
@@ -4130,7 +4132,7 @@ renderer.setAnimationLoop(function (timestamp, frame) {
         const activePosePos = new THREE.Vector3();
         const activePoseQuat = new THREE.Quaternion();
 
-        if (xrHitTestSource && refSpace) {
+        if (!arEmulatedPose && xrHitTestSource && refSpace) {
             try {
                 const hitTestResults = frame.getHitTestResults(xrHitTestSource);
                 if (hitTestResults.length > 0) {
@@ -4150,7 +4152,7 @@ renderer.setAnimationLoop(function (timestamp, frame) {
             } catch (_) {}
         }
 
-        if (!gotPlaneHit && xrPointHitSource && refSpace) {
+        if (!arEmulatedPose && !gotPlaneHit && xrPointHitSource && refSpace) {
             try {
                 const ptResults = frame.getHitTestResults(xrPointHitSource);
                 if (ptResults.length > 0) {
@@ -4170,52 +4172,67 @@ renderer.setAnimationLoop(function (timestamp, frame) {
             } catch (_) {}
         }
 
-        // Adaptive spatial reticle only when neither plane nor point hit is active
+        const scanElapsedMs = performance.now() - arSessionStartMs;
+        const adaptiveReady = !arEmulatedPose && scanElapsedMs >= 1800;
+
+        // Adaptive spatial reticle only after 1.8s plane search on plain/untextured surfaces
         if (!gotPlaneHit && !gotPointHit) {
             arLastHitResult = null;
             if (arLastCamDir.y < -0.16) {
-                const rayDist = THREE.MathUtils.clamp((arEstSurfaceY - arLastCamPos.y) / arLastCamDir.y, 0.30, 1.35);
+                const rayDist = THREE.MathUtils.clamp((arEstSurfaceY - arLastCamPos.y) / arLastCamDir.y, 0.35, 1.35);
                 activePosePos.copy(arLastCamPos).addScaledVector(arLastCamDir, rayDist);
             } else {
-                activePosePos.copy(arLastCamPos).addScaledVector(arLastCamDir, 0.55);
+                activePosePos.copy(arLastCamPos).addScaledVector(arLastCamDir, 0.65);
             }
             const yaw = Math.atan2(arLastCamDir.x, arLastCamDir.z);
             activePoseQuat.setFromEuler(new THREE.Euler(0, yaw, 0, 'YXZ'));
             reticle.matrix.compose(activePosePos, activePoseQuat, new THREE.Vector3(1, 1, 1));
-            reticle.visible = !arPlacedGroup;
+            reticle.visible = !arPlacedGroup && adaptiveReady;
         }
 
-        // Handle placement INSIDE the active XRFrame so hit.createAnchor() succeeds per WebXR spec
+        // Handle placement INSIDE the active XRFrame; only attach XRAnchor for solid plane hits (never shifting point hits)
         if (arPendingPlace) {
+            const explicitMove = arPendingExplicit;
             arPendingPlace = false;
-            let anchorPromise = null;
-            if (activeHitObj && typeof activeHitObj.createAnchor === 'function') {
-                try { anchorPromise = activeHitObj.createAnchor(); } catch (_) { anchorPromise = null; }
+            arPendingExplicit = false;
+            if (!arPlacedGroup || explicitMove) {
+                let anchorPromise = null;
+                if (gotPlaneHit && activeHitObj && typeof activeHitObj.createAnchor === 'function') {
+                    try { anchorPromise = activeHitObj.createAnchor(); } catch (_) { anchorPromise = null; }
+                }
+                placeMedicineAtPose(activePosePos.clone(), activePoseQuat.clone(), anchorPromise, gotPlaneHit);
             }
-            placeMedicineAtPose(activePosePos.clone(), activePoseQuat.clone(), anchorPromise, gotPlaneHit);
         }
 
         const statusEl = document.getElementById('ar-status');
         if (statusEl) {
             if (arPlacedGroup) {
-                statusEl.textContent = arAnchor
-                    ? '🔒 Anchored to surface · Pinch up to 5.0× · Tap 📍 Place to move'
-                    : '🔒 Locked in place · Pinch up to 5.0× · Tap 📍 Place to move';
-                statusEl.style.background = 'rgba(13,148,136,0.88)';
+                statusEl.textContent = arEmulatedPose
+                    ? '⚠️ Low light/tracking — hold steady or point at textured surface'
+                    : (arAnchor && arAnchorIsPlane
+                        ? '🔒 Anchored strictly to table plane · Tap 📍 Re-Place to move'
+                        : '🔒 Locked strictly in place · Pinch up to 5.0× · Tap 📍 Re-Place to move');
+                statusEl.style.background = arEmulatedPose ? 'rgba(217,119,6,0.92)' : 'rgba(13,148,136,0.90)';
+            } else if (arEmulatedPose) {
+                statusEl.textContent = '📡 Initializing 3D tracking… move phone slowly in light';
+                statusEl.style.background = 'rgba(217,119,6,0.90)';
             } else if (gotPlaneHit) {
-                statusEl.textContent = '🟢 Flat surface detected — tap anywhere to lock!';
-                statusEl.style.background = 'rgba(22,163,74,0.90)';
+                statusEl.textContent = '🟢 Flat surface locked — tap anywhere to place!';
+                statusEl.style.background = 'rgba(22,163,74,0.92)';
             } else if (gotPointHit) {
-                statusEl.textContent = '🟡 Surface point detected — tap anywhere to place!';
+                statusEl.textContent = '🟡 Surface point detected — tap to place or scan table slowly';
                 statusEl.style.background = 'rgba(202,138,4,0.90)';
-            } else {
-                statusEl.textContent = '✅ Area detected — tap anywhere or 📍 Place!';
+            } else if (adaptiveReady) {
+                statusEl.textContent = '✅ Plain area ready — tap anywhere or 📍 Place!';
                 statusEl.style.background = 'rgba(22,163,74,0.88)';
+            } else {
+                statusEl.textContent = '🔍 Scanning flat surface… move phone slightly side-to-side';
+                statusEl.style.background = 'rgba(37,99,235,0.88)';
             }
         }
 
-        // Track real hardware XRAnchor pose when available, while guarding against extreme SLAM outliers
-        if (arPlacedGroup && arAnchor && arAnchor.anchorSpace && refSpace) {
+        // Only update anchor base pose from real solid-plane anchors (never noisy point anchors), clamping >20cm jumps
+        if (arPlacedGroup && arAnchorIsPlane && arAnchor && arAnchor.anchorSpace && refSpace) {
             try {
                 const aPose = frame.getPose(arAnchor.anchorSpace, refSpace);
                 if (aPose) {
@@ -4224,7 +4241,7 @@ renderer.setAnimationLoop(function (timestamp, frame) {
                         (ap.x - arAnchorBasePos.x) * (ap.x - arAnchorBasePos.x) +
                         (ap.y - arAnchorBasePos.y) * (ap.y - arAnchorBasePos.y) +
                         (ap.z - arAnchorBasePos.z) * (ap.z - arAnchorBasePos.z);
-                    if (jumpSq < 0.25) { // ignore > 0.5m single-frame glitch jumps
+                    if (jumpSq < 0.04) {
                         arAnchorBasePos.set(ap.x, ap.y, ap.z);
                     }
                 }
@@ -4484,6 +4501,10 @@ let xrHitTestSource  = null;
 let xrPointHitSource = null;
 let arLastHitResult  = null;
 let arPendingPlace   = false;
+let arPendingExplicit = false;
+let arAnchorIsPlane  = false;
+let arSessionStartMs = 0;
+let arAnchorToken    = 0;
 let arAnchor         = null;
 let arPlacedGroup    = null;
 let arContentPivot   = null;
@@ -4835,12 +4856,14 @@ function syncAROverlayControls() {
     const bs = document.getElementById('ar-mode-strip');
     const bp = document.getElementById('ar-btn-spin');
     const bd = document.getElementById('ar-btn-dragmode');
+    const bpl = document.getElementById('ar-btn-place');
     const bi = document.getElementById('ar-btn-info');
     const sr = document.getElementById('ar-scale-readout');
     const sp = document.getElementById('ar-stage-pill');
     if (bt) bt.classList.toggle('active', arDisplayMode === 'tablet');
     if (bs) bs.classList.toggle('active', arDisplayMode === 'strip');
     if (bp) bp.classList.toggle('active', arAutoSpin);
+    if (bpl) bpl.textContent = arPlacedGroup ? '📍 Re-Place' : '📍 Place';
     if (bd) {
         bd.textContent = arDragMode === 'move' ? '🖐 Drag: Move' : '🖐 Drag: Rotate';
         bd.classList.toggle('active', arDragMode === 'move');
@@ -5205,13 +5228,15 @@ async function placeMedicineAtPose(posVec, quatObj, anchorPromise = null, isPlan
         try { arAnchor.delete(); } catch (_) {}
         arAnchor = null;
     }
+    arAnchorIsPlane = Boolean(isPlaneHit);
+    const myAnchorTok = ++arAnchorToken;
     arPendingFrameAnchor = null;
     arMoveOffset.set(0, 0, 0);
     arAnchorBasePos.copy(posVec);
 
-    if (anchorPromise && typeof anchorPromise.then === 'function') {
+    if (isPlaneHit && anchorPromise && typeof anchorPromise.then === 'function') {
         anchorPromise.then(anc => {
-            if (!xrSession || !arPlacedGroup) {
+            if (!xrSession || !arPlacedGroup || myAnchorTok !== arAnchorToken) {
                 try { if (anc && anc.delete) anc.delete(); } catch (_) {}
                 return;
             }
@@ -5238,18 +5263,20 @@ async function placeMedicineAtPose(posVec, quatObj, anchorPromise = null, isPlan
     if (hintEl) {
         hintEl.textContent = isPlaneHit
             ? '🔒 Surface-anchored · Drag to rotate · Pinch up to 5.0×'
-            : '🔒 Locked in place · Drag to rotate · Pinch up to 5.0×';
+            : '🔒 Locked strictly in place · Drag to rotate · Pinch up to 5.0×';
         hintEl.style.opacity = '1';
     }
 }
 
-window.arPlaceAtReticle = function () {
+window.arPlaceAtReticle = function (explicitButton = false) {
     if (!xrSession) return;
+    if (arPlacedGroup && !explicitButton) return;
     const now = performance.now();
     if (now - arLastPlaceMs < 220) return;
     arLastPlaceMs = now;
     // Defer placement cleanly to the immediate next active XRFrame so hit.createAnchor() succeeds
     arPendingPlace = true;
+    arPendingExplicit = Boolean(explicitButton);
 };
 
 window.arSetDisplayMode = function (mode) {
@@ -5343,6 +5370,10 @@ window.arRemovePlaced = function () {
         try { arAnchor.delete(); } catch (_) {}
         arAnchor = null;
     }
+    arAnchorIsPlane = false;
+    arAnchorToken++;
+    arPendingPlace = false;
+    arPendingExplicit = false;
     if (arPlacedGroup) {
         scene.remove(arPlacedGroup);
         disposeARObjectSafe(arPlacedGroup);
@@ -5351,6 +5382,7 @@ window.arRemovePlaced = function () {
     if (arMixer) { arMixer.stopAllAction(); arMixer = null; }
     arContentPivot = null;
     arAtomCloudPts = null;
+    syncAROverlayControls();
     const hintEl = document.getElementById('ar-hint-bar');
     if (hintEl) hintEl.textContent = '👆 Tap anywhere on screen or 📍 Place to anchor medicine';
     const statusEl = document.getElementById('ar-status');
@@ -5508,7 +5540,7 @@ window.startAR = async function () {
         const configs = [
             { requiredFeatures: ['local'], optionalFeatures: ['hit-test', 'dom-overlay', 'anchors', 'light-estimation'], domOverlay: { root: overlayEl } },
             { requiredFeatures: ['local'], optionalFeatures: ['hit-test', 'dom-overlay'], domOverlay: { root: overlayEl } },
-            { optionalFeatures: ['local', 'hit-test'] }
+            { requiredFeatures: ['local'], optionalFeatures: ['hit-test', 'anchors'] }
         ];
 
         let lastErr = null;
@@ -5551,6 +5583,10 @@ window.startAR = async function () {
         arAtomCloudPts = null;
         arLastHitResult = null;
         arPendingPlace = false;
+        arPendingExplicit = false;
+        arAnchorIsPlane = false;
+        arSessionStartMs = performance.now();
+        arAnchorToken++;
         arAnchor = null;
         arPendingFrameAnchor = null;
         arSurfaceCalibrated = false;
