@@ -226,9 +226,17 @@
 
         const p = (async () => {
             try {
-                const fd = new FormData();
-                fd.append('image', file);
-                const res = await fetch(resolveUrl('/api/quality-check'), { method: 'POST', body: fd });
+                const uploadFile = typeof window.prepareUploadImageForApi === 'function'
+                    ? await window.prepareUploadImageForApi(file)
+                    : file;
+                const makeInit = () => {
+                    const fd = new FormData();
+                    fd.append('image', uploadFile);
+                    return { method: 'POST', body: fd };
+                };
+                const res = typeof window.fetchWithRetry502 === 'function'
+                    ? await window.fetchWithRetry502('/api/quality-check', makeInit)
+                    : await fetch(resolveUrl('/api/quality-check'), makeInit());
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const json = await res.json();
                 const q = json.quality;

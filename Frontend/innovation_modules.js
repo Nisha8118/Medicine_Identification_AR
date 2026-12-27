@@ -64,9 +64,17 @@ window.runCvWorkbenchAnalysis = async function (file) {
     const body = document.getElementById('cv-workbench-body');
     if (body) body.innerHTML = '<div style="font-size:0.78rem;color:var(--text-muted);">⏳ Running HOG/RGB visual similarity, Otsu segmentation, surface defect scan & OCR preprocessing…</div>';
     try {
-        const fd = new FormData();
-        fd.append('image', file);
-        const res = await fetch(resolveUrl('/api/cv/analyze'), { method: 'POST', body: fd, signal: cvState.ctrl.signal });
+        const uploadFile = typeof window.prepareUploadImageForApi === 'function'
+            ? await window.prepareUploadImageForApi(file)
+            : file;
+        const makeInit = () => {
+            const fd = new FormData();
+            fd.append('image', uploadFile);
+            return { method: 'POST', body: fd, signal: cvState.ctrl.signal };
+        };
+        const res = typeof window.fetchWithRetry502 === 'function'
+            ? await window.fetchWithRetry502('/api/cv/analyze', makeInit)
+            : await fetch(resolveUrl('/api/cv/analyze'), makeInit());
         if (!res.ok) throw new Error('HTTP ' + res.status);
         cvState.lastAnalysis = await res.json();
         cvState.ocrResult = null;
@@ -92,9 +100,18 @@ window.runMultiImageIdentification = async function () {
     const statusEl = document.getElementById('cv-multi-status');
     if (statusEl) statusEl.textContent = `⏳ Fusing predictions across ${files.length} uploaded views…`;
     try {
-        const fd = new FormData();
-        files.slice(0, 6).forEach(f => fd.append('images', f));
-        const res = await fetch(resolveUrl('/api/cv/predict-multi'), { method: 'POST', body: fd });
+        const prepared = [];
+        for (const f of files.slice(0, 6)) {
+            prepared.push(typeof window.prepareUploadImageForApi === 'function' ? await window.prepareUploadImageForApi(f) : f);
+        }
+        const makeInit = () => {
+            const fd = new FormData();
+            prepared.forEach(pf => fd.append('images', pf));
+            return { method: 'POST', body: fd };
+        };
+        const res = typeof window.fetchWithRetry502 === 'function'
+            ? await window.fetchWithRetry502('/api/cv/predict-multi', makeInit)
+            : await fetch(resolveUrl('/api/cv/predict-multi'), makeInit());
         if (!res.ok) throw new Error('HTTP ' + res.status);
         cvState.multiResult = await res.json();
         cvState.tab = 'multi';

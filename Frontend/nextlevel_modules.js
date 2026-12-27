@@ -57,11 +57,17 @@ window.runQualityIntelligence = async function (file) {
     qiState.lastSig = sig;
 
     try {
-        const fd = new FormData();
-        fd.append('image', file);
-        const res = await fetch(resolveUrl('/api/cv/quality-intelligence'), {
-            method: 'POST', body: fd, signal: qiState.ctrl.signal
-        });
+        const uploadFile = typeof window.prepareUploadImageForApi === 'function'
+            ? await window.prepareUploadImageForApi(file)
+            : file;
+        const makeInit = () => {
+            const fd = new FormData();
+            fd.append('image', uploadFile);
+            return { method: 'POST', body: fd, signal: qiState.ctrl.signal };
+        };
+        const res = typeof window.fetchWithRetry502 === 'function'
+            ? await window.fetchWithRetry502('/api/cv/quality-intelligence', makeInit)
+            : await fetch(resolveUrl('/api/cv/quality-intelligence'), makeInit());
         if (!res.ok) throw new Error('HTTP ' + res.status);
         qiState.data = await res.json();
         if (document.querySelector('#cv-tabs-row .cv-tab-btn.active')?.getAttribute('data-cvtab') === 'qualityintel') {

@@ -10,9 +10,9 @@ import base64
 import io
 import os
 import numpy as np
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw
 
-from features import extract_features
+from features import extract_features_from_rgb, open_bounded_rgb
 
 CALIBRATION_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "calibration_stats.npz")
 
@@ -30,13 +30,13 @@ def _load_calibration():
     return _CALIBRATION_CACHE
 
 
-def analyze_image_quality(image_path: str) -> dict:
+def analyze_image_quality(image_path: str, rgb_info=None) -> dict:
     """Assess sharpness, brightness, dynamic contrast, and pixel dimensions before/during classification."""
-    with Image.open(image_path) as im:
-        im = ImageOps.exif_transpose(im)
-        orig_w, orig_h = im.size
-        rgb = im.convert("RGB")
-        gray = np.asarray(rgb.convert("L").resize((256, 256), Image.Resampling.BILINEAR), dtype=np.float32)
+    if rgb_info is None:
+        rgb, orig_w, orig_h = open_bounded_rgb(image_path, max_dim=1024)
+    else:
+        rgb, orig_w, orig_h = rgb_info
+    gray = np.asarray(rgb.convert("L").resize((256, 256), Image.Resampling.BILINEAR), dtype=np.float32)
 
     lap = np.abs(
         gray[1:-1, 1:-1] * 4.0
@@ -110,18 +110,16 @@ def _relative_margin_strength(scores: np.ndarray) -> np.ndarray:
     return (exps / np.sum(exps)) * 100.0
 
 
-def _evaluate_tablet_manifold(model, image_path: str, quality: dict):
+def _evaluate_tablet_manifold(model, image_path: str, quality: dict, rgb_im=None):
     """Evaluate feature-space distance and visual document/uniform-screen guards without modifying the SVM."""
-    with Image.open(image_path) as im:
-        rgb = np.asarray(
-            ImageOps.exif_transpose(im).convert("RGB").resize((256, 256), Image.Resampling.BILINEAR),
-            dtype=np.float32,
-        )
+    if rgb_im is None:
+        rgb_im, _, _ = open_bounded_rgb(image_path, max_dim=1024)
+    rgb = np.asarray(rgb_im.resize((256, 256), Image.Resampling.BILINEAR), dtype=np.float32)
     near_white = float(np.mean(np.min(rgb, axis=2) > 242.0))
     near_black = float(np.mean(np.max(rgb, axis=2) < 12.0))
     flat_px = near_white + near_black
 
-    raw_feat = extract_features(image_path).astype(np.float64)
+    raw_feat = extract_features_from_rgb(rgb_im).astype(np.float64)
     scaler = model.named_steps["standardscaler"]
     svc = model.named_steps["linearsvc"]
     z = scaler.transform(raw_feat.reshape(1, -1))[0]
@@ -176,8 +174,9 @@ def _evaluate_tablet_manifold(model, image_path: str, quality: dict):
 
 def evaluate_tablet_prescan(model, image_path: str) -> dict:
     """Pre-scan gate: assesses image quality AND verifies image belongs to tablet/blister manifold before scanning."""
-    quality = analyze_image_quality(image_path)
-    m = _evaluate_tablet_manifold(model, image_path, quality)
+    rgb_info = open_bounded_rgb(image_path, max_dim=1024)
+    quality = analyze_image_quality(image_path, rgb_info=rgb_info)
+    m = _evaluate_tablet_manifold(model, image_path, quality, rgb_im=rgb_info[0])
     is_tablet = len(m["rejection_reasons"]) == 0
     return {
         "quality": quality,
@@ -195,8 +194,9 @@ def evaluate_tablet_prescan(model, image_path: str) -> dict:
 
 def evaluate_prediction_and_rejection(model, image_path: str) -> dict:
     """Run full diagnostic prediction: Quality + Tablet Rejection Guard + Top-3 Scores (only if accepted) + XAI."""
-    quality = analyze_image_quality(image_path)
-    m = _evaluate_tablet_manifold(model, image_path, quality)
+    rgb_info = open_bounded_rgb(image_path, max_dim=1024)
+    quality = analyze_image_quality(image_path, rgb_info=rgb_info)
+    m = _evaluate_tablet_manifold(model, image_path, quality, rgb_im=rgb_info[0])
     df_scores = m["df_scores"]
     classes = m["classes"]
     order = m["order"]
@@ -228,7 +228,7 @@ def evaluate_prediction_and_rejection(model, image_path: str) -> dict:
                 "relativeStrengthPct": round(float(rel_strength[cls_idx]), 1),
                 "scoreType": "LinearSVC hyperplane margin (uncalibrated; not calibrated probability)",
             })
-        explanation = build_linear_svm_explanation(model, image_path, m["z"], top_idx, top_class)
+        explanation = build_linear_svm_explanation(model, image_path, m["z"], top_idx, top_class, rgb_im=rgb_info[0])
         pred_med = top_class
         closest_med = top_class
 
@@ -293,7 +293,7 @@ def _vectorized_color_ramp(norm_grid: np.ndarray) -> np.ndarray:
     return rgba
 
 
-def build_linear_svm_explanation(model, image_path: str, z: np.ndarray, class_idx: int, class_name: str) -> dict:
+def build_linear_svm_explanation(model, image_path: str, z: np.ndarray, class_idx: int, class_name: str, rgb_im=None) -> dict:
     """
     Exact additive linear attribution for StandardScaler + LinearSVC on (HOG 8100-D + RGB Hist 48-D).
     HOG block size: 128x128 -> 16x16 cells (8x8 px) -> 15x15 blocks of (2x2x9 = 36 dims).
@@ -317,10 +317,10 @@ def build_linear_svm_explanation(model, image_path: str, z: np.ndarray, class_id
     hog_spatial = hog_grid / np.maximum(counts, 1.0)
 
     # Spatial color bin attribution over the 128x128 RGB image
-    with Image.open(image_path) as im:
-        im = ImageOps.exif_transpose(im)
-        rgb_128 = np.asarray(im.convert("RGB").resize((128, 128), Image.Resampling.BILINEAR), dtype=np.int32)
-        base_256 = im.convert("RGB").resize((256, 256), Image.Resampling.BILINEAR).convert("RGBA")
+    if rgb_im is None:
+        rgb_im, _, _ = open_bounded_rgb(image_path, max_dim=1024)
+    rgb_128 = np.asarray(rgb_im.resize((128, 128), Image.Resampling.BILINEAR), dtype=np.int32)
+    base_256 = rgb_im.resize((256, 256), Image.Resampling.BILINEAR).convert("RGBA")
 
     col_spatial = np.zeros((128, 128), dtype=np.float64)
     for ch in range(3):

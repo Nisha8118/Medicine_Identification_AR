@@ -8352,6 +8352,96 @@ function resetScanVisuals() {
 let _lastPreviewSig = '';
 let _lastPreviewAt = 0;
 
+// Shared mobile/high-MP image prep + resilient 502/503 retry helpers
+const _prepUploadCache = new Map();
+function _fileSig(file) {
+    return file ? `${file.name || ''}:${file.size || 0}:${file.lastModified || 0}` : '';
+}
+
+window.prepareUploadImageForApi = async function (file, maxDim = 1280) {
+    if (!file || !(file instanceof Blob)) return file;
+    const sig = _fileSig(file) + '@' + maxDim;
+    if (_prepUploadCache.has(sig)) return _prepUploadCache.get(sig);
+
+    const p = (async () => {
+        try {
+            let src = null;
+            let w = 0, h = 0;
+            if (typeof createImageBitmap === 'function') {
+                src = await createImageBitmap(file);
+                w = src.width; h = src.height;
+            } else {
+                const url = URL.createObjectURL(file);
+                try {
+                    src = await new Promise((resolve, reject) => {
+                        const img = new Image();
+                        img.onload = () => resolve(img);
+                        img.onerror = reject;
+                        img.src = url;
+                    });
+                    w = src.naturalWidth || src.width;
+                    h = src.naturalHeight || src.height;
+                } finally {
+                    URL.revokeObjectURL(url);
+                }
+            }
+            const maxSide = Math.max(w || 0, h || 0);
+            if (!maxSide || (maxSide <= maxDim && file.size <= 1200000)) {
+                if (src && typeof src.close === 'function') src.close();
+                return file;
+            }
+            const scale = Math.min(1, maxDim / maxSide);
+            const tw = Math.max(1, Math.round(w * scale));
+            const th = Math.max(1, Math.round(h * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = tw; canvas.height = th;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, tw, th);
+            ctx.drawImage(src, 0, 0, tw, th);
+            if (src && typeof src.close === 'function') src.close();
+            const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.88));
+            if (!blob) return file;
+            const base = (file.name || 'medicine_photo').replace(/\.[^.]+$/, '');
+            return new File([blob], base + '.jpg', { type: 'image/jpeg', lastModified: file.lastModified || Date.now() });
+        } catch (_) {
+            return file;
+        }
+    })();
+
+    if (_prepUploadCache.size >= 4) {
+        const firstKey = _prepUploadCache.keys().next().value;
+        _prepUploadCache.delete(firstKey);
+    }
+    _prepUploadCache.set(sig, p);
+    return p;
+};
+
+window.fetchWithRetry502 = async function (pathOrUrl, buildInit, onRetryStatus, maxRetries = 2) {
+    const resolved = galResolveUrl(pathOrUrl);
+    let lastErr = null;
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+            const res = await fetch(resolved, typeof buildInit === 'function' ? buildInit() : buildInit);
+            if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < maxRetries) {
+                if (typeof onRetryStatus === 'function') onRetryStatus(attempt + 1, maxRetries, res.status);
+                await new Promise(r => setTimeout(r, 1400 * (attempt + 1)));
+                continue;
+            }
+            return res;
+        } catch (err) {
+            lastErr = err;
+            if (err && err.name === 'AbortError') throw err;
+            if (attempt < maxRetries) {
+                if (typeof onRetryStatus === 'function') onRetryStatus(attempt + 1, maxRetries, 0);
+                await new Promise(r => setTimeout(r, 1400 * (attempt + 1)));
+                continue;
+            }
+        }
+    }
+    throw lastErr || new Error('Network connection interrupted while reaching server.');
+};
+
 function showPreview(file) {
     if (!file) return;
     const sig = `${file.name}:${file.size}:${file.lastModified}`;
@@ -8368,15 +8458,22 @@ function showPreview(file) {
         document.getElementById('preview-img').src = e.target.result;
         document.getElementById('preview-name').textContent = file.name;
         document.getElementById('preview-container').style.display = 'block';
-        if (window.runPreClassificationQualityCheck) {
-            window.runPreClassificationQualityCheck(file, e.target.result, file.name);
-        }
-        if (window.runCvWorkbenchAnalysis) {
-            window.runCvWorkbenchAnalysis(file);
-        }
-        if (window.runQualityIntelligence) {
-            window.runQualityIntelligence(file);
-        }
+
+        // Prepare upload once & stagger heavy endpoints sequentially so 512MB Render container never bursts concurrently
+        const prepPromise = window.prepareUploadImageForApi ? window.prepareUploadImageForApi(file) : Promise.resolve(file);
+        const qPromise = window.runPreClassificationQualityCheck
+            ? Promise.resolve(window.runPreClassificationQualityCheck(file, e.target.result, file.name))
+            : prepPromise;
+        qPromise.catch(() => null).finally(() => {
+            if (_lastPreviewSig !== sig) return;
+            const cvP = window.runCvWorkbenchAnalysis
+                ? Promise.resolve(window.runCvWorkbenchAnalysis(file)).catch(() => null)
+                : Promise.resolve();
+            cvP.finally(() => {
+                if (_lastPreviewSig !== sig) return;
+                if (window.runQualityIntelligence) window.runQualityIntelligence(file);
+            });
+        });
     };
     reader.readAsDataURL(file);
 }
@@ -8419,6 +8516,8 @@ async function predictMedicine() {
     resetScanVisuals();
 
     try {
+        const uploadFile = window.prepareUploadImageForApi ? await window.prepareUploadImageForApi(file) : file;
+
         // 1. Pre-scan Tablet-Only Gate BEFORE scanning animation starts
         let gateObj = null;
         if (typeof window.getTabletGateState === 'function') {
@@ -8432,9 +8531,19 @@ async function predictMedicine() {
             }
         }
         if (!gateObj) {
-            const qFd = new FormData();
-            qFd.append('image', file);
-            const qRes = await fetch(galResolveUrl('/api/quality-check'), { method: 'POST', body: qFd });
+            const qRes = window.fetchWithRetry502
+                ? await window.fetchWithRetry502('/api/quality-check', () => {
+                    const qFd = new FormData();
+                    qFd.append('image', uploadFile);
+                    return { method: 'POST', body: qFd };
+                }, (attempt, maxR) => {
+                    btn.innerHTML = `<span class="spinner"></span>Server waking (${attempt}/${maxR})…`;
+                })
+                : await (() => {
+                    const qFd = new FormData();
+                    qFd.append('image', uploadFile);
+                    return fetch(galResolveUrl('/api/quality-check'), { method: 'POST', body: qFd });
+                })();
             if (qRes.ok) {
                 const qJson = await qRes.json();
                 gateObj = qJson.tabletGate || null;
@@ -8481,11 +8590,27 @@ async function predictMedicine() {
         rb.style.color = '#ffffff';
         rs.textContent = 'Processing uploaded tablet image with SVM classifier…';
 
-        const fd = new FormData();
-        fd.append('image', file);
-
-        const res  = await fetch(galResolveUrl('/predict'), { method: 'POST', body: fd });
-        if (!res.ok) throw new Error('Server error ' + res.status);
+        const res = window.fetchWithRetry502
+            ? await window.fetchWithRetry502('/predict', () => {
+                const fd = new FormData();
+                fd.append('image', uploadFile);
+                return { method: 'POST', body: fd };
+            }, (attempt, maxR, st) => {
+                rs.textContent = `⏳ Server warming up (${st ? 'HTTP ' + st : 'network'}) — retrying scan (${attempt}/${maxR})…`;
+            })
+            : await (() => {
+                const fd = new FormData();
+                fd.append('image', uploadFile);
+                return fetch(galResolveUrl('/predict'), { method: 'POST', body: fd });
+            })();
+        if (!res.ok) {
+            let errMsg = 'Server error ' + res.status;
+            try {
+                const ej = await res.json();
+                if (ej && ej.error) errMsg = ej.error;
+            } catch (_) {}
+            throw new Error(errMsg);
+        }
         const data = await res.json();
         if (!data || !data.predicted_medicine) {
             throw new Error(data && data.error ? data.error : 'Invalid prediction response from server');

@@ -1,6 +1,8 @@
 import os
+import gc
 import subprocess
 import tempfile
+import threading
 import joblib
 from flask import Flask, request, jsonify, send_from_directory, redirect, send_file
 from flask_cors import CORS
@@ -32,8 +34,16 @@ TABLET_BLEND = os.path.join(BLENDER_DIR, "tablet_scene.blend")
 STRIP_BLEND  = os.path.join(BLENDER_DIR, "strip_scene.blend")
 
 app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path='/static')
-app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 24 * 1024 * 1024
 CORS(app)
+
+# Bound concurrent heavy image decodes/SKImage transforms to protect 512MB cloud RAM
+_IMAGE_WORK_SEM = threading.Semaphore(2)
+
+
+@app.errorhandler(413)
+def handle_payload_too_large(_err):
+    return jsonify({"error": "Uploaded image is too large (max 24 MB). Please crop or retry."}), 413
 
 model = joblib.load(MODEL_PATH)
 
@@ -90,7 +100,9 @@ def quality_check():
     tmp_path = None
     try:
         tmp_path = _save_temp_upload(file)
-        return jsonify(evaluate_tablet_prescan(model, tmp_path))
+        with _IMAGE_WORK_SEM:
+            res = evaluate_tablet_prescan(model, tmp_path)
+        return jsonify(res)
     except Exception as exc:
         return jsonify({"error": f"Failed to inspect image quality: {exc}"}), 400
     finally:
@@ -113,7 +125,8 @@ def predict():
     tmp_path = None
     try:
         tmp_path = _save_temp_upload(file)
-        result = evaluate_prediction_and_rejection(model, tmp_path)
+        with _IMAGE_WORK_SEM:
+            result = evaluate_prediction_and_rejection(model, tmp_path)
         return jsonify(result)
     except Exception as exc:
         return jsonify({"error": f"Failed to process image: {exc}"}), 400
@@ -123,6 +136,7 @@ def predict():
                 os.remove(tmp_path)
             except OSError:
                 pass
+        gc.collect()
 
 # ── Open Blender with the predicted medicine scene (or 5-medicine showcase) ──
 MEDICINE_KEYS = {
@@ -413,8 +427,9 @@ def cv_analyze_image():
     tmp_path = None
     try:
         tmp_path = _save_temp_upload(file)
-        sim = visual_similarity_search(model, tmp_path)
-        seg = segment_tablet_and_defects(tmp_path)
+        with _IMAGE_WORK_SEM:
+            sim = visual_similarity_search(model, tmp_path)
+            seg = segment_tablet_and_defects(tmp_path)
         return jsonify({"similarity": sim, **seg})
     except Exception as exc:
         return jsonify({"error": f"CV analysis failed: {exc}"}), 400
@@ -424,6 +439,7 @@ def cv_analyze_image():
                 os.remove(tmp_path)
             except OSError:
                 pass
+        gc.collect()
 
 
 @app.route("/api/cv/ocr-match", methods=["POST"])
@@ -444,7 +460,9 @@ def cv_predict_multi():
     try:
         for f in files[:6]:
             tmp_items.append((_save_temp_upload(f), f.filename))
-        return jsonify(multi_image_predict(model, tmp_items))
+        with _IMAGE_WORK_SEM:
+            res = multi_image_predict(model, tmp_items)
+        return jsonify(res)
     except Exception as exc:
         return jsonify({"error": f"Multi-image prediction failed: {exc}"}), 400
     finally:
@@ -454,6 +472,7 @@ def cv_predict_multi():
                     os.remove(tp)
                 except OSError:
                     pass
+        gc.collect()
 
 
 @app.route("/api/cv/ref-sample/<slug>")
@@ -541,7 +560,9 @@ def cv_quality_intelligence():
     tmp_path = None
     try:
         tmp_path = _save_temp_upload(file)
-        return jsonify(quality_intelligence_inspect(model, tmp_path))
+        with _IMAGE_WORK_SEM:
+            res = quality_intelligence_inspect(model, tmp_path)
+        return jsonify(res)
     except Exception as exc:
         return jsonify({"error": f"Quality intelligence analysis failed: {exc}"}), 400
     finally:
@@ -550,6 +571,7 @@ def cv_quality_intelligence():
                 os.remove(tmp_path)
             except OSError:
                 pass
+        gc.collect()
 
 
 @app.route("/api/assistant/ask", methods=["POST"])

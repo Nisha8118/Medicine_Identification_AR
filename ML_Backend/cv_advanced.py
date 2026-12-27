@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 from scipy import ndimage
 from skimage import color, filters, measure, morphology
 
-from features import extract_features
+from features import extract_features, extract_features_from_rgb, open_bounded_rgb
 from ai_diagnostics import CALIBRATION_PATH, evaluate_prediction_and_rejection
 
 REF_SAMPLES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "ref_samples")
@@ -115,9 +115,8 @@ def segment_tablet_and_defects(image_path: str) -> dict:
     Segment tablet/blister foreground ROI, inspect surface uniformity & anomalies,
     and generate an OCR-enhanced contrast grayscale image.
     """
-    with Image.open(image_path) as im:
-        rgb = ImageOps.exif_transpose(im).convert("RGB")
-        work = rgb.resize((256, 256), Image.Resampling.BILINEAR)
+    rgb, rw, rh = open_bounded_rgb(image_path, max_dim=1024)
+    work = rgb.resize((256, 256), Image.Resampling.BILINEAR)
 
     arr = np.asarray(work, dtype=np.float32)
     gray = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
@@ -209,20 +208,19 @@ def segment_tablet_and_defects(image_path: str) -> dict:
     ImageDraw.Draw(defect_pil).rectangle([minc, minr, maxc, maxr], outline=(34, 211, 238), width=2)
     defect_url = _img_to_data_url(defect_pil, "PNG")
 
-    # OCR-enhanced contrast grayscale image inside foreground bounding box
-    with Image.open(image_path) as raw_im:
-        rw, rh = raw_im.size
-        crop_box = (
-            max(0, int(minc / 256.0 * rw) - 8),
-            max(0, int(minr / 256.0 * rh) - 8),
-            min(rw, int(maxc / 256.0 * rw) + 8),
-            min(rh, int(maxr / 256.0 * rh) + 8),
-        )
-        ocr_crop = raw_im.convert("L").crop(crop_box)
-        if max(ocr_crop.size) < 640:
-            scale = 640.0 / max(1, max(ocr_crop.size))
-            ocr_crop = ocr_crop.resize((int(ocr_crop.width * scale), int(ocr_crop.height * scale)), Image.Resampling.BICUBIC)
-        ocr_crop = ImageEnhance.Contrast(ocr_crop).enhance(1.65).filter(ImageFilter.SHARPEN)
+    # OCR-enhanced contrast grayscale image inside bounded foreground bounding box
+    brw, brh = rgb.size
+    crop_box = (
+        max(0, int(minc / 256.0 * brw) - 8),
+        max(0, int(minr / 256.0 * brh) - 8),
+        min(brw, int(maxc / 256.0 * brw) + 8),
+        min(brh, int(maxr / 256.0 * brh) + 8),
+    )
+    ocr_crop = rgb.convert("L").crop(crop_box)
+    if max(ocr_crop.size) < 640:
+        scale = 640.0 / max(1, max(ocr_crop.size))
+        ocr_crop = ocr_crop.resize((int(ocr_crop.width * scale), int(ocr_crop.height * scale)), Image.Resampling.BICUBIC)
+    ocr_crop = ImageEnhance.Contrast(ocr_crop).enhance(1.65).filter(ImageFilter.SHARPEN)
     ocr_url = _img_to_data_url(ocr_crop, "PNG")
 
     return {
@@ -401,10 +399,10 @@ def quality_intelligence_inspect(model, image_path: str) -> dict:
       - Blister pocket & missing/punched cavity optical screening + visual overlay
     """
     base_cv = segment_tablet_and_defects(image_path)
+    rgb_im, _, _ = open_bounded_rgb(image_path, max_dim=1024)
     sim = visual_similarity_search(model, image_path)
 
-    with Image.open(image_path) as im:
-        work = ImageOps.exif_transpose(im).convert("RGB").resize((256, 256), Image.Resampling.BILINEAR)
+    work = rgb_im.resize((256, 256), Image.Resampling.BILINEAR)
     arr_u8 = np.asarray(work, dtype=np.uint8)
     arr = arr_u8.astype(np.float32) / 255.0
     gray = 0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2]
@@ -469,6 +467,9 @@ def quality_intelligence_inspect(model, image_path: str) -> dict:
     fg_in = morphology.erosion(fg_mask, morphology.disk(3))
     if not np.any(fg_in):
         fg_in = fg_mask
+    if not np.any(fg_in):
+        fg_in = np.zeros_like(fg_mask, dtype=bool)
+        fg_in[24:232, 24:232] = True
     g_smooth = ndimage.gaussian_filter(gray, sigma=2.2) - ndimage.gaussian_filter(gray, sigma=9.5)
     local_vals = g_smooth[fg_in]
     filled_cand_mask = fg_in & (g_smooth > np.percentile(local_vals, 84))
