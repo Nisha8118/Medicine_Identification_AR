@@ -4088,7 +4088,43 @@ renderer.setAnimationLoop(function (timestamp, frame) {
     if ((galleryActive || idHidden) && !xrSession) return;
     // ---- WebXR AR logic ----
     if (xrSession && frame) {
+        arLastXRFrame = frame;
         const refSpace = renderer.xr.getReferenceSpace();
+        if (refSpace) {
+            try {
+                const vp = frame.getViewerPose(refSpace);
+                if (vp && vp.transform) {
+                    const p = vp.transform.position;
+                    const o = vp.transform.orientation;
+                    arLastCamPos.set(p.x, p.y, p.z);
+                    arLastCamDir.set(0, 0, -1).applyQuaternion(new THREE.Quaternion(o.x, o.y, o.z, o.w)).normalize();
+                    if (!arSurfaceCalibrated) {
+                        arEstSurfaceY = p.y - 0.34;
+                        arSurfaceCalibrated = true;
+                    }
+                }
+            } catch (_) {}
+
+            if (arPendingFrameAnchor && typeof frame.createAnchor === 'function' && typeof XRRigidTransform === 'function') {
+                const req = arPendingFrameAnchor;
+                arPendingFrameAnchor = null;
+                try {
+                    const xform = new XRRigidTransform(
+                        { x: req.pos.x, y: req.pos.y, z: req.pos.z, w: 1 },
+                        { x: req.quat.x, y: req.quat.y, z: req.quat.z, w: req.quat.w }
+                    );
+                    frame.createAnchor(xform, refSpace).then(anc => {
+                        if (!xrSession) { try { anc.delete(); } catch (_) {} return; }
+                        if (arAnchor && typeof arAnchor.delete === 'function') {
+                            try { arAnchor.delete(); } catch (_) {}
+                        }
+                        arAnchor = anc;
+                    }).catch(() => {});
+                } catch (_) {}
+            }
+        }
+
+        let gotRealHit = false;
         if (xrHitTestSource && refSpace) {
             try {
                 const hitTestResults = frame.getHitTestResults(xrHitTestSource);
@@ -4096,7 +4132,9 @@ renderer.setAnimationLoop(function (timestamp, frame) {
                     const hit  = hitTestResults[0];
                     const pose = hit.getPose(refSpace);
                     if (pose) {
+                        gotRealHit = true;
                         arLastHitResult = hit;
+                        arEstSurfaceY = pose.transform.position.y;
                         reticle.visible = true;
                         reticle.matrix.fromArray(pose.transform.matrix);
                         const statusEl = document.getElementById('ar-status');
@@ -4107,19 +4145,31 @@ renderer.setAnimationLoop(function (timestamp, frame) {
                             statusEl.style.background = 'rgba(22,163,74,0.88)';
                         }
                     }
-                } else {
-                    arLastHitResult = null;
-                    reticle.visible = false;
-                    const statusEl = document.getElementById('ar-status');
-                    if (statusEl) {
-                        statusEl.textContent = arPlacedGroup
-                            ? '📌 Anchored on surface · Drag to inspect, pinch to zoom'
-                            : '🔍 Move phone slowly over a well-lit flat surface…';
-                        statusEl.style.background = arPlacedGroup ? 'rgba(13,148,136,0.88)' : 'rgba(37,99,235,0.88)';
-                    }
                 }
-            } catch (_) {
-                reticle.visible = false;
+            } catch (_) {}
+        }
+
+        // Adaptive spatial reticle so ANY place (even plain tables, blankets, or walls) is detected immediately
+        if (!gotRealHit) {
+            arLastHitResult = null;
+            const smartPos = new THREE.Vector3();
+            if (arLastCamDir.y < -0.16) {
+                const rayDist = THREE.MathUtils.clamp((arEstSurfaceY - arLastCamPos.y) / arLastCamDir.y, 0.30, 1.35);
+                smartPos.copy(arLastCamPos).addScaledVector(arLastCamDir, rayDist);
+            } else {
+                smartPos.copy(arLastCamPos).addScaledVector(arLastCamDir, 0.55);
+            }
+            const yaw = Math.atan2(arLastCamDir.x, arLastCamDir.z);
+            const smartQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0, 'YXZ'));
+            reticle.matrix.compose(smartPos, smartQuat, new THREE.Vector3(1, 1, 1));
+            reticle.visible = true;
+
+            const statusEl = document.getElementById('ar-status');
+            if (statusEl) {
+                statusEl.textContent = arPlacedGroup
+                    ? '📌 Anchored · Drag to inspect · Tap 📍 Place to move'
+                    : '✅ Area detected — tap anywhere or 📍 Place!';
+                statusEl.style.background = arPlacedGroup ? 'rgba(13,148,136,0.88)' : 'rgba(22,163,74,0.88)';
             }
         }
         // Keep placed model anchored to WebXR anchor when supported
@@ -4392,6 +4442,13 @@ let arAnchorBasePos  = new THREE.Vector3(0, 0, -0.5);
 let arRenderToken    = 0;
 let arSavedShadowOn  = true;
 let arSavedPixelRatio = 1;
+let arLastXRFrame    = null;
+let arPendingFrameAnchor = null;
+let arLastCamPos     = new THREE.Vector3(0, 0, 0);
+let arLastCamDir     = new THREE.Vector3(0, -0.35, -1).normalize();
+let arEstSurfaceY    = -0.34;
+let arSurfaceCalibrated = false;
+let arLastPlaceMs    = 0;
 const arSciGlbCache  = new Map();
 const arMolApiCache  = new Map();
 let arShadowTexCache = null;
@@ -4991,6 +5048,12 @@ async function placeMedicineAtPose(posVec, quatObj, hitObj = null) {
         } catch (_) {
             arAnchor = null;
         }
+    } else {
+        // Request a spatial frame-anchor on the next XR frame so even adaptive-area placement locks in 6DoF space
+        arPendingFrameAnchor = {
+            pos: posVec.clone(),
+            quat: quatObj ? quatObj.clone() : new THREE.Quaternion(),
+        };
     }
 
     arMoveOffset.set(0, 0, 0);
@@ -5020,6 +5083,10 @@ async function placeMedicineAtPose(posVec, quatObj, hitObj = null) {
 
 window.arPlaceAtReticle = function () {
     if (!xrSession) return;
+    const now = performance.now();
+    if (now - arLastPlaceMs < 220) return;
+    arLastPlaceMs = now;
+
     if (reticle && reticle.visible) {
         const m = reticle.matrix.clone();
         const p = new THREE.Vector3().setFromMatrixPosition(m);
@@ -5027,17 +5094,19 @@ window.arPlaceAtReticle = function () {
         placeMedicineAtPose(p, q, arLastHitResult);
         return;
     }
-    // Fallback forward placement when hit-test hasn't locked a plane yet
-    const camPos = new THREE.Vector3();
-    const camDir = new THREE.Vector3();
-    camera.getWorldPosition(camPos);
-    camera.getWorldDirection(camDir);
-    camDir.y = 0;
-    if (camDir.lengthSq() < 1e-4) camDir.set(0, 0, -1);
-    camDir.normalize();
-    const fallbackPos = camPos.clone().addScaledVector(camDir, 0.48);
-    fallbackPos.y = camPos.y - 0.16;
-    placeMedicineAtPose(fallbackPos, null, null);
+    // Forward spatial placement from latest tracked WebXR pose
+    const fwd = arLastCamDir.clone();
+    if (fwd.lengthSq() < 1e-4) {
+        camera.getWorldDirection(fwd);
+    }
+    fwd.normalize();
+    const fallbackPos = arLastCamPos.clone().addScaledVector(fwd, 0.52);
+    if (fwd.y < -0.15) {
+        fallbackPos.y = arLastCamPos.y - 0.28;
+    }
+    const yaw = Math.atan2(fwd.x, fwd.z);
+    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0, 'YXZ'));
+    placeMedicineAtPose(fallbackPos, q, null);
 };
 
 window.arSetDisplayMode = function (mode) {
@@ -5115,11 +5184,11 @@ window.arRemovePlaced = function () {
     arContentPivot = null;
     arAtomCloudPts = null;
     const hintEl = document.getElementById('ar-hint-bar');
-    if (hintEl) hintEl.textContent = '👆 Tap a detected surface to place medicine';
+    if (hintEl) hintEl.textContent = '👆 Tap anywhere on screen or 📍 Place to anchor medicine';
     const statusEl = document.getElementById('ar-status');
     if (statusEl) {
-        statusEl.textContent = '🔍 Move phone slowly over a flat surface…';
-        statusEl.style.background = 'rgba(37,99,235,0.88)';
+        statusEl.textContent = '✅ Area ready — tap anywhere or 📍 Place!';
+        statusEl.style.background = 'rgba(22,163,74,0.88)';
     }
 };
 
@@ -5207,8 +5276,8 @@ window.arSwitchMedicine = function (medName) {
 
     layer.addEventListener('touchend', ev => {
         if (!xrSession) return;
-        if (ev.touches.length === 0 && totalMove < 12 && (performance.now() - touchStartMs) < 260) {
-            if (reticle && reticle.visible) window.arPlaceAtReticle();
+        if (ev.touches.length === 0 && totalMove < 14 && (performance.now() - touchStartMs) < 320) {
+            if (!arPlacedGroup) window.arPlaceAtReticle();
         }
     }, { passive: true });
 })();
@@ -5293,6 +5362,9 @@ window.startAR = async function () {
         arAtomCloudPts = null;
         arLastHitResult = null;
         arAnchor = null;
+        arPendingFrameAnchor = null;
+        arSurfaceCalibrated = false;
+        arLastPlaceMs = 0;
 
         overlayEl.classList.add('active');
         updateARLabel();
@@ -5303,15 +5375,20 @@ window.startAR = async function () {
 
         try {
             const viewerSpace = await xrSession.requestReferenceSpace('viewer');
-            xrHitTestSource = await xrSession.requestHitTestSource({ space: viewerSpace });
-        } catch (htErr) {
-            console.warn('Hit-test not available, using manual front placement fallback:', htErr);
-            xrHitTestSource = null;
-            const statusEl = document.getElementById('ar-status');
-            if (statusEl) {
-                statusEl.textContent = '📐 Hit-test unavailable — tap 📍 Place to anchor in front of you';
-                statusEl.style.background = 'rgba(217,119,6,0.9)';
+            const hitOptions = [
+                { space: viewerSpace, entityTypes: ['point', 'plane', 'mesh'] },
+                { space: viewerSpace, entityTypes: ['plane', 'point'] },
+                { space: viewerSpace },
+            ];
+            for (const opt of hitOptions) {
+                try {
+                    xrHitTestSource = await xrSession.requestHitTestSource(opt);
+                    if (xrHitTestSource) break;
+                } catch (_) {}
             }
+        } catch (htErr) {
+            console.warn('Hit-test not available, using adaptive spatial placement:', htErr);
+            xrHitTestSource = null;
         }
 
         if (activeGroup) activeGroup.visible = false;
@@ -5355,9 +5432,9 @@ window.exitAR = function () {
 
 function onARTap() {
     if (!xrSession) return;
-    if (reticle && reticle.visible) {
+    if (!arPlacedGroup) {
         window.arPlaceAtReticle();
-    } else if (!xrHitTestSource && !arPlacedGroup) {
+    } else if (reticle && reticle.visible && arLastHitResult) {
         window.arPlaceAtReticle();
     }
 }
