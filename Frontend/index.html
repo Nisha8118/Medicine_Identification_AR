@@ -1550,34 +1550,11 @@
         <span class="gallery-hero-tag">Blender 5.2 · Three.js AnimationMixer</span>
     </div>
 
-    <!-- 3D Pharmaceutical Laboratory 4-SubView Switcher -->
+    <!-- 3D Pharmaceutical Laboratory 3-SubView Switcher -->
     <div class="lab3d-subnav" id="lab3d-subnav" role="tablist" aria-label="3D Laboratory Views">
         <button type="button" class="res-subtab active" id="lab3d-btn-gallery"    data-lab3d="gallery"    onclick="window.switch3DLabSubView('gallery')">🎬 3D Gallery &amp; 9-Stage Explorer</button>
-        <button type="button" class="res-subtab"        id="lab3d-btn-twin"       data-lab3d="twin"       onclick="window.switch3DLabSubView('twin')">🧬 Digital Twin Studio</button>
-        <button type="button" class="res-subtab"        id="lab3d-btn-virtuallab" data-lab3d="virtuallab" onclick="window.switch3DLabSubView('virtuallab')">🧪 Virtual Lab &amp; 7 QC Sims</button>
+        <button type="button" class="res-subtab"        id="lab3d-btn-virtuallab" data-lab3d="virtuallab" onclick="window.switch3DLabSubView('virtuallab')">🏭 Virtual Pharmaceutical Lab</button>
         <button type="button" class="res-subtab"        id="lab3d-btn-multimed"   data-lab3d="multimed"   onclick="window.switch3DLabSubView('multimed')">💊 Multi-Medicine 3D Lab</button>
-    </div>
-
-    <!-- SUB-VIEW 2: DIGITAL TWIN STUDIO -->
-    <div class="card hidden" id="digital-twin-view" style="margin-bottom:20px;">
-        <div class="gal-viewer-topbar" style="margin-bottom:10px;">
-            <div>
-                <h2 style="font-size:1.18rem;color:var(--navy);margin:0;">🧬 Synchronized Pharmaceutical Digital Twin Studio</h2>
-                <p style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">
-                    Unified 3D tablet &amp; strip geometry, verified ingredients, chemical formulas, manufacturing stages &amp; parametric QC metrics
-                </p>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="twin-mode-row">
-                <button type="button" class="btn-gal-ctrl active" data-twinmode="tablet" onclick="window.setDigitalTwinModelMode('tablet')">💊 Tablet</button>
-                <button type="button" class="btn-gal-ctrl"        data-twinmode="strip"  onclick="window.setDigitalTwinModelMode('strip')">📦 Blister Strip</button>
-                <button type="button" class="btn-gal-ctrl"        data-twinmode="cross"  onclick="window.setDigitalTwinModelMode('cross')">🔬 Illustrative Cut</button>
-            </div>
-        </div>
-        <div class="med-pill-strip" id="twin-med-pills" style="margin-bottom:12px;"></div>
-        <div class="twin-layout">
-            <div id="twin-canvas-wrap" class="twin-canvas-box"></div>
-            <div id="twin-synced-info" style="font-size:0.79rem;line-height:1.5;">Select a medicine to inspect its synchronized Digital Twin.</div>
-        </div>
     </div>
 
     <!-- SUB-VIEW 4: MULTI-MEDICINE SHARED 3D LABORATORY -->
@@ -1947,9 +1924,9 @@
     <div class="card hidden" id="virtual-lab-card" style="margin-top:22px;">
         <div class="gal-viewer-topbar" style="margin-bottom:8px;">
             <div>
-                <h2 style="font-size:1.18rem;color:var(--navy);margin:0;">🏭 Virtual Pharmaceutical Laboratory (6 Equipment Stations + 7 QC Simulations)</h2>
+                <h2 style="font-size:1.18rem;color:var(--navy);margin:0;">🏭 Virtual Pharmaceutical Laboratory (6 Equipment Stations)</h2>
                 <p style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">
-                    Interactive Blender 5.2 equipment suite &amp; parametric Quality Control laboratory experiments
+                    Interactive Blender 5.2 pharmaceutical manufacturing &amp; inspection equipment suite
                 </p>
             </div>
             <a class="btn-download-blend" id="vlab-btn-download" href="#" download style="display:none;">
@@ -1966,45 +1943,6 @@
                     <span>Loading Virtual Pharmaceutical Lab 3D scene…</span>
                 </div>
             </div>
-        </div>
-
-        <hr style="border:none;border-top:1px solid var(--border);margin:20px 0 16px;" />
-        <div class="gal-viewer-topbar" style="margin-bottom:10px;">
-            <div>
-                <h3 style="font-size:1.05rem;color:var(--navy);margin:0;">🧪 7 Interactive Pharmaceutical QC Simulations</h3>
-                <p style="font-size:0.75rem;color:#b45309;margin:3px 0 0;font-weight:600;">
-                    ⚠️ Educational Parametric Simulation — NOT measured batch QC / compendial test data
-                </p>
-            </div>
-            <select id="qc-sim-med-select" aria-label="Select medicine for QC simulation" onchange="window.selectVLabSimMed(this.value)" style="padding:6px 12px;border-radius:8px;border:1px solid var(--border);font-size:0.80rem;">
-                <option value="Acemiz">Acemiz</option>
-                <option value="Meftal 250 DT">Meftal 250 DT</option>
-                <option value="Melecobalamine">Melecobalamine</option>
-                <option value="Montair">Montair</option>
-                <option value="Zincovit">Zincovit</option>
-            </select>
-        </div>
-        <div class="med-pill-strip" id="qc-sim-pills"></div>
-        <div class="qc-sim-grid">
-            <div>
-                <div class="qc-slider-row">
-                    <div style="display:flex;justify-content:space-between;">
-                        <label id="qc-p1-label" for="qc-p1-slider">Parameter 1</label>
-                        <strong id="qc-p1-val">—</strong>
-                    </div>
-                    <input type="range" id="qc-p1-slider" min="0" max="100" value="50" oninput="window.onQcParamChange()" />
-                </div>
-                <div class="qc-slider-row">
-                    <div style="display:flex;justify-content:space-between;">
-                        <label id="qc-p2-label" for="qc-p2-slider">Parameter 2</label>
-                        <strong id="qc-p2-val">—</strong>
-                    </div>
-                    <input type="range" id="qc-p2-slider" min="0" max="100" value="50" oninput="window.onQcParamChange()" />
-                </div>
-                <div id="qc-sim-readout" style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:0.79rem;line-height:1.5;margin-bottom:10px;"></div>
-                <canvas id="qc-sim-chart" width="460" height="190" style="width:100%;max-height:190px;border-radius:10px;border:1px solid var(--border);background:#0f172a;"></canvas>
-            </div>
-            <div id="qc-sim-canvas-wrap" class="qc-sim-canvas-box"></div>
         </div>
     </div>
 </section>
@@ -5632,8 +5570,8 @@ function ensureGalleryRenderer() {
     galScene.background = new THREE.Color(0x0d1729);
     galScene.fog = new THREE.FogExp2(0x0d1729, 0.035);
 
-    galCamera = new THREE.PerspectiveCamera(42, w / h, 0.05, 160);
-    galCamera.position.set(0.25, 1.0, 4.4);
+    galCamera = new THREE.PerspectiveCamera(42, w / h, 0.05, 220);
+    galCamera.position.set(0.25, 1.0, 4.8);
 
     galRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'low-power' });
     galRenderer.setSize(w, h);
@@ -5691,8 +5629,8 @@ function ensureGalleryRenderer() {
     galControls = new OrbitControls(galCamera, galRenderer.domElement);
     galControls.enableDamping = true;
     galControls.dampingFactor = 0.08;
-    galControls.minDistance = 1.6;
-    galControls.maxDistance = 16.0;
+    galControls.minDistance = 1.2;
+    galControls.maxDistance = 38.0;
     galControls.addEventListener('start', () => {
         galRotate360 = false;
         syncGalleryControlStates();
@@ -6018,41 +5956,7 @@ window.loadGalleryAnimation = function (glbUrl, meta) {
                 });
             });
 
-            // Frame camera smoothly based on animation category, redesign duration & medicine height
             const clipDur = (gltf.animations && gltf.animations[0]) ? (gltf.animations[0].duration || 1.0) : 1.0;
-            const isRedesignedSci = (meta.animId === 'Composition' || meta.animId === 'CrossSection') && clipDur >= 11.0;
-            const isClose = meta.animId === 'TabletRotation' || (meta.animId === 'CrossSection' && !isRedesignedSci);
-            const isTallStrip = meta.medName === 'Meftal 250 DT';
-            let camZ = isClose ? 4.2 : (isTallStrip ? 8.6 : 7.4);
-            let camY = isClose ? 0.95 : 1.15;
-            let tgtY = meta.animId === 'Cinematic' ? -0.20 : 0;
-            if (isRedesignedSci) {
-                camZ = meta.animId === 'Composition' ? 9.2 : 7.8;
-                camY = 1.35;
-                tgtY = 0.25;
-            } else if (meta.animId === 'CinematicReveal') {
-                camZ = 5.4;
-                camY = 1.05;
-                tgtY = 0.15;
-            } else if (meta.animId === 'XRay') {
-                camZ = 8.4;
-                camY = 1.45;
-                tgtY = 0.25;
-            } else if (meta.animId === 'Journey') {
-                camZ = 8.8;
-                camY = 1.50;
-                tgtY = 0.25;
-            } else if (meta.animId === 'Manufacturing') {
-                camZ = 8.8;
-                camY = 1.45;
-                tgtY = 0.20;
-            }
-            window._galDefaultCam = [isRedesignedSci ? 0.1 : 0.25, camY, camZ];
-            window._galDefaultTgt = [0, tgtY, 0];
-            window._galViewIdx = 0;
-            galCamera.position.set(...window._galDefaultCam);
-            galControls.target.set(...window._galDefaultTgt);
-            galControls.update();
 
             if (gltf.animations && gltf.animations.length > 0) {
                 galMixer = new THREE.AnimationMixer(galModelRoot);
@@ -6061,6 +5965,61 @@ window.loadGalleryAnimation = function (glbUrl, meta) {
                 galAction.reset();
                 galAction.play();
                 galDuration = clipDur;
+            } else {
+                galAction = null;
+                galDuration = 0;
+                galPlaying = false;
+            }
+
+            // Sample animation bounding box across keyframes so BOTH desktop & phone frame 100% without clipping
+            const envBox = new THREE.Box3();
+            const tmpBox = new THREE.Box3();
+            const tmpSz = new THREE.Vector3();
+            const sampleFracs = (galAction && galDuration > 0.25) ? [0.06, 0.28, 0.52, 0.76, 0.92] : [0];
+            sampleFracs.forEach(frac => {
+                if (galAction && galMixer) {
+                    galAction.paused = false;
+                    galAction.time = Math.min(frac * galDuration, Math.max(0.01, galDuration - 0.03));
+                    galMixer.update(0);
+                }
+                galModelRoot.updateMatrixWorld(true);
+                galModelRoot.traverse(ch => {
+                    if (!ch.isMesh || !ch.visible) return;
+                    const nm = (ch.name || '').toLowerCase();
+                    if (nm.includes('ground') || nm.includes('backdrop') || nm.includes('dome_bg')) return;
+                    ch.getWorldScale(tmpSz);
+                    if (tmpSz.length() < 0.04) return;
+                    tmpBox.setFromObject(ch);
+                    tmpBox.getSize(tmpSz);
+                    if (Math.max(tmpSz.x, tmpSz.y, tmpSz.z) > 26.0) return;
+                    envBox.union(tmpBox);
+                });
+            });
+
+            const boxCtr = new THREE.Vector3(0, 0, 0);
+            const boxSz = new THREE.Vector3(3.2, 2.2, 1.5);
+            if (!envBox.isEmpty()) {
+                envBox.getCenter(boxCtr);
+                envBox.getSize(boxSz);
+            }
+            const hostEl = document.getElementById('gallery-viewer-container');
+            const curAspect = (hostEl && hostEl.clientWidth && hostEl.clientHeight)
+                ? Math.max(0.55, hostEl.clientWidth / hostEl.clientHeight)
+                : Math.max(0.55, galCamera.aspect || 1.45);
+            const vFov = THREE.MathUtils.degToRad(galCamera.fov || 42);
+            const hFov = 2.0 * Math.atan(Math.tan(vFov * 0.5) * curAspect);
+            const distV = (Math.max(1.2, boxSz.y) * 0.5) / Math.tan(vFov * 0.5);
+            const distH = (Math.max(1.2, boxSz.x) * 0.5) / Math.tan(hFov * 0.5);
+            const fitDist = THREE.MathUtils.clamp(Math.max(distV, distH) * 1.24 + boxSz.z * 0.45, 3.8, 28.0);
+
+            window._galDefaultTgt = [boxCtr.x, boxCtr.y, boxCtr.z];
+            window._galDefaultCam = [boxCtr.x + fitDist * 0.04, boxCtr.y + fitDist * 0.20, boxCtr.z + fitDist];
+            window._galViewIdx = 0;
+            galCamera.position.set(...window._galDefaultCam);
+            galControls.target.set(...window._galDefaultTgt);
+            galControls.update();
+
+            if (galAction && galMixer) {
                 if (typeof window._galPendingSeek === 'number') {
                     galAction.paused = true;
                     galAction.time = Math.min(window._galPendingSeek, Math.max(0.01, galDuration - 0.05));
@@ -6068,12 +6027,12 @@ window.loadGalleryAnimation = function (glbUrl, meta) {
                     galPlaying = false;
                     window._galPendingSeek = null;
                 } else {
+                    galAction.reset();
+                    galAction.paused = false;
+                    galAction.play();
+                    galMixer.update(0);
                     galPlaying = true;
                 }
-            } else {
-                galAction = null;
-                galDuration = 0;
-                galPlaying = false;
             }
             document.querySelectorAll('.btn-gal-mode').forEach(b => b.classList.remove('active'));
             syncGalleryControlStates();
@@ -6116,7 +6075,7 @@ window.galleryPlayerControl = function (cmd) {
     } else if (cmd === 'zoomIn' || cmd === 'zoomOut') {
         const factor = cmd === 'zoomIn' ? 0.78 : 1.28;
         const offset = galCamera.position.clone().sub(galControls.target);
-        const newLen = THREE.MathUtils.clamp(offset.length() * factor, 1.8, 15.5);
+        const newLen = THREE.MathUtils.clamp(offset.length() * factor, 1.2, 36.0);
         offset.setLength(newLen);
         galCamera.position.copy(galControls.target).add(offset);
         galControls.update();
@@ -6718,7 +6677,9 @@ window.loadCompositionExplorer = function (glbUrl, medName) {
             }
             const isFirstClass4Act = compDuration >= 13.0;
             const isCompRedesign = compDuration >= 11.0;
-            compCamera.position.set(isFirstClass4Act ? 0.0 : (isCompRedesign ? 0.1 : 1.4), isFirstClass4Act ? 1.05 : (isCompRedesign ? 1.35 : 1.0), isFirstClass4Act ? 6.2 : (isCompRedesign ? 9.4 : 7.6));
+            const compAspectBoost = Math.max(1.0, 1.42 / Math.max(0.60, compCamera.aspect || 1.42));
+            const baseCompZ = isFirstClass4Act ? 6.4 : (isCompRedesign ? 9.4 : 7.6);
+            compCamera.position.set(isFirstClass4Act ? 0.0 : (isCompRedesign ? 0.1 : 1.4), isFirstClass4Act ? 1.05 : (isCompRedesign ? 1.35 : 1.0), baseCompZ * compAspectBoost);
             compControls.target.set(isCompRedesign ? 0.0 : 1.25, isFirstClass4Act ? 0.22 : (isCompRedesign ? 0.35 : 0.15), 0);
             compControls.update();
             const rBox = document.getElementById('comp-focus-readout');

@@ -346,10 +346,10 @@ def build_tablet_rotation(key, spec, short, layout, blend_dir, glb_dir):
     ca.key_transform(tab_obj, 90, loc=(0, 0, 0), rot_deg=(22, 0, 360),   scale=1.0)
     ca.apply_auto_bezier_interpolation(tab_obj.animation_data)
 
-    # Gentle zoom-in & zoom-out camera
-    ca.key_transform(cam, 1,  loc=(0.20, -4.15, 1.05))
-    ca.key_transform(cam, 40, loc=(0.14, -3.10, 0.78))
-    ca.key_transform(cam, 90, loc=(0.20, -4.35, 1.12))
+    # Gentle zoom-in & zoom-out camera (clip-free across 360 rotation)
+    ca.key_transform(cam, 1,  loc=(0.25, -5.15, 1.25))
+    ca.key_transform(cam, 40, loc=(0.20, -4.45, 1.08))
+    ca.key_transform(cam, 90, loc=(0.25, -5.25, 1.28))
     ca.apply_auto_bezier_interpolation(cam.animation_data)
 
     set_markers([(1, "Individual Tablet"), (22, "Front & Side Edges"), (58, "Back Surface"), (90, "360 Complete")])
@@ -445,12 +445,12 @@ def build_strip_assembly(key, spec, short, layout, blend_dir, glb_dir):
     ca.key_transform(strip_root, 240, rot_deg=(-6, 0, 342))   # Front hero finale
     ca.apply_auto_bezier_interpolation(strip_root.animation_data)
 
-    strip_cam_y = -max(8.2, layout["foil_w"] * 1.24, layout["foil_h"] * 2.45)
-    strip_cam_z = max(1.4, layout["foil_h"] * 0.30)
-    ca.key_transform(cam, 1,   loc=(0.20, -4.15, 1.05))
-    ca.key_transform(cam, 26,  loc=(0.20, -4.15, 1.05))
-    ca.key_transform(cam, 58,  loc=(0.45, strip_cam_y, strip_cam_z))
-    ca.key_transform(cam, 148, loc=(-0.85, strip_cam_y * 0.94, strip_cam_z * 1.08))
+    strip_cam_y = -max(12.2, layout["foil_w"] * 1.85, layout["foil_h"] * 3.15)
+    strip_cam_z = max(1.85, layout["foil_h"] * 0.36)
+    ca.key_transform(cam, 1,   loc=(0.25, -5.15, 1.25))
+    ca.key_transform(cam, 26,  loc=(0.25, -5.15, 1.25))
+    ca.key_transform(cam, 58,  loc=(0.35, strip_cam_y, strip_cam_z))
+    ca.key_transform(cam, 148, loc=(-0.55, strip_cam_y * 1.02, strip_cam_z * 1.06))
     ca.key_transform(cam, 240, loc=(0.35, strip_cam_y, strip_cam_z))
     ca.apply_auto_bezier_interpolation(cam.animation_data)
 
@@ -484,10 +484,10 @@ def build_front_to_back(key, spec, short, layout, blend_dir, glb_dir):
     ca.key_transform(strip_root, 120, rot_deg=(0, 0, 180))
     ca.apply_auto_bezier_interpolation(strip_root.animation_data)
 
-    strip_cam_y = -max(7.8, layout["foil_w"] * 1.20, layout["foil_h"] * 2.40)
-    strip_cam_z = max(1.4, layout["foil_h"] * 0.32)
+    strip_cam_y = -max(11.6, layout["foil_w"] * 1.75, layout["foil_h"] * 3.05)
+    strip_cam_z = max(1.80, layout["foil_h"] * 0.35)
     ca.key_transform(cam, 1,   loc=(0.35, strip_cam_y, strip_cam_z))
-    ca.key_transform(cam, 60,  loc=(-0.35, strip_cam_y * 0.96, strip_cam_z * 0.92))
+    ca.key_transform(cam, 60,  loc=(-0.35, strip_cam_y * 1.02, strip_cam_z))
     ca.key_transform(cam, 120, loc=(0.25, strip_cam_y, strip_cam_z))
     ca.apply_auto_bezier_interpolation(cam.animation_data)
 
