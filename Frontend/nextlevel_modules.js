@@ -508,7 +508,12 @@ window.askResearchAssistant = async function (presetQ) {
     if (!presetQ && inp) inp.value = '';
 
     const feed = document.getElementById('ast-chat-feed');
-    if (feed) feed.insertAdjacentHTML('beforeend', `<div class="sim-match-row" style="justify-content:flex-end;background:rgba(2,132,199,0.10);"><strong>You:</strong>&nbsp;${esc(q)}</div>`);
+    const pendingId = 'ast-wait-' + Date.now();
+    if (feed) {
+        feed.insertAdjacentHTML('beforeend', `<div class="sim-match-row" style="justify-content:flex-end;background:rgba(2,132,199,0.10);"><strong>You:</strong>&nbsp;${esc(q)}</div>`);
+        feed.insertAdjacentHTML('beforeend', `<div id="${pendingId}" style="font-size:0.77rem;color:var(--text-muted);padding:6px 4px;">⏳ Thinking &amp; retrieving scientific answer…</div>`);
+        feed.scrollTop = feed.scrollHeight;
+    }
 
     try {
         const res = await fetch(resolveUrl('/api/assistant/ask'), {
@@ -517,6 +522,7 @@ window.askResearchAssistant = async function (presetQ) {
             body: JSON.stringify({ question: q, medicine: med }),
         });
         const d = await res.json();
+        document.getElementById(pendingId)?.remove();
         astMessages.push(d);
         const factsHtml = (d.facts || []).length
             ? '<ul style="margin:5px 0 5px 18px;font-size:0.74rem;">' + d.facts.map(f => `<li>${esc(f)}</li>`).join('') + '</ul>'
@@ -528,7 +534,7 @@ window.askResearchAssistant = async function (presetQ) {
         if (feed) {
             feed.insertAdjacentHTML('beforeend', `
                 <div class="adme-box" style="margin-bottom:8px;border-left:4px solid ${d.verified ? '#10b981' : '#f59e0b'};">
-                    <div><strong>🤖 Research Assistant ${d.verified ? '(Verified Sources)' : '(Scope / Verification Guard)'}:</strong></div>
+                    <div><strong>🤖 AI Assistant ${d.verified ? '(Verified / Knowledge Base)' : '(General Guidance)'}:</strong></div>
                     <div style="margin-top:4px;line-height:1.52;">${esc(d.answer)}</div>
                     ${factsHtml}
                     ${refsHtml}

@@ -1639,7 +1639,7 @@
         <div id="ctx-ai-bar" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,0.72);border:1px solid rgba(56,189,248,0.28);">
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                 <strong style="font-size:0.76rem;color:#38bdf8;">🤖 Ask AI About Current 3D View:</strong>
-                <input type="text" id="ctx-ai-input" placeholder="e.g., Explain the active ingredients, structure, or absorption for this stage…"
+                <input type="text" id="ctx-ai-input" placeholder="Ask anything about this medicine, stage, chemistry, other drugs, or science…"
                     style="flex:1;min-width:210px;padding:5px 10px;border-radius:999px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-size:0.75rem;"
                     onkeydown="if(event.key==='Enter') window.askContextual3DAssistant()" />
                 <button type="button" class="btn-voice active" onclick="window.askContextual3DAssistant()">Ask Stage AI</button>
@@ -2012,13 +2012,13 @@
         <div class="card">
             <div class="gal-viewer-topbar" style="margin-bottom:10px;">
                 <div>
-                    <h3 style="margin:0;color:var(--navy);">🤖 Grounded Pharmaceutical AI Research Assistant</h3>
+                    <h3 style="margin:0;color:var(--navy);">🤖 AI Pharmaceutical &amp; Scientific Assistant</h3>
                     <p style="font-size:0.76rem;color:var(--text-muted);margin:2px 0 0;">
-                        Answers strictly from verified formulation, PubChem molecular, ADME, and excipient records. Does not fabricate properties or provide clinical dosing advice.
+                        Ask anything — verified formulation, molecular, safety, ADME &amp; packaging details for all 5 medicines, plus common drugs, chemistry, platform AI/3D/AR/VR help, calculations &amp; general science.
                     </p>
                 </div>
                 <select id="ast-med-context" aria-label="Focus medicine" style="padding:6px 12px;border-radius:8px;border:1px solid var(--border);font-size:0.80rem;">
-                    <option value="">Auto-detect / Selected Medicine</option>
+                    <option value="">Auto-detect / General Question</option>
                     <option value="Acemiz">Acemiz</option>
                     <option value="Meftal 250 DT">Meftal 250 DT</option>
                     <option value="Melecobalamine">Melecobalamine</option>
@@ -2027,18 +2027,21 @@
                 </select>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('What is the verified composition of Acemiz?')">Composition</button>
-                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('What excipients are listed for Montair?')">Excipients</button>
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('What is the verified composition of Acemiz?')">Acemiz Composition</button>
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('Who should avoid Meftal 250 DT and what are its precautions?')">Uses &amp; Contraindications</button>
                 <button type="button" class="btn-mini" onclick="window.askResearchAssistant('What is the chemical formula and molecular weight of Mefenamic Acid?')">Formula &amp; MW</button>
                 <button type="button" class="btn-mini" onclick="window.askResearchAssistant('Explain the mechanism of action of Montair.')">Mechanism of Action</button>
                 <button type="button" class="btn-mini" onclick="window.askResearchAssistant('Describe the absorption and metabolism of Melecobalamine.')">Absorption &amp; Metabolism</button>
                 <button type="button" class="btn-mini" onclick="window.askResearchAssistant('Compare the formulations of Acemiz vs Meftal 250 DT.')">Compare Formulations</button>
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('What is Ibuprofen used for and what is its formula?')">Other Drugs (Ibuprofen)</button>
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('What is the difference between Alu-Alu and clear PVC blister packs?')">Alu-Alu vs PVC</button>
+                <button type="button" class="btn-mini" onclick="window.askResearchAssistant('How does the SVM classifier and tablet gate work in this project?')">How SVM AI Works</button>
             </div>
             <div class="ast-chat-feed" id="ast-chat-feed">
-                <div style="font-size:0.80rem;color:var(--text-muted);">Ask a scientific question below or click any preset prompt above.</div>
+                <div style="font-size:0.80rem;color:var(--text-muted);">Ask any question below (about medicines, symptoms, chemistry, 3D/VR/AI, or general science) or click a preset above.</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <input type="text" id="ast-question-input" placeholder="Ask about composition, excipients, chemical formulas, MOA, ADME, or formulation differences…"
+                <input type="text" id="ast-question-input" placeholder="Ask anything — composition, safety, pregnancy, other drugs, formulas, COX-2, AI/3D/VR, or general science…"
                     style="flex:1;min-width:220px;padding:9px 12px;border-radius:8px;border:1px solid var(--border);font-size:0.82rem;"
                     onkeydown="if(event.key==='Enter') window.askResearchAssistant()" />
                 <button type="button" class="btn-predict" style="width:auto;padding:9px 18px;margin:0;" onclick="window.askResearchAssistant()">Ask Assistant</button>
