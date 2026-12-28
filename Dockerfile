@@ -18,6 +18,8 @@ COPY ML_Backend/app.py ML_Backend/features.py ML_Backend/ai_diagnostics.py ML_Ba
 COPY ML_Backend/models/ /app/ML_Backend/models/
 COPY Frontend/ /app/Frontend/
 COPY Animations/ /app/Animations/
+COPY Blender_Models/*.blend /app/Blender_Models/
+COPY Blender_Models/Animations/*.blend /app/Blender_Models/Animations/
 
 RUN mkdir -p /app/ML_Backend/uploads
 

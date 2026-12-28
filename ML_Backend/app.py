@@ -1,5 +1,7 @@
 import os
 import gc
+import glob
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -184,48 +186,100 @@ ANIM_BLEND_FILENAMES = {
     "Zincovit":       "Zincovit_Animation.blend",
 }
 
+def _find_blender_executable():
+    env_bin = os.environ.get("BLENDER_EXE")
+    if env_bin and os.path.exists(env_bin):
+        return env_bin
+    on_path = shutil.which("blender")
+    if on_path:
+        return on_path
+    win_candidates = sorted(glob.glob(r"C:\Program Files\Blender Foundation\Blender *\blender.exe"), reverse=True)
+    for p in win_candidates:
+        if os.path.exists(p):
+            return p
+    mac_bin = "/Applications/Blender.app/Contents/MacOS/Blender"
+    if os.path.exists(mac_bin):
+        return mac_bin
+    return None
+
+
+def _resolve_scene_blend_target(view, medicine):
+    if view == "animation":
+        if medicine in ANIM_BLEND_FILENAMES:
+            return os.path.join(ANIM_DIR, ANIM_BLEND_FILENAMES[medicine]), f"{medicine} (Animation)"
+        return os.path.join(ANIM_DIR, ANIM_BLEND_FILENAMES["Acemiz"]), "Acemiz (Animation Showcase)"
+    if medicine in MEDICINE_KEYS:
+        key = MEDICINE_KEYS[medicine]
+        suffix = "strip" if view == "strip" else "tablet"
+        return os.path.join(BLENDER_DIR, f"{key}_{suffix}.blend"), f"{medicine} ({suffix.title()})"
+    if view == "strip":
+        return STRIP_BLEND, "Strip"
+    return TABLET_BLEND, "Tablet"
+
+
+def _is_remote_client():
+    if request.headers.get("X-Forwarded-For") or request.headers.get("CF-Connecting-IP"):
+        return True
+    addr = (request.remote_addr or "").strip()
+    return addr not in ("127.0.0.1", "::1", "")
+
+
+@app.route("/download-scene-blend")
+def download_scene_blend():
+    view = request.args.get("view", "tablet")
+    medicine = resolve_medicine_name(request.args.get("medicine", ""))
+    blend_file, _ = _resolve_scene_blend_target(view, medicine)
+    if not os.path.exists(blend_file):
+        # Fallback to Animations/<Folder>/Blender asset if root Blender_Models file is absent
+        if medicine in GALLERY_FOLDERS:
+            folder, _ = GALLERY_FOLDERS[medicine]
+            anim_id = "StripAssembly" if view == "strip" else ("TabletRotation" if view == "tablet" else "Journey")
+            alt_dir = os.path.join(GALLERY_ROOT, folder, "Blender")
+            alt_name = f"{folder}_{anim_id}.blend"
+            alt_full = os.path.join(alt_dir, alt_name)
+            if os.path.exists(alt_full):
+                return send_from_directory(alt_dir, alt_name, as_attachment=True, download_name=alt_name)
+        return jsonify({"error": f"Blender scene file not found ({os.path.basename(blend_file)})"}), 404
+    return send_from_directory(
+        os.path.dirname(blend_file),
+        os.path.basename(blend_file),
+        as_attachment=True,
+        download_name=os.path.basename(blend_file),
+    )
+
+
 @app.route("/open-blender")
 def open_blender():
     view     = request.args.get("view", "tablet")   # ?view=tablet | strip | animation
     medicine = resolve_medicine_name(request.args.get("medicine", ""))
 
-    if view == "animation":
-        if medicine in ANIM_BLEND_FILENAMES:
-            blend_file = os.path.join(ANIM_DIR, ANIM_BLEND_FILENAMES[medicine])
-            label      = f"{medicine} (Animation)"
-        else:
-            blend_file = os.path.join(ANIM_DIR, ANIM_BLEND_FILENAMES["Acemiz"])
-            label      = "Acemiz (Animation Showcase)"
-    elif medicine in MEDICINE_KEYS:
-        key        = MEDICINE_KEYS[medicine]
-        suffix     = "strip" if view == "strip" else "tablet"
-        blend_file = os.path.join(BLENDER_DIR, f"{key}_{suffix}.blend")
-        label      = f"{medicine} ({suffix.title()})"
-    elif view == "strip":
-        blend_file = STRIP_BLEND
-        label      = "Strip"
-    else:
-        blend_file = TABLET_BLEND
-        label      = "Tablet"
+    blend_file, label = _resolve_scene_blend_target(view, medicine)
+    dl_url = f"/download-scene-blend?view={quote(view)}&medicine={quote(medicine or '')}"
+    blender_exe = _find_blender_executable()
+
+    # On cloud servers (Render) or when accessed from another laptop/phone, deliver downloadable .blend cleanly
+    if _is_remote_client() or not blender_exe:
+        return jsonify({
+            "status": "cloud_download",
+            "cloudMode": True,
+            "filename": os.path.basename(blend_file),
+            "downloadUrl": dl_url,
+            "message": f"Downloading {os.path.basename(blend_file)} so you can open it in Blender on this computer.",
+        }), 200
 
     if not os.path.exists(blend_file):
         hint = "create_animations.py" if view == "animation" else "setup_blender_scenes.py"
         return jsonify({
             "error": f"{label} scene not found. Run {hint} first.",
-            "path": blend_file
+            "path": blend_file,
+            "downloadUrl": dl_url,
         }), 404
 
-    if not os.path.exists(BLENDER_EXE):
-        return jsonify({
-            "error": "Desktop Blender launch is only available when running locally on Windows. Use the Download (.blend) button instead.",
-            "cloudMode": True
-        }), 501
+    popen_kwargs = {}
+    if os.name == "nt":
+        popen_kwargs["creationflags"] = subprocess.CREATE_NEW_CONSOLE
 
-    # Launch Blender in a NEW window (non-blocking)
-    subprocess.Popen(
-        [BLENDER_EXE, blend_file],
-        creationflags=subprocess.CREATE_NEW_CONSOLE
-    )
+    subprocess.Popen([blender_exe, blend_file], **popen_kwargs)
 
     return jsonify({
         "status": "ok",

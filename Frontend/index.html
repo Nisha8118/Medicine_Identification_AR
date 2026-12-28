@@ -8876,7 +8876,15 @@ window.openInBlender = async function(view) {
     try {
         const res  = await fetch(galResolveUrl('/open-blender?view=' + view + medParam));
         const data = await res.json();
-        if (res.ok) {
+        if (res.ok && data && data.cloudMode && data.downloadUrl) {
+            const a = document.createElement('a');
+            a.href = galResolveUrl(data.downloadUrl);
+            a.download = data.filename || 'medicine_scene.blend';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('⬇️ Downloading ' + (data.filename || 'Blender scene') + ' to open in Blender on your system!', 5500);
+        } else if (res.ok) {
             showToast(view === 'animation'
                 ? '✅ Blender opened ' + (window._currentMedicineName || 'Animation') + ' — press Spacebar to play!'
                 : '✅ Blender is opening — check your taskbar!', 4500);
