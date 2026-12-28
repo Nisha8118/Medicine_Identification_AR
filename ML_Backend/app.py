@@ -230,15 +230,14 @@ def download_scene_blend():
     medicine = resolve_medicine_name(request.args.get("medicine", ""))
     blend_file, _ = _resolve_scene_blend_target(view, medicine)
     if not os.path.exists(blend_file):
-        # Fallback to Animations/<Folder>/Blender asset if root Blender_Models file is absent
-        if medicine in GALLERY_FOLDERS:
-            folder, _ = GALLERY_FOLDERS[medicine]
-            anim_id = "StripAssembly" if view == "strip" else ("TabletRotation" if view == "tablet" else "Journey")
-            alt_dir = os.path.join(GALLERY_ROOT, folder, "Blender")
-            alt_name = f"{folder}_{anim_id}.blend"
-            alt_full = os.path.join(alt_dir, alt_name)
-            if os.path.exists(alt_full):
-                return send_from_directory(alt_dir, alt_name, as_attachment=True, download_name=alt_name)
+        # Fallback to Animations/<Folder>/Blender asset on cloud Docker builds where Blender_Models is excluded
+        folder, _ = GALLERY_FOLDERS.get(medicine, ("Acemiz", "Acemiz"))
+        anim_id = "StripAssembly" if view == "strip" else ("TabletRotation" if view == "tablet" else "Journey")
+        alt_dir = os.path.join(GALLERY_ROOT, folder, "Blender")
+        alt_name = f"{folder}_{anim_id}.blend"
+        alt_full = os.path.join(alt_dir, alt_name)
+        if os.path.exists(alt_full):
+            return send_from_directory(alt_dir, alt_name, as_attachment=True, download_name=alt_name)
         return jsonify({"error": f"Blender scene file not found ({os.path.basename(blend_file)})"}), 404
     return send_from_directory(
         os.path.dirname(blend_file),
